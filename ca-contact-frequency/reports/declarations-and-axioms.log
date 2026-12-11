@@ -1,0 +1,257 @@
+warning: ca_all_ties_followup: repository has local changes:
+  /tmp/ca-frequency-final-check.JhJG7O/.lake/packages/ca_all_ties_followup
+def CAFrequency.PositiveLowerFrequency : (ℕ → Prop) → Prop :=
+fun p => ∃ d, 0 < d ∧ ∀ᶠ (N : ℕ) in Filter.atTop, d * ↑N ≤ ↑(CAFrequency.prefixCount p N)
+def CAFrequency.SharedThresholdCoordinates : (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun a z =>
+  Monotone z ∧
+    (∀ (i : ℕ), 1 < z i) ∧
+      ∀ (i : ℕ),
+        FixedLevelFaithful.GlobalCAMax (FixedLevelFaithful.firstCritical (z i)) (a i) ∧
+          FixedLevelFaithful.GlobalCAMax (FixedLevelFaithful.firstCritical (z i)) (a (i + 1))
+def CAFrequency.ThresholdReversalBound : (ℕ → ℝ) → (ℕ → ℝ) → ℝ → Prop :=
+fun s z δ =>
+  ∀ (ε : ℝ),
+    0 < ε → ∀ᶠ (u : ℕ) in Filter.atTop, ∀ v > u, s u ≤ s v → (z v - z u) / Real.log (z u) ≤ (δ + ε) * (↑(v - u) + 1)
+def CAFrequency.ReversalEndpointsLocated : (ℕ → ℝ) → Prop :=
+fun s =>
+  (∀ (U : ℕ), ∀ᶠ (i : ℕ) in Filter.atTop, ∀ j < i, s j ≤ s i → U ≤ j) ∧
+    ∃ A, 0 < A ∧ ∀ᶠ (i : ℕ) in Filter.atTop, ∀ j > i, s i ≤ s j → j ≤ A * i
+def CAFrequency.CrowdedWindowsRare : (ℕ → ℝ) → ℝ → Prop :=
+fun g η =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ ell,
+        0 < ell ∧
+          ∀ᶠ (N : ℕ) in Filter.atTop,
+            ↑(CAFrequency.prefixCount (fun i => CAFrequency.intervalMass g i (i + ell) < η * ↑ell) N) ≤ ε * ↑N
+def CAFrequency.UniformlyLocallyOrdered : (ℕ → ℝ) → (ℕ → Prop) → Prop :=
+fun s p =>
+  ∃ d,
+    0 < d ∧
+      ∀ (Q : ℕ),
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          d * ↑N ≤ ↑(CAFrequency.prefixCount (fun i => p i ∧ CAFrequency.LocalSlopeOrder s Q i) N)
+def CAFrequency.LongFacesCrowded : (ℕ → ℕ) → (ℕ → ℝ) → ℝ → Prop :=
+fun c g β =>
+  ∃ R,
+    ∀ᶠ (j : ℕ) in Filter.atTop,
+      R ≤ CAFrequency.faceLength c j → CAFrequency.intervalMass g (c j) (c (j + 1) - 1) ≤ β * ↑(c (j + 1) - 1 - c j)
+def CAFrequency.MastrostefanoInput : Prop :=
+∀ (m : ℕ),
+  ∃ width₀,
+    0 < width₀ ∧
+      ∀ (width : ℝ),
+        0 < width →
+          width < width₀ → CAFrequency.PositiveLowerFrequency fun n => (CAFrequency.primeLogWindow width n).card = m
+def CAFrequency.CleanWindowAccounting : (ℕ → ℕ) → ℕ → ℕ → ℝ → Prop :=
+fun a m P width =>
+  ∃ P₀,
+    CAFrequency.WindowAnchorCounting
+      (fun n =>
+        (CAFrequency.primeLogWindow width n).card = m ∧
+          max P P₀ ≤ n ∧ FixedLevelFaithful.CleanWindow n ⌊width * Real.log ↑n⌋₊)
+      (CAFrequency.NarrowCleanBlock a m P width)
+def CAFrequency.WindowAnchorCounting : (ℕ → Prop) → (ℕ → Prop) → Prop :=
+fun p q =>
+  ∃ C,
+    0 < C ∧
+      ∀ (X₀ : ℕ),
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          ∃ X B,
+            X₀ ≤ X ∧
+              0 < X ∧
+                0 < B ∧
+                  ↑B * ↑N ≤ C * ↑X ∧
+                    ∃ f,
+                      (∀ n < X, p n → f n < N ∧ q (f n)) ∧
+                        ∀ (i : ℕ), ↑(CAFrequency.prefixCount (fun n => p n ∧ f n = i) X) ≤ ↑B
+def CAFrequency.UnweightedMajorantMoment : ℝ → ℝ → Prop :=
+fun c K =>
+  ∀ (t : ℝ),
+    0 < t →
+      ∃ M,
+        (∀ᶠ (X : ℕ) in Filter.atTop, ∀ n ∈ Finset.Ioc X (2 * X), CAFrequency.shiftedPrimeCount t X n ≤ M X n) ∧
+          Filter.Tendsto (fun X => CAFrequency.dyadicMean (fun n => (M X n - c * t) ^ 2) X) Filter.atTop (nhds (K * t))
+CAFrequency.ca_enumerations_exist {k : ℕ} {α : ℝ} (hk : 1 ≤ k) (hα : 0 < α) (hα' : α < 1) :
+  ∃ a c, CAFrequency.CATailEnumeration a ∧ CAFrequency.CAContactIndices k α a c
+'CAFrequency.ca_enumerations_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.adjacent_ca_common_parameter {a : ℕ → ℕ} (ha : CAFrequency.CATailEnumeration a) (i : ℕ) :
+  ∃ ε, FixedLevelFaithful.GlobalCAMax ε (a i) ∧ FixedLevelFaithful.GlobalCAMax ε (a (i + 1))
+'CAFrequency.adjacent_ca_common_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.ca_threshold_coordinates_exist {a : ℕ → ℕ} (ha : CAFrequency.CATailEnumeration a) :
+  ∃ z, CAFrequency.SharedThresholdCoordinates a z
+'CAFrequency.ca_threshold_coordinates_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.ca_threshold_log_increment {a : ℕ → ℕ} {z : ℕ → ℝ} (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (i : ℕ) :
+  Real.log (FixedLevelFaithful.rho (a (i + 1))) - Real.log (FixedLevelFaithful.rho (a i)) =
+    FixedLevelFaithful.firstCritical (z i) * (Real.log ↑(a (i + 1)) - Real.log ↑(a i))
+'CAFrequency.ca_threshold_log_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.ca_slope_mean_value {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α : ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hα : 0 < α) (i : ℕ) :
+  ∃ v ∈ Set.Ioo (Real.log ↑(a i)) (Real.log ↑(a (i + 1))),
+    CAFrequency.caSlope k α a i =
+      ↑k / α * FixedLevelFaithful.firstCritical (z i) *
+          Real.exp
+            (↑k *
+              (Real.log (FixedLevelFaithful.rho (a i)) +
+                FixedLevelFaithful.firstCritical (z i) * (v - Real.log ↑(a i)))) *
+        v ^ (1 - α)
+'CAFrequency.ca_slope_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.tied_adjacent_log_width {allowed : ℕ → Prop} {a b p w : ℕ} {z : ℝ} (ha : 0 < a) (hw : 0 < w) (hp : 1 < p)
+  (hpz : ↑p ≤ z) (hb : b = w * p) (hw' : allowed w) (hadj : ∀ (u : ℕ), allowed u → u < b → u ≤ a) :
+  Real.log ↑b - Real.log ↑a ≤ Real.log z
+'CAFrequency.tied_adjacent_log_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.supports_iff_secants {x y : ℕ → ℝ} (hx : StrictMono x) (u : ℕ) (s : ℝ) :
+  CAFrequency.Supports x y u s ↔
+    0 ≤ s ∧ (∀ j < u, s ≤ CAFrequency.secant x y j u) ∧ ∀ j > u, CAFrequency.secant x y u j ≤ s
+'CAFrequency.supports_iff_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.adjacent_chord_supports {x y : ℕ → ℝ} (hx : StrictMono x) {u v : ℕ}
+  (h : CAFrequency.AdjacentContacts x y u v) : CAFrequency.Supports x y u (CAFrequency.secant x y u v)
+'CAFrequency.adjacent_chord_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.adjacent_face_endpoint_reversal {x y : ℕ → ℝ} (hx : StrictMono x) {u v : ℕ}
+  (h : CAFrequency.AdjacentContacts x y u v) :
+  CAFrequency.edgeSlope x y u ≤ CAFrequency.secant x y u v ∧
+    CAFrequency.secant x y u v ≤ CAFrequency.edgeSlope x y (v - 1)
+'CAFrequency.adjacent_face_endpoint_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.supporting_edge_can_fail_slope_order :
+  ∃ x y,
+    StrictMono x ∧
+      CAFrequency.Supports x y 2 (CAFrequency.edgeSlope x y 2) ∧
+        CAFrequency.edgeSlope x y 0 < CAFrequency.edgeSlope x y 2
+'CAFrequency.supporting_edge_can_fail_slope_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.interval_deficit_lower {g : ℕ → ℝ} (hg : ∀ (i : ℕ), 0 ≤ g i) {η : ℝ} {u v ell : ℕ} (he : 0 < ell)
+  (hlen : ell ≤ v - u) :
+  η * (↑(v - u) + 1 - ↑ell) - CAFrequency.intervalMass g u v ≤
+    CAFrequency.intervalMass (CAFrequency.deficit g η ell) u v
+'CAFrequency.interval_deficit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.forward_maximal_count {d : ℕ → ℝ} (hd : ∀ (i : ℕ), 0 ≤ d i) {a : ℝ} (ha : 0 ≤ a) {N U : ℕ} (S : Finset ℕ)
+  (hS : S ⊆ Finset.Ico U N) (hw : ∀ i ∈ S, ∃ j, i < j ∧ j ≤ N ∧ a * ↑(j - i) ≤ CAFrequency.intervalMass d i j) :
+  a * ↑S.card ≤ CAFrequency.intervalMass d U N
+'CAFrequency.forward_maximal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.backward_maximal_count {d : ℕ → ℝ} (hd : ∀ (i : ℕ), 0 ≤ d i) {a : ℝ} (ha : 0 ≤ a) {U N : ℕ} (S : Finset ℕ)
+  (hS : S ⊆ Finset.Ico U N)
+  (hw : ∀ i ∈ S, ∃ j, U ≤ j ∧ j ≤ i ∧ a * ↑(i + 1 - j) ≤ CAFrequency.intervalMass d j (i + 1)) :
+  a * ↑S.card ≤ CAFrequency.intervalMass d U N
+'CAFrequency.backward_maximal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.remoteObstructionsSmall_of_windowDeficits {s g : ℕ → ℝ} (hg : ∀ (i : ℕ), 0 ≤ g i) {β η : ℝ} (hη : 0 ≤ η)
+  (hβη : β < η) (hrev : CAFrequency.LongReversalsCrowded s g β) (hloc : CAFrequency.ReversalEndpointsLocated s)
+  (hdef : CAFrequency.WindowDeficitsSmall g η) : CAFrequency.RemoteObstructionsSmall s
+'CAFrequency.remoteObstructionsSmall_of_windowDeficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.edgeMassTight_of_crowdedFaces {g : ℕ → ℝ} {c : ℕ → ℕ} (hc : StrictMono c) (hg : ∀ (i : ℕ), 0 ≤ g i)
+  {β η : ℝ} (hη : 0 ≤ η) (hβη : β < η) (hfaces : CAFrequency.LongFacesCrowded c g β)
+  (hdef : CAFrequency.WindowDeficitsSmall g η) : CAFrequency.EdgeMassTight c
+'CAFrequency.edgeMassTight_of_crowdedFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.edgeMassTight_of_windowDeficits {x y g : ℕ → ℝ} {c : ℕ → ℕ} (hx : StrictMono x) (hc : StrictMono c)
+  (hface : ∀ (j : ℕ), CAFrequency.AdjacentContacts x y (c j) (c (j + 1))) (hg : ∀ (i : ℕ), 0 ≤ g i) {β η : ℝ}
+  (hη : 0 ≤ η) (hβη : β < η) (hrev : CAFrequency.LongReversalsCrowded (CAFrequency.edgeSlope x y) g β)
+  (hdef : CAFrequency.WindowDeficitsSmall g η) : CAFrequency.EdgeMassTight c
+'CAFrequency.edgeMassTight_of_windowDeficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.positive_contact_density_of_tight {c : ℕ → ℕ} (hc : StrictMono c) (ht : CAFrequency.EdgeMassTight c) :
+  CAFrequency.PositiveLowerFrequency fun i => ∃ j, c j = i
+'CAFrequency.positive_contact_density_of_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.positive_jump_frequency_of_tight {c : ℕ → ℕ} (hc : StrictMono c) (ht : CAFrequency.EdgeMassTight c)
+  {p good : ℕ → Prop} (hp : CAFrequency.PositiveLowerFrequency p)
+  (htag : ∀ (j i : ℕ), c j ≤ i → i < c (j + 1) → p i → good j) : CAFrequency.PositiveLowerFrequency good
+'CAFrequency.positive_jump_frequency_of_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.positive_single_edge_jump {c : ℕ → ℕ} (hc : StrictMono c) {p good : ℕ → Prop}
+  (hp : CAFrequency.PositiveLowerFrequency p) (htag : ∀ (j i : ℕ), c j ≤ i → i < c (j + 1) → p i → i = c j ∧ good j) :
+  CAFrequency.PositiveLowerFrequency good
+'CAFrequency.positive_single_edge_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.risingPrimeCandidate_of_steps {a : ℕ → ℕ} {k M i m : ℕ} {α : ℝ} (hm : 0 < m) (hM : M ≤ m) (p : Fin m → ℕ)
+  (hp : ∀ (r : Fin m), Nat.Prime (p r)) (hd : Function.Injective p) (hnew : ∀ (r : Fin m), ¬p r ∣ a i)
+  (hstep : ∀ (r : Fin m), a (i + (↑r + 1)) = a (i + ↑r) * p r)
+  (hs : ∀ (j : ℕ), i ≤ j → j + 1 < i + m → CAFrequency.caSlope k α a j < CAFrequency.caSlope k α a (j + 1)) :
+  CAFrequency.RisingPrimeCandidate k α a M i
+'CAFrequency.risingPrimeCandidate_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.ca_candidate_forces_jump {a c : ℕ → ℕ} {k M i j : ℕ} {α : ℝ} (hk : 1 ≤ k) (hα : 0 < α) (hα' : α < 1)
+  (ha : CAFrequency.CATailEnumeration a) (hc : CAFrequency.CAContactIndices k α a c) (hl : c j ≤ i) (hr : i < c (j + 1))
+  (h : CAFrequency.RisingPrimeCandidate k α a M i) : M ≤ FixedLevelFaithful.omega (a (c (j + 1)) / a (c j))
+'CAFrequency.ca_candidate_forces_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.supported_prime_edge_forces_jump {a c : ℕ → ℕ} {k i j : ℕ} {α : ℝ} (hα : 0 < α)
+  (ha : CAFrequency.CATailEnumeration a) (hc : CAFrequency.CAContactIndices k α a c) (hl : c j ≤ i) (hr : i < c (j + 1))
+  (hp :
+    CAFrequency.PrimeEdge k α a i ∧
+      CAFrequency.Supports (CAFrequency.caX α a) (CAFrequency.caY k a) i (CAFrequency.caSlope k α a i)) :
+  i = c j ∧ CAFrequency.faceLength c j = 1 ∧ Nat.Prime (a (c (j + 1)) / a (c j))
+'CAFrequency.supported_prime_edge_forces_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.ca_slope_rises_across_narrow_fresh_pair {a : ℕ → ℕ} {i p q k : ℕ} {α B H : ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hk : 1 ≤ k) (hα : 0 < α) (hα' : α < 1) (hp : Nat.Prime p) (hq : Nat.Prime q)
+  (hpq : p < q) (hpn : ¬p ∣ a i) (hqn : ¬q ∣ a i) (hpstep : a (i + 1) = a i * p)
+  (hqstep : a (i + 1 + 1) = a (i + 1) * q) (hL : 1 ≤ Real.log ↑p) (hB : 0 < B) (hH : 0 ≤ H) (hgap : ↑q - ↑p ≤ H)
+  (hscale : Real.log ↑(a i) + 2 * Real.log ↑p ≤ B * ↑p) (hnarrow : 2 * B * (↑k + 1) * H ≤ (1 - α) * Real.log ↑p) :
+  CAFrequency.caSlope k α a i < CAFrequency.caSlope k α a (i + 1)
+'CAFrequency.ca_slope_rises_across_narrow_fresh_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.fresh_ca_abscissa_size {a : ℕ → ℕ} (ha : CAFrequency.CATailEnumeration a) :
+  ∃ P, ∀ (i p : ℕ), P ≤ p → Nat.Prime p → ¬p ∣ a i → 1 ≤ Real.log ↑p ∧ Real.log ↑(a i) + 2 * Real.log ↑p ≤ 7 * ↑p
+'CAFrequency.fresh_ca_abscissa_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.spoiled_log_window_starts_negligible (P : ℕ) {width : ℝ} (hw : 0 ≤ width) :
+  CAFrequency.NegligibleStarts fun n => ¬(P ≤ n ∧ FixedLevelFaithful.CleanWindow n ⌊width * Real.log ↑n⌋₊)
+'CAFrequency.spoiled_log_window_starts_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.positiveFrequency_of_windowAnchorCounting {p q : ℕ → Prop} (hp : CAFrequency.PositiveLowerFrequency p)
+  (hc : CAFrequency.WindowAnchorCounting p q) : CAFrequency.PositiveLowerFrequency q
+'CAFrequency.positiveFrequency_of_windowAnchorCounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.positive_rising_candidates_of_mastrostefano {a : ℕ → ℕ} {k m : ℕ} {α : ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hk : 1 ≤ k) (hα : 0 < α) (hα' : α < 1) (hm : 0 < m)
+  (hprimeWindows : CAFrequency.MastrostefanoInput)
+  (haccount : ∀ (P : ℕ) (width : ℝ), 0 < width → CAFrequency.CleanWindowAccounting a m P width) :
+  CAFrequency.PositiveLowerFrequency (CAFrequency.RisingPrimeCandidate k α a m)
+'CAFrequency.positive_rising_candidates_of_mastrostefano' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.thresholdGaps_mass_le {z : ℕ → ℝ} (hm : Monotone z) (hz : ∀ (i : ℕ), 1 < z i) {u v : ℕ} (huv : u ≤ v) :
+  CAFrequency.intervalMass (CAFrequency.thresholdGaps z) u v ≤ (z v - z u) / Real.log (z u)
+'CAFrequency.thresholdGaps_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.longReversalsCrowded_of_threshold_bound {s z : ℕ → ℝ} {δ β : ℝ} (hm : Monotone z) (hz : ∀ (i : ℕ), 1 < z i)
+  (hβ : δ < β) (hrev : CAFrequency.ThresholdReversalBound s z δ) :
+  CAFrequency.LongReversalsCrowded s (CAFrequency.thresholdGaps z) β
+'CAFrequency.longReversalsCrowded_of_threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.windowDeficitsSmall_of_crowdedWindowsRare {g : ℕ → ℝ} {η : ℝ} (hg : ∀ (i : ℕ), 0 ≤ g i) (hη : 0 ≤ η)
+  (hw : CAFrequency.CrowdedWindowsRare g η) : CAFrequency.WindowDeficitsSmall g η
+'CAFrequency.windowDeficitsSmall_of_crowdedWindowsRare' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.crowded_mass_le_square {x h μ a : ℝ} (hh : 0 ≤ h) (hx : h ≤ x) (ha : 0 ≤ a) (ha' : a ≤ 1)
+  (hμ : μ ≤ (1 - a) * h) : a ^ 2 * h * x ≤ (x - μ) ^ 2
+'CAFrequency.crowded_mass_le_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.upper_tail_first_moment_of_unweighted_majorant {c K r : ℝ} (hc : 0 ≤ c) (hr : c < r) (hK : 0 ≤ K)
+  (hm : CAFrequency.UnweightedMajorantMoment c K) :
+  ∃ C, 0 < C ∧ ∀ (t : ℝ), 0 < t → ∀ᶠ (X : ℕ) in Filter.atTop, CAFrequency.primeCountUpperTail r t X ≤ C
+'CAFrequency.upper_tail_first_moment_of_unweighted_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.prime_anchor_pairs_bound (A : Finset ℕ) (X h w₀ w m : ℕ) (hw : h + w₀ ≤ w)
+  (hA : ∀ p ∈ A, X + h < p ∧ p ≤ 2 * X ∧ Nat.Prime p ∧ m ≤ (Finset.filter Nat.Prime (Finset.Icc p (p + w₀))).card) :
+  h * A.card ≤
+    ∑ n ∈ Finset.Ioc X (2 * X),
+      if m ≤ (Finset.filter Nat.Prime (Finset.Ioc n (n + w))).card then
+        (Finset.filter Nat.Prime (Finset.Ioc n (n + w))).card
+      else 0
+'CAFrequency.prime_anchor_pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.support_budget_implies_alpha_bound {α c σ τ : ℝ} (hα : α < 1) (hσ : 0 < σ) (hτ : 0 ≤ τ)
+  (hbudget : 2 * τ + 4 * σ < 1) (henergy : 1 ≤ c * σ) (hmean : c * (1 - α) < 1) : 3 / 4 < α
+'CAFrequency.support_budget_implies_alpha_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.ca_density_and_large_jumps_of_threshold_inputs {a c : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α η : ℝ} (hk : 1 ≤ k)
+  (hα : 0 < α) (hα' : α < 1) (ha : CAFrequency.CATailEnumeration a) (hc : CAFrequency.CAContactIndices k α a c)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hη : 1 - α < η)
+  (hrev : CAFrequency.ThresholdReversalBound (CAFrequency.caSlope k α a) z (1 - α))
+  (hcrowd : CAFrequency.CrowdedWindowsRare (CAFrequency.thresholdGaps z) η)
+  (hblocks : ∀ (M : ℕ), CAFrequency.PositiveLowerFrequency (CAFrequency.RisingPrimeCandidate k α a M)) :
+  (CAFrequency.PositiveLowerFrequency fun i => FixedLevelFaithful.Contact k α (a i)) ∧
+    ∀ (M : ℕ), CAFrequency.PositiveLowerFrequency fun j => M ≤ FixedLevelFaithful.omega (a (c (j + 1)) / a (c j))
+'CAFrequency.ca_density_and_large_jumps_of_threshold_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAFrequency.ca_density_and_large_jumps_of_prime_window_inputs {a c : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α η : ℝ} (hk : 1 ≤ k)
+  (hα : 0 < α) (hα' : α < 1) (ha : CAFrequency.CATailEnumeration a) (hc : CAFrequency.CAContactIndices k α a c)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hη : 1 - α < η)
+  (hrev : CAFrequency.ThresholdReversalBound (CAFrequency.caSlope k α a) z (1 - α))
+  (hcrowd : CAFrequency.CrowdedWindowsRare (CAFrequency.thresholdGaps z) η)
+  (hprimeWindows : CAFrequency.MastrostefanoInput)
+  (haccount : ∀ (m : ℕ), 0 < m → ∀ (P : ℕ) (width : ℝ), 0 < width → CAFrequency.CleanWindowAccounting a m P width) :
+  (CAFrequency.PositiveLowerFrequency fun i => FixedLevelFaithful.Contact k α (a i)) ∧
+    ∀ (M : ℕ), CAFrequency.PositiveLowerFrequency fun j => M ≤ FixedLevelFaithful.omega (a (c (j + 1)) / a (c j))
+'CAFrequency.ca_density_and_large_jumps_of_prime_window_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CAFrequency.ca_one_prime_zero_skip_of_threshold_inputs {a c : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α η : ℝ} (hα : 0 < α)
+  (hα' : α < 1) (ha : CAFrequency.CATailEnumeration a) (hc : CAFrequency.CAContactIndices k α a c)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hη : 1 - α < η)
+  (hrev : CAFrequency.ThresholdReversalBound (CAFrequency.caSlope k α a) z (1 - α))
+  (hcrowd : CAFrequency.CrowdedWindowsRare (CAFrequency.thresholdGaps z) η)
+  (hloc : CAFrequency.ReversalEndpointsLocated (CAFrequency.caSlope k α a))
+  (hguard : CAFrequency.UniformlyLocallyOrdered (CAFrequency.caSlope k α a) (CAFrequency.PrimeEdge k α a)) :
+  CAFrequency.PositiveLowerFrequency fun j => CAFrequency.faceLength c j = 1 ∧ Nat.Prime (a (c (j + 1)) / a (c j))
+'CAFrequency.ca_one_prime_zero_skip_of_threshold_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]

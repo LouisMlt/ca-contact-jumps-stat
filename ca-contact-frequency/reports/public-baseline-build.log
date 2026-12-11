@@ -1,0 +1,133 @@
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+⚠ [2896/2919] Replayed CAOrderingAllTies
+warning: CAOrderingAllTies.lean: imports `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.NumberTheory.EulerProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Monotone` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Analysis.PSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Moebius` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.NumberTheory.PrimeCounting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.NumberTheory.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.NumberTheory.Harmonic.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Tactic.NormNum.Prime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CAOrderingAllTies.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CAOrderingAllTies.lean:147:0: 'CAOrderingAllTies.parameter_antitone_all_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAOrderingAllTies.lean:148:0: 'CAOrderingAllTies.parameter_strict_if_left_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAOrderingAllTies.lean:149:0: 'CAOrderingAllTies.parameter_strict_if_right_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAOrderingAllTies.lean:150:0: 'CAOrderingAllTies.exponent_monotone_strict_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAOrderingAllTies.lean:151:0: 'CAOrderingAllTies.no_hidden_between_simple_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAOrderingAllTies.lean:152:0: 'CAOrderingAllTies.new_prime_support_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2897/2919] Replayed FixedLevelAudit
+warning: FixedLevelAudit.lean: imports `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.NumberTheory.EulerProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Monotone` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Analysis.PSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Moebius` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.NumberTheory.PrimeCounting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.NumberTheory.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.NumberTheory.Harmonic.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Tactic.NormNum.Prime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FixedLevelAudit.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: FixedLevelAudit.lean:195:0: 'FixedLevelAudit.parameter_order_of_distinct_unique_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FixedLevelAudit.lean:196:0: 'FixedLevelAudit.threshold_count_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelAudit.lean:197:0: 'FixedLevelAudit.threshold_support_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelAudit.lean:198:0: 'FixedLevelAudit.three_point_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelAudit.lean:199:0: 'FixedLevelAudit.exclude_internal_chain_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelAudit.lean:200:0: 'FixedLevelAudit.slope_strict_of_local_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelAudit.lean:201:0: 'FixedLevelAudit.cofinally_unbounded_of_absorbed_prime_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2898/2919] Replayed FixedLevelFaithful
+info: FixedLevelFaithful.lean:263:0: 'FixedLevelFaithful.rho_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:264:0: 'FixedLevelFaithful.X_lt_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:265:0: 'FixedLevelFaithful.log_caObjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:266:0: 'FixedLevelFaithful.unique_ca_parameter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:267:0: 'FixedLevelFaithful.global_contact_chain_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:268:0: 'FixedLevelFaithful.prime_set_card_le_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:269:0: 'FixedLevelFaithful.fresh_prime_dvd_exact_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:270:0: 'FixedLevelFaithful.exact_quotient_identity' depends on axioms: [propext]
+info: FixedLevelFaithful.lean:271:0: 'FixedLevelFaithful.block_state_dvd' depends on axioms: [propext, Quot.sound]
+info: FixedLevelFaithful.lean:272:0: 'FixedLevelFaithful.block_label_dvd_last' depends on axioms: [propext, Quot.sound]
+info: FixedLevelFaithful.lean:273:0: 'FixedLevelFaithful.bracket_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:274:0: 'FixedLevelFaithful.block_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:275:0: 'FixedLevelFaithful.conditional_fixed_level_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelFaithful.lean:276:0: 'FixedLevelFaithful.conditional_fixed_level_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2899/2919] Replayed FixedLevelSlope
+info: FixedLevelSlope.lean:353:0: 'FixedLevelFaithful.rho_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:354:0: 'FixedLevelFaithful.rho_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:355:0: 'FixedLevelFaithful.rho_mul_fresh_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:356:0: 'FixedLevelFaithful.A_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:357:0: 'FixedLevelFaithful.ordinate_increment_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:358:0: 'FixedLevelFaithful.power_increment_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:359:0: 'FixedLevelFaithful.A_eq_increment_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:360:0: 'FixedLevelFaithful.A_ratio_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:361:0: 'FixedLevelFaithful.log_prime_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:362:0: 'FixedLevelFaithful.avgDerivative_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:363:0: 'FixedLevelFaithful.power_increment_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:364:0: 'FixedLevelFaithful.avgDerivative_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:365:0: 'FixedLevelFaithful.avgDerivative_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:366:0: 'FixedLevelFaithful.avgDerivative_log_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:367:0: 'FixedLevelFaithful.log_ordinate_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:368:0: 'FixedLevelFaithful.log_log_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:369:0: 'FixedLevelFaithful.log_abscissa_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:370:0: 'FixedLevelFaithful.ordinate_increment_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:371:0: 'FixedLevelFaithful.X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:372:0: 'FixedLevelFaithful.slope_pos_fresh_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:373:0: 'FixedLevelFaithful.local_slope_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedLevelSlope.lean:374:0: 'FixedLevelFaithful.local_slope_strict_of_positive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2900/2919] Replayed CARealOrdering
+info: CARealOrdering.lean:232:0: 'FixedLevelFaithful.caObjective_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:233:0: 'FixedLevelFaithful.global_log_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:234:0: 'FixedLevelFaithful.ca_parameter_antitone_all_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:235:0: 'FixedLevelFaithful.ca_parameter_strict_left_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:236:0: 'FixedLevelFaithful.ca_parameter_strict_right_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:237:0: 'FixedLevelFaithful.rho_lcm_mul_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:238:0: 'FixedLevelFaithful.log_lcm_add_log_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:239:0: 'FixedLevelFaithful.log_rho_lcm_add_log_rho_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:240:0: 'FixedLevelFaithful.ca_divides_of_strict_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:241:0: 'FixedLevelFaithful.unique_ca_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:242:0: 'FixedLevelFaithful.unique_left_ca_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:243:0: 'FixedLevelFaithful.unique_right_ca_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:244:0: 'FixedLevelFaithful.unique_ca_factorization_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:245:0: 'FixedLevelFaithful.unique_ca_support_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:246:0: 'FixedLevelFaithful.no_hidden_actual_simple_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:247:0: 'FixedLevelFaithful.no_hidden_of_stable_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:248:0: 'FixedLevelFaithful.conditional_jumps_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CARealOrdering.lean:249:0: 'FixedLevelFaithful.conditional_target_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2901/2919] Replayed CAThresholdFiniteness
+info: CAThresholdFiniteness.lean:108:0: 'FixedLevelFaithful.primePowerSum_ge_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAThresholdFiniteness.lean:109:0: 'FixedLevelFaithful.criticalValue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAThresholdFiniteness.lean:110:0: 'FixedLevelFaithful.criticalValue_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAThresholdFiniteness.lean:111:0: 'FixedLevelFaithful.finite_critical_pairs_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAThresholdFiniteness.lean:112:0: 'FixedLevelFaithful.finite_critical_values_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CAThresholdFiniteness.lean:113:0: 'FixedLevelFaithful.critical_value_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2915/2919] Built MaynardRequired (3.0s)
+✔ [2916/2919] Built CAHigherSparsity (9.3s)
+⚠ [2917/2919] Built CACleanWindows (8.4s)
+warning: CACleanWindows.lean:120:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [2918/2919] Built CACriticalGapBridge (4.2s)
+✔ [2919/2919] Built CACleanBlockConstruction (7.0s)
+Build completed successfully (2919 jobs).

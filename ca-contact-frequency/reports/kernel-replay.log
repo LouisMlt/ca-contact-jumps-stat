@@ -1,0 +1,64 @@
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Arithmetic
+PASS CAFrequency.Arithmetic
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.CommonParameter
+PASS CAFrequency.CommonParameter
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Concentration
+PASS CAFrequency.Concentration
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Counting
+PASS CAFrequency.Counting
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Deficit
+PASS CAFrequency.Deficit
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.FaceMass
+PASS CAFrequency.FaceMass
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Geometry
+PASS CAFrequency.Geometry
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.LocalBlocks
+PASS CAFrequency.LocalBlocks
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Maximal
+PASS CAFrequency.Maximal
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.PrimeMoments
+PASS CAFrequency.PrimeMoments
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.PrimeWindows
+PASS CAFrequency.PrimeWindows
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Results
+PASS CAFrequency.Results
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Shielding
+PASS CAFrequency.Shielding
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.SlopeIdentity
+PASS CAFrequency.SlopeIdentity
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Thresholds
+PASS CAFrequency.Thresholds
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.Ties
+PASS CAFrequency.Ties

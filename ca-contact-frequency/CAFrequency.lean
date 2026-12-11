@@ -1,0 +1,6 @@
+import CAFrequency.Results
+import CAFrequency.SlopeIdentity
+import CAFrequency.PrimeMoments
+import CAFrequency.CommonParameter
+import CAFrequency.PrimeWindows
+import CAFrequency.Ties

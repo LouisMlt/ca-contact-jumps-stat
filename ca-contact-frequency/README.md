@@ -1,0 +1,32 @@
+# Genuine CA contact and prime-factor jump frequencies
+
+This Lean 4 project verifies the deterministic and arithmetic deductions behind the CA contact frequency programme. It uses genuine global supporting contacts on the all-ties CA tail. [Verification status](SUMMARY.md)
+
+The primary declarations are `ca_density_and_large_jumps_of_prime_window_inputs` and `ca_one_prime_zero_skip_of_threshold_inputs`. The former gives positive lower contact density and positive lower frequency above every fixed distinct-prime-factor threshold. The latter gives positive lower frequency of adjacent classical CA states that are both contacts and whose quotient is prime. Both accept explicit analytic premises and hold for any \(0<\alpha<1\) at which those premises can be supplied. [Lean sources](CAFrequency.lean) · [Audit](AUDIT.md) · [Research notes](RESEARCH.md)
+
+## Reproduce
+
+The toolchain file pins Lean 4.35.0. The Lake manifest pins Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and the public all-ties project `7e68dcda685b774c8b26d635eadc74e3e00c1a47`. With `elan`, Git, Python 3 and `rg` available, run from this directory.
+
+```sh
+elan toolchain install leanprover/lean4:v4.35.0
+MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+python3 scripts/reduce_baseline_imports.py
+export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
+lake exe cache get \
+  Mathlib.Analysis.SpecialFunctions.ImproperIntegrals \
+  Mathlib.NumberTheory.EulerProduct.Basic Mathlib.NumberTheory.Chebyshev \
+  Mathlib.NumberTheory.ArithmeticFunction.Misc Mathlib.NumberTheory.ArithmeticFunction.Moebius \
+  Mathlib.NumberTheory.Harmonic.Bounds Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics \
+  Mathlib.Analysis.SpecialFunctions.Pow.Integral Mathlib.Tactic.Linarith \
+  Mathlib.Tactic.NormNum.Prime Mathlib.Tactic.GCongr Mathlib.Tactic.Positivity \
+  Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Data.Nat.Nth \
+  Mathlib.Algebra.Order.Floor.Ring Mathlib.Topology.Order.IntermediateValue \
+  Mathlib.Analysis.Calculus.Deriv.MeanValue
+bash scripts/check_submission.sh
+bash scripts/replay_kernels.sh
+```
+
+The import overlay is optional with a full Mathlib cache. It narrows two `import Mathlib` lines in the pinned dependency checkout and checks the commit before editing. The project rebuilds the baseline proof texts with those imports. Lake reports the resulting local changes in that checkout. The checked source uses the older module format where it imports legacy CA modules, which accounts for the mixed module-format warnings. [Import overlay](scripts/reduce_baseline_imports.py)
+
+The declaration report records exact types and `#print axioms` output. The stated premises are ordinary theorem parameters. The independent stochastic package has its own proofs and verification logs. [Build log](reports/build.log) · [Kernel replay](reports/kernel-replay.log) · [Declarations and axioms](reports/declarations-and-axioms.log) · [External inputs](EXTERNAL_INPUTS.md) · [Handover](HANDOVER.md) · [Stochastic project](../borel-renewal/README.md)

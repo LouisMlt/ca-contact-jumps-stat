@@ -1,0 +1,124 @@
+import CAFrequency
+
+#print CAFrequency.PositiveLowerFrequency
+#print CAFrequency.SharedThresholdCoordinates
+#print CAFrequency.ThresholdReversalBound
+#print CAFrequency.ReversalEndpointsLocated
+#print CAFrequency.CrowdedWindowsRare
+#print CAFrequency.UniformlyLocallyOrdered
+#print CAFrequency.LongFacesCrowded
+#print CAFrequency.MastrostefanoInput
+#print CAFrequency.CleanWindowAccounting
+#print CAFrequency.WindowAnchorCounting
+#print CAFrequency.UnweightedMajorantMoment
+
+#check CAFrequency.ca_enumerations_exist
+#print axioms CAFrequency.ca_enumerations_exist
+
+#check CAFrequency.adjacent_ca_common_parameter
+#print axioms CAFrequency.adjacent_ca_common_parameter
+
+#check CAFrequency.ca_threshold_coordinates_exist
+#print axioms CAFrequency.ca_threshold_coordinates_exist
+
+#check CAFrequency.ca_threshold_log_increment
+#print axioms CAFrequency.ca_threshold_log_increment
+
+#check CAFrequency.ca_slope_mean_value
+#print axioms CAFrequency.ca_slope_mean_value
+
+#check CAFrequency.tied_adjacent_log_width
+#print axioms CAFrequency.tied_adjacent_log_width
+
+#check CAFrequency.supports_iff_secants
+#print axioms CAFrequency.supports_iff_secants
+
+#check CAFrequency.adjacent_chord_supports
+#print axioms CAFrequency.adjacent_chord_supports
+
+#check CAFrequency.adjacent_face_endpoint_reversal
+#print axioms CAFrequency.adjacent_face_endpoint_reversal
+
+#check CAFrequency.supporting_edge_can_fail_slope_order
+#print axioms CAFrequency.supporting_edge_can_fail_slope_order
+
+#check CAFrequency.interval_deficit_lower
+#print axioms CAFrequency.interval_deficit_lower
+
+#check CAFrequency.forward_maximal_count
+#print axioms CAFrequency.forward_maximal_count
+
+#check CAFrequency.backward_maximal_count
+#print axioms CAFrequency.backward_maximal_count
+
+#check CAFrequency.remoteObstructionsSmall_of_windowDeficits
+#print axioms CAFrequency.remoteObstructionsSmall_of_windowDeficits
+
+#check CAFrequency.edgeMassTight_of_crowdedFaces
+#print axioms CAFrequency.edgeMassTight_of_crowdedFaces
+
+#check CAFrequency.edgeMassTight_of_windowDeficits
+#print axioms CAFrequency.edgeMassTight_of_windowDeficits
+
+#check CAFrequency.positive_contact_density_of_tight
+#print axioms CAFrequency.positive_contact_density_of_tight
+
+#check CAFrequency.positive_jump_frequency_of_tight
+#print axioms CAFrequency.positive_jump_frequency_of_tight
+
+#check CAFrequency.positive_single_edge_jump
+#print axioms CAFrequency.positive_single_edge_jump
+
+#check CAFrequency.risingPrimeCandidate_of_steps
+#print axioms CAFrequency.risingPrimeCandidate_of_steps
+
+#check CAFrequency.ca_candidate_forces_jump
+#print axioms CAFrequency.ca_candidate_forces_jump
+
+#check CAFrequency.supported_prime_edge_forces_jump
+#print axioms CAFrequency.supported_prime_edge_forces_jump
+
+#check CAFrequency.ca_slope_rises_across_narrow_fresh_pair
+#print axioms CAFrequency.ca_slope_rises_across_narrow_fresh_pair
+
+#check CAFrequency.fresh_ca_abscissa_size
+#print axioms CAFrequency.fresh_ca_abscissa_size
+
+#check CAFrequency.spoiled_log_window_starts_negligible
+#print axioms CAFrequency.spoiled_log_window_starts_negligible
+
+#check CAFrequency.positiveFrequency_of_windowAnchorCounting
+#print axioms CAFrequency.positiveFrequency_of_windowAnchorCounting
+
+#check CAFrequency.positive_rising_candidates_of_mastrostefano
+#print axioms CAFrequency.positive_rising_candidates_of_mastrostefano
+
+#check CAFrequency.thresholdGaps_mass_le
+#print axioms CAFrequency.thresholdGaps_mass_le
+
+#check CAFrequency.longReversalsCrowded_of_threshold_bound
+#print axioms CAFrequency.longReversalsCrowded_of_threshold_bound
+
+#check CAFrequency.windowDeficitsSmall_of_crowdedWindowsRare
+#print axioms CAFrequency.windowDeficitsSmall_of_crowdedWindowsRare
+
+#check CAFrequency.crowded_mass_le_square
+#print axioms CAFrequency.crowded_mass_le_square
+
+#check CAFrequency.upper_tail_first_moment_of_unweighted_majorant
+#print axioms CAFrequency.upper_tail_first_moment_of_unweighted_majorant
+
+#check CAFrequency.prime_anchor_pairs_bound
+#print axioms CAFrequency.prime_anchor_pairs_bound
+
+#check CAFrequency.support_budget_implies_alpha_bound
+#print axioms CAFrequency.support_budget_implies_alpha_bound
+
+#check CAFrequency.ca_density_and_large_jumps_of_threshold_inputs
+#print axioms CAFrequency.ca_density_and_large_jumps_of_threshold_inputs
+
+#check CAFrequency.ca_density_and_large_jumps_of_prime_window_inputs
+#print axioms CAFrequency.ca_density_and_large_jumps_of_prime_window_inputs
+
+#check CAFrequency.ca_one_prime_zero_skip_of_threshold_inputs
+#print axioms CAFrequency.ca_one_prime_zero_skip_of_threshold_inputs

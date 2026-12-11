@@ -1,0 +1,51 @@
+# Paper II analytic premises
+
+External mathematical results in the recovered Lean proofs are ordinary theorem arguments. The audited kernel dependencies are `propext`, `Classical.choice` and `Quot.sound`. The [Lean ledger](PAPER_II_LEAN_STATUS.md) identifies which source and exact declaration types are available. The mathematical formulations below follow manuscript v1.1 and the recovered audit. Exact final Lean bindings require the later snapshot.
+
+## Classical arithmetic and PG
+
+| Input | Mathematical content and use |
+|---|---|
+| Prime number theorem | $\pi(x)\sim x/\log x$ and the equivalent Chebyshev form $\vartheta(x)\sim x$. Gives the threshold-index and log-abscissa asymptotics, the unit threshold-gap mean, and the window-prefix conversions. |
+| Classical tie multiplicity | A fixed positive critical level contains at most two exponent events $(p,b)$. The individual thresholds are strictly decreasing in $b$ at a fixed prime. Three equal events at different primes violate the six exponentials theorem, since the logarithms of the three primes are rationally independent, the level is irrational and all three corresponding prime powers are rational. Manuscript v1.1 §2 cites Lang's *Introduction to Transcendental Numbers* and Erdős–Nicolas, *Répartition des nombres superabondants*, Proposition 4. |
+| Mertens' product theorem | $\prod_{p\le x}(1-1/p)^{-1}\sim e^\gamma\log x$. Supplies the ordinate factor in the full slope asymptotic and hence margin conservation. |
+| **PG** | Enumerate the primes as $p_j$ and set $g_j=(p_{j+1}-p_j)/\log p_j$. For every fixed $r\ge 1$, $n^{-1}\sum_{j=1}^n\delta_{(g_j,\dots,g_{j+r-1})}$ converges weakly to $\operatorname{Exp}(1)^{\otimes r}$. This is an unproved hypothesis for the exact arithmetic limits. The radius is fixed while the sample grows. |
+
+The classical CA optimizer, complete enumeration, contact uniqueness and divisibility used in the arithmetic deductions come from the pinned all-ties baseline. [Paper I source](https://github.com/LouisMlt/ca-contact-jumps/tree/7e68dcda685b774c8b26d635eadc74e3e00c1a47) · [Erdős–Nicolas](https://doi.org/10.24033/bsmf.1793)
+
+## Mastrostefano's prime-window input
+
+For every fixed integer $m\ge0$, there is $\lambda_0(m)>0$ such that for every fixed $0<\lambda<\lambda_0(m)$ there exist $c(m,\lambda)>0$ and $X_0(m,\lambda)$ with
+
+$$
+\#\{n\in\mathbb N:1\le n\le X,\ \#([n,n+\lambda\log n]\cap\mathbb P)=m\}\ge c(m,\lambda)X
+\quad(X\ge X_0).
+$$
+
+Theorem 1.1 gives this eventual lower bound for each such $m,\lambda$ using the closed windows in its definition (1.1). Replacing $1\le n\le X$ by the Lean prefix convention changes at most two starts, and the real upper endpoint can be floored when counting integer primes. The width and the lower density may depend on $m$, and the cutoff may depend on both $m$ and the width. The source supplies a positive proportion of starts. Controlling exceptional transitions and mapping the surviving starts to actual CA blocks require the separate arithmetic transfer. [Mastrostefano, Theorem 1.1](https://arxiv.org/abs/1812.11784) · [Recovered `MastrostefanoInput`](ca-contact-frequency/CAFrequency/PrimeWindows.lean)
+
+## Weighted prime-pair input for the coefficient 3.454
+
+Let $B=3.454$ and define
+
+$$
+c_0=\prod_{p>2}\Bigl(1-\frac1{(p-1)^2}\Bigr),\qquad
+S(2n)=2c_0\prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2},\qquad S(2n-1)=0.
+$$
+
+For each fixed $A>0$ and $\varepsilon>0$, the manuscript uses the bound, uniformly for positive even $h\le(\log X)^A$ at all sufficiently large $X$,
+
+$$
+\sum_{\substack{p,\,p+h\ \mathrm{prime}\\p+h\le X}}\log p\,\log(p+h)
+\le (B+\varepsilon)S(h)X.
+$$
+
+Bazzanella–Languasco–Zaccagnini define $Z(X;2n)$ with both primes at most $X$ in (1). Their Lemma 2 and the following paragraph give $B=3.454$ for $n\le\log^A X$, attributing the result to Fouvry–Grupp. The range stated above for $h=2n$ lies inside that range. The application takes $h<\lfloor t\log X\rfloor$ at fixed $t$ and can use any $A>1$, including for the enlarged endpoint $X+\lfloor t\log X\rfloor$. Converting the weighted bound into an unweighted count only costs a uniform lower logarithmic weight above $X/\log^4 X$ and a small-prime error below it. [Bazzanella–Languasco–Zaccagnini, equations (1)–(2) and Lemma 2](https://arxiv.org/abs/0809.2967) · [Fouvry–Grupp, *On the switching principle in sieve theory*](https://doi.org/10.1515/crll.1986.370.101)
+
+The same reference's Lemma 3 prints a mean of one for $S(n)$ as defined in its (2), which includes the factor two at the even shift $2n$. For the displayed series, write $S(2n)=2c_0\sum_{d\mid n} f(d)$ with $f(d)=\prod_{p\mid d}(p-2)^{-1}$ for odd squarefree $d$ and $f(d)=0$ otherwise. The convergent Euler product gives $\sum_d f(d)/d=1/c_0$. Averaging over $n$ gives mean two. Averaging over all shifts, with odd shifts assigned zero, gives mean one. The triangular average is consequently $\sum_{1\le h<H}(H-h)S(h)\sim H^2/2$. Counting ordered pairs contributes a separate factor of two to the factorial second moment. Odd shifts have at most one pair involving the prime 2. This gives the coefficient $B$ of $t^2$ in the second-moment upper bound. The final status records kernel verification of the scalar normalization and the reduction to CA prefix averages.
+
+## Restricted-range sieve inputs and the early arithmetic archive
+
+The recovered `ca_density_and_large_jumps_of_prime_window_inputs` takes `ThresholdReversalBound`, `CrowdedWindowsRare`, `MastrostefanoInput`, and `CleanWindowAccounting` in addition to the sequence and parameter data. The recovered prime-quotient zero-skip theorem takes `ReversalEndpointsLocated` and `UniformlyLocallyOrdered` along with the threshold and crowding premises. In `UniformlyLocallyOrdered` the positive density constant is chosen before the fixed guard radius and the eventual cutoff may depend on the radius. The source also exposes `UnweightedMajorantMoment`: for each fixed positive width $t$ a majorant has dyadic mean squared deviation from $ct$ tending to $Kt$, with constants $c,K$ common to the widths. [Exact recovered inputs and analytic references](ca-contact-frequency/EXTERNAL_INPUTS.md) · [Declaration types](ca-contact-frequency/reports/declarations-and-axioms.log)
+
+The later theorem for $3/4<\alpha<1$ takes PNT, classical tie multiplicity, Mastrostefano, `FourthMomentSieve` and `GuardMomentSieve`. The later status reports the uniform-envelope reduction from the guard moments. The divisor-sum estimates used to supply these premises are external mathematical deductions. The earlier audit identifies the relevant preprint's Propositions 4.2 and 5.1 and Lemma 5.4. The earlier inputs above have their own Lean definitions. Establishing equality with, or sufficiency for, the exact later premises requires the final declarations and proof report. [Divisor-sum preprint cited in the arithmetic audit](https://github.com/openai/math/blob/main/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf)

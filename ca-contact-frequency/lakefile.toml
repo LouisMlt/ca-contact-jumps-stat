@@ -1,0 +1,11 @@
+name = "ca_contact_frequency"
+version = "0.1.0"
+defaultTargets = ["CAFrequency"]
+
+[[require]]
+name = "ca_all_ties_followup"
+git = "https://github.com/LouisMlt/ca-contact-jumps"
+rev = "7e68dcda685b774c8b26d635eadc74e3e00c1a47"
+
+[[lean_lib]]
+name = "CAFrequency"
