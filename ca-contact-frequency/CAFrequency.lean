@@ -6,3 +6,7 @@ import CAFrequency.PrimeWindows
 import CAFrequency.Ties
 import CAFrequency.CAThresholdScales
 import CAFrequency.ContactSaturation
+import CAFrequency.ThresholdGapMean
+import CAFrequency.LocalSecants
+import CAFrequency.PrimeGapProduct
+import CAFrequency.EmpiricalTransfer

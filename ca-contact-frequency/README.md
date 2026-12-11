@@ -43,3 +43,20 @@ lake env lean audit/Conservation.lean
 lake env leanchecker -v CAFrequency.CAThresholdScales
 lake env leanchecker -v CAFrequency.ContactSaturation
 ```
+
+## Fixed-window comparison
+
+`tendsto_clean_pair_log_slope_expansion` gives the rescaled slope change $1-\alpha-(q-p)/\log p$ with vanishing error for clean prime pairs with bounded normalized gaps and the classical log-size scale. `log_weighted_exp_mean_eq_derivative` treats secants with their actual positive widths. The local secant lemmas relate the restricted margins to global supporting lines, and `ca_threshold_gap_empirical_mean_of_threshold_scales` gives mean one for the full threshold-gap sequence. `PrimeGapProductHypothesis` states weak convergence of each fixed block of consecutive normalized prime gaps. [Types and kernel axioms](reports/window-comparison-declarations.log)
+
+```sh
+lake build
+lake env lean audit/WindowComparison.lean
+```
+
+`primeGap_modelMargins_of_PG` gives the joint law of integrated-walk margins evaluated on actual prime-gap blocks. `empiricalProbability_tendsto_of_prefixMatching` shows that weak limits transfer under injective comparisons on all but a vanishing fraction of both prefixes. [Cross-project types and kernel axioms](reports/fixed-window-pg-declarations.log)
+
+```sh
+(cd ../borel-renewal && lake build)
+LEAN_PATH="$(realpath ../borel-renewal/.lake/build/lib/lean)${LEAN_PATH:+:$LEAN_PATH}" \
+  lake env lean audit/FixedWindowPG.lean
+```

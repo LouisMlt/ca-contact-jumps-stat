@@ -1,0 +1,116 @@
+@CAFrequency.ca_clean_slope_factorization : ∀ {a : ℕ → ℕ},
+  CAFrequency.CATailEnumeration a →
+    ∀ {i k p : ℕ} {α : ℝ},
+      0 < α →
+        Nat.Prime p →
+          ¬p ∣ a i →
+            a (i + 1) = a i * p →
+              CAFrequency.caSlope k α a i =
+                FixedLevelFaithful.rho (a i) ^ k * FixedLevelFaithful.A k ↑p /
+                  (Real.log ↑p * α * FixedLevelFaithful.avgDerivative (Real.log ↑(a i)) (Real.log ↑p) α)
+@CAFrequency.log_normalizedPowerIncrement_lipschitz : ∀ {α u v : ℝ},
+  0 < α →
+    0 < u →
+      0 < v →
+        |Real.log (CAFrequency.normalizedPowerIncrement α u) - Real.log (CAFrequency.normalizedPowerIncrement α v)| ≤
+          |α - 1| * |u - v|
+@CAFrequency.ca_clean_pair_log_slope_change : ∀ {a : ℕ → ℕ},
+  CAFrequency.CATailEnumeration a →
+    ∀ {i k p q : ℕ} {α : ℝ},
+      1 ≤ k →
+        0 < α →
+          Nat.Prime p →
+            Nat.Prime q →
+              ¬p ∣ a i →
+                ¬q ∣ a (i + 1) →
+                  a (i + 1) = a i * p →
+                    a (i + 2) = a (i + 1) * q →
+                      Real.log (CAFrequency.caSlope k α a (i + 1) / CAFrequency.caSlope k α a i) =
+                        CAFrequency.cleanPairLogSlopeChange k α (Real.log ↑(a i)) ↑p ↑q
+@CAFrequency.tendsto_clean_pair_log_slope_expansion : ∀ {ι : Type u_1} {l : Filter ι} {k : ℕ},
+  0 < k →
+    ∀ {α K : ℝ},
+      0 < α →
+        ∀ {p q t : ι → ℝ},
+          (∀ (i : ι), 1 < p i) →
+            (∀ (i : ι), p i ≤ q i) →
+              (∀ (i : ι), 0 < t i) →
+                Filter.Tendsto p l Filter.atTop →
+                  Filter.Tendsto (fun i => t i / p i) l (nhds 1) →
+                    (∀ (i : ι), q i - p i ≤ K * Real.log (p i)) →
+                      Filter.Tendsto
+                        (fun i =>
+                          p i / Real.log (p i) * CAFrequency.cleanPairLogSlopeChange k α (t i) (p i) (q i) -
+                            (1 - α - (q i - p i) / Real.log (p i)))
+                        l (nhds 0)
+@CAFrequency.log_weighted_exp_mean_eq_derivative : ∀ {ι : Type u_1} (F : Finset ι),
+  F.Nonempty →
+    ∀ (w b : ι → ℝ),
+      (∀ i ∈ F, 0 < w i) →
+        ∀ {h : ℝ},
+          0 < h →
+            ∃ t ∈ Set.Ioo 0 h,
+              Real.log ((∑ i ∈ F, w i * Real.exp (h * b i)) / ∑ i ∈ F, w i) / h =
+                (∑ i ∈ F, w i * Real.exp (t * b i) * b i) / ∑ i ∈ F, w i * Real.exp (t * b i)
+@CAFrequency.isContact_iff_secantExtrema : ∀ {x y : ℕ → ℝ},
+  StrictMono x →
+    StrictMono y →
+      ∀ (i : ℕ),
+        BddAbove (CAFrequency.secant x y (i + 1) '' Set.Ioi (i + 1)) →
+          (CAFrequency.IsContact x y (i + 1) ↔
+            CAFrequency.rightSecantSup x y (i + 1) ≤ CAFrequency.leftSecantInf x y (i + 1))
+@CAFrequency.supportingMargin_le_local : ∀ {x y : ℕ → ℝ},
+  StrictMono x →
+    StrictMono y →
+      ∀ (R i : ℕ),
+        BddAbove (CAFrequency.secant x y (i + 1) '' Set.Ioi (i + 1)) →
+          CAFrequency.supportingMargin x y (i + 1) ≤ max (CAFrequency.localSignedSupportingMargin x y R (i + 1)) 0
+@CAFrequency.positive_local_margin_le_adjacent : ∀ {x y : ℕ → ℝ},
+  StrictMono x →
+    StrictMono y →
+      ∀ (R i : ℕ),
+        max (CAFrequency.localSignedSupportingMargin x y R (i + 1)) 0 ≤
+          ↑(i + 1) * max (Real.log (CAFrequency.edgeSlope x y i) - Real.log (CAFrequency.edgeSlope x y (i + 1))) 0
+@CAFrequency.ca_threshold_gap_empirical_mean_of_threshold_scales : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ},
+  CAFrequency.SharedThresholdCoordinates a z →
+    CAFrequency.CAThresholdScales a z γ →
+      Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.thresholdGaps z)) Filter.atTop (nhds 1)
+CAFrequency.PrimeGapProductHypothesis : Prop
+CAFrequency.primeGapBlock_continuous_statistics_of_PG : CAFrequency.PrimeGapProductHypothesis →
+  ∀ {r : ℕ},
+    0 < r →
+      ∀ {Ω : Type u_1} [inst : TopologicalSpace Ω] [inst_1 : MeasurableSpace Ω] [inst_2 : BorelSpace Ω]
+        {f : (Fin r → ℝ) → Ω},
+        Continuous f →
+          Filter.Tendsto (CAFrequency.empiricalProbability (f ∘ CAFrequency.primeGapBlock r)) Filter.atTop
+            (nhds ((CAFrequency.exponentialGapProduct r).map f))
+CAFrequency.primeGapBlock_continuity_set_of_PG : CAFrequency.PrimeGapProductHypothesis →
+  ∀ {r : ℕ},
+    0 < r →
+      ∀ {Ω : Type u_1} [inst : PseudoMetricSpace Ω] [inst_1 : MeasurableSpace Ω] [BorelSpace Ω] {f : (Fin r → ℝ) → Ω},
+        Continuous f →
+          ∀ {s : Set Ω},
+            ↑((CAFrequency.exponentialGapProduct r).map f) (frontier s) = 0 →
+              Filter.Tendsto (fun N => ↑(CAFrequency.empiricalProbability (f ∘ CAFrequency.primeGapBlock r) N) s)
+                Filter.atTop (nhds (↑((CAFrequency.exponentialGapProduct r).map f) s))
+@CAFrequency.empiricalProbability_tendsto_of_prefixMatching : ∀ {Ω : Type u_1} [inst : PseudoMetricSpace Ω]
+  [inst_1 : MeasurableSpace Ω] [inst_2 : BorelSpace Ω] [MeasurableSingletonClass Ω] {a b : ℕ → Ω}
+  {μ : MeasureTheory.ProbabilityMeasure Ω},
+  CAFrequency.PrefixMatching a b →
+    Filter.Tendsto (CAFrequency.empiricalProbability b) Filter.atTop (nhds μ) →
+      Filter.Tendsto (CAFrequency.empiricalProbability a) Filter.atTop (nhds μ)
+'CAFrequency.ca_clean_slope_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.log_normalizedPowerIncrement_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_clean_pair_log_slope_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.tendsto_clean_pair_log_slope_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.log_weighted_exp_mean_eq_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.isContact_iff_secantExtrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.supportingMargin_le_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.positive_local_margin_le_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_threshold_gap_empirical_mean_of_threshold_scales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CAFrequency.PrimeGapProductHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primeGapBlock_continuous_statistics_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primeGapBlock_continuity_set_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.empiricalProbability_tendsto_of_prefixMatching' depends on axioms: [propext, Classical.choice, Quot.sound]

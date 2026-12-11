@@ -28,7 +28,7 @@ structure CAThresholdScales (a : ℕ → ℕ) (z : ℕ → ℝ) (γ : ℝ) : Pro
     (caIndexLog i + Real.log (caIndexLog i))) atTop (𝓝 0)
   ordinate : Tendsto (fun i => Real.log (rho (a i)) - Real.log (caIndexLog i)) atTop (𝓝 γ)
 
-private theorem tendsto_logThreshold_atTop {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+theorem tendsto_logThreshold_atTop {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
     (h : CAThresholdScales a z γ) : Tendsto (Real.log ∘ z) atTop atTop := by
   have hbase := tendsto_atTop_add_const_right atTop (-1 : ℝ) tendsto_caIndexLog_atTop
   apply tendsto_atTop_mono' atTop _ hbase
@@ -39,7 +39,7 @@ private theorem tendsto_logThreshold_atTop {a : ℕ → ℕ} {z : ℕ → ℝ} {
   change (-1 : ℝ) < Real.log (z i) - (caIndexLog i + Real.log (caIndexLog i)) at he
   linarith
 
-private theorem tendsto_log_logThreshold_sub_index {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+theorem tendsto_log_logThreshold_sub_index {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
     (hz : ∀ i, 1 < z i) (h : CAThresholdScales a z γ) :
     Tendsto (fun i => Real.log (Real.log (z i)) - Real.log (caIndexLog i)) atTop (𝓝 0) := by
   have hs : Tendsto (fun x : ℝ => Real.log x / x) atTop (𝓝 0) := by
@@ -115,6 +115,45 @@ private theorem tendsto_log_caIndexLog_succ_sub :
     rw [← Real.log_div (caIndexLog_pos (i + 1)).ne' (caIndexLog_pos i).ne']
     convert Real.log_le_sub_one_of_pos (div_pos (caIndexLog_pos (i + 1)) (caIndexLog_pos i)) using 1
     field_simp [(caIndexLog_pos i).ne']
+
+theorem tendsto_logThreshold_succ_sub {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+    (h : CAThresholdScales a z γ) :
+    Tendsto (fun i => Real.log (z (i + 1)) - Real.log (z i)) atTop (𝓝 0) := by
+  have hs : Tendsto (fun i : ℕ => i + 1) atTop atTop :=
+    (strictMono_nat_of_lt_succ fun i => show i + 1 < (i + 1) + 1 by omega).tendsto_atTop
+  have hb := (((h.threshold.comp hs).sub h.threshold).add tendsto_caIndexLog_succ_sub).add
+    tendsto_log_caIndexLog_succ_sub
+  simpa only [sub_self, add_zero] using hb.congr (fun i => by dsimp; ring)
+
+theorem ca_threshold_index_asymptotic_of_threshold_scales {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+    (hz : ∀ i, 1 < z i) (h : CAThresholdScales a z γ) :
+    Tendsto (fun i => (z i / Real.log (z i)) / (i : ℝ)) atTop (𝓝 1) := by
+  have hlog := h.threshold.sub (tendsto_log_logThreshold_sub_index hz h)
+  have hscale : Tendsto (fun i => (z i / Real.log (z i)) / ((i : ℝ) + 2)) atTop (𝓝 1) := by
+    have he := Real.continuous_exp.continuousAt.tendsto.comp hlog
+    simp only [sub_self, Real.exp_zero] at he
+    refine he.congr (fun i => ?_)
+    have ha := (zero_lt_one.trans (hz i)).ne'
+    have hb := (Real.log_pos (hz i)).ne'
+    have hc : (i : ℝ) + 2 ≠ 0 := by positivity
+    have hpos : 0 < (z i / Real.log (z i)) / ((i : ℝ) + 2) := by
+      exact div_pos (div_pos (zero_lt_one.trans (hz i)) (Real.log_pos (hz i))) (by positivity)
+    rw [← Real.exp_log hpos, Real.log_div (div_ne_zero ha hb) hc, Real.log_div ha hb]
+    dsimp [caIndexLog]
+    ring
+  have hinv := tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop (R := ℝ))
+  have hratio : Tendsto (fun i : ℕ => ((i : ℝ) + 2) / (i : ℝ)) atTop (𝓝 1) := by
+    have he := (tendsto_const_nhds (x := (1 : ℝ))).add (hinv.const_mul 2)
+    simp only [mul_zero, add_zero] at he
+    refine he.congr' ?_
+    filter_upwards [eventually_ge_atTop (1 : ℕ)] with i hi
+    have hi0 : (i : ℝ) ≠ 0 := by exact_mod_cast (show i ≠ 0 by omega)
+    dsimp
+    field_simp [hi0]
+  have he := hscale.mul hratio
+  rw [mul_one] at he
+  exact he.congr (fun i => by
+    rw [← mul_div_assoc, div_mul_cancel₀ _ (show (i : ℝ) + 2 ≠ 0 by positivity)])
 
 private theorem tendsto_sub_of_between_successive {w v f : ℕ → ℝ} {L : ℝ}
     (h : Tendsto (fun i => w i - f i) atTop (𝓝 L))

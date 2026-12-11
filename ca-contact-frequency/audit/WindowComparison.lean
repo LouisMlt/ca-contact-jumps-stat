@@ -1,0 +1,29 @@
+import CAFrequency
+
+#check @CAFrequency.ca_clean_slope_factorization
+#check @CAFrequency.log_normalizedPowerIncrement_lipschitz
+#check @CAFrequency.ca_clean_pair_log_slope_change
+#check @CAFrequency.tendsto_clean_pair_log_slope_expansion
+#check @CAFrequency.log_weighted_exp_mean_eq_derivative
+#check @CAFrequency.isContact_iff_secantExtrema
+#check @CAFrequency.supportingMargin_le_local
+#check @CAFrequency.positive_local_margin_le_adjacent
+#check @CAFrequency.ca_threshold_gap_empirical_mean_of_threshold_scales
+#check CAFrequency.PrimeGapProductHypothesis
+#check @CAFrequency.primeGapBlock_continuous_statistics_of_PG
+#check @CAFrequency.primeGapBlock_continuity_set_of_PG
+#check @CAFrequency.empiricalProbability_tendsto_of_prefixMatching
+
+#print axioms CAFrequency.ca_clean_slope_factorization
+#print axioms CAFrequency.log_normalizedPowerIncrement_lipschitz
+#print axioms CAFrequency.ca_clean_pair_log_slope_change
+#print axioms CAFrequency.tendsto_clean_pair_log_slope_expansion
+#print axioms CAFrequency.log_weighted_exp_mean_eq_derivative
+#print axioms CAFrequency.isContact_iff_secantExtrema
+#print axioms CAFrequency.supportingMargin_le_local
+#print axioms CAFrequency.positive_local_margin_le_adjacent
+#print axioms CAFrequency.ca_threshold_gap_empirical_mean_of_threshold_scales
+#print axioms CAFrequency.PrimeGapProductHypothesis
+#print axioms CAFrequency.primeGapBlock_continuous_statistics_of_PG
+#print axioms CAFrequency.primeGapBlock_continuity_set_of_PG
+#print axioms CAFrequency.empiricalProbability_tendsto_of_prefixMatching

@@ -1,0 +1,14 @@
+CAFrequency.primeGap_modelMargins_of_PG : CAFrequency.PrimeGapProductHypothesis →
+  ∀ {ι : Type u_1} [inst : Fintype ι] (δ : ℝ) (Q : ℕ) (lo : ℤ) {r : ℕ},
+    0 < r →
+      ∀ (root : ι → ℤ),
+        (∀ (i : ι), lo ≤ root i - ↑Q + 1) →
+          (∀ (i : ι), root i + ↑Q + 1 < lo + ↑r) →
+            Tendsto
+              (CAFrequency.empiricalProbability
+                (BorelRenewal.gapBlockSignedMargins δ Q lo r root ∘ CAFrequency.primeGapBlock r))
+              atTop (𝓝 (CAFrequency.modelMarginLaw δ Q root))
+@CAFrequency.margin_coordinate_level_null : ∀ {ι : Type u_1} {δ t : ℝ},
+  0 ≤ δ → 0 ≤ t → ∀ (Q : ℕ) (root : ι → ℤ) (i : ι), ↑(CAFrequency.modelMarginLaw δ Q root) {v | v i = t} = 0
+'CAFrequency.primeGap_modelMargins_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.margin_coordinate_level_null' depends on axioms: [propext, Classical.choice, Quot.sound]

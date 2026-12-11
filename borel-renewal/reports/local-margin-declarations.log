@@ -58,6 +58,15 @@ BorelRenewal.localPatternEvent_tendsto : ∀ (δ : ℝ) (F : Finset ℤ) (p : �
           (∀ (i : Fin k), c (↑i + 1) = c ↑i + ↑(n i) + 1) →
             BorelRenewal.bilateralExp {E | BorelRenewal.FaceWord (BorelRenewal.bilateralPath δ E) c k} =
               ENNReal.ofReal (1 - δ) * ∏ i, BorelRenewal.borelMass δ (n i)
+@BorelRenewal.localSignedMargin_nonnegative_level_null : ∀ {δ t : ℝ},
+  0 ≤ δ → 0 ≤ t → ∀ (Q : ℕ) (x : ℤ), BorelRenewal.bilateralExp {E | BorelRenewal.localSignedMargin δ Q x E = t} = 0
+@BorelRenewal.continuous_gapBlockSignedMargins : ∀ {ι : Type u_1} (δ : ℝ) (Q : ℕ) (lo : ℤ) (r : ℕ) (root : ι → ℤ),
+  Continuous (BorelRenewal.gapBlockSignedMargins δ Q lo r root)
+@BorelRenewal.measure_map_gapBlockSignedMargins : ∀ {ι : Type u_1} (δ : ℝ) (Q : ℕ) (lo : ℤ) (r : ℕ) (root : ι → ℤ),
+  (∀ (i : ι), lo ≤ root i - ↑Q + 1) →
+    (∀ (i : ι), root i + ↑Q + 1 < lo + ↑r) →
+      MeasureTheory.Measure.map (BorelRenewal.gapBlockSignedMargins δ Q lo r root) (BorelRenewal.iidExp r) =
+        MeasureTheory.Measure.map (fun E i => BorelRenewal.localSignedMargin δ Q (root i) E) BorelRenewal.bilateralExp
 'BorelRenewal.bilateral_window_exterior_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorelRenewal.localSignedMargin_eq_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorelRenewal.localSignedMargin_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -68,3 +77,6 @@ BorelRenewal.localPatternEvent_tendsto : ∀ (δ : ℝ) (F : Finset ℤ) (p : �
 'BorelRenewal.mem_localContactEvent_iff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorelRenewal.localPatternEvent_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorelRenewal.global_facePattern_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.localSignedMargin_nonnegative_level_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.continuous_gapBlockSignedMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.measure_map_gapBlockSignedMargins' depends on axioms: [propext, Classical.choice, Quot.sound]

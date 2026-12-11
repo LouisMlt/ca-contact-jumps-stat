@@ -112,6 +112,26 @@ theorem localSignedMargin_strict_tail {δ t : ℝ} (hδ : 0 ≤ δ) (ht : 0 ≤ 
       windowBase δ Q * ENNReal.ofReal (Real.exp (-t)) :=
   localComparison_tail hδ ht Q x true
 
+theorem localSignedMargin_nonnegative_level_null {δ t : ℝ} (hδ : 0 ≤ δ) (ht : 0 ≤ t)
+    (Q : ℕ) (x : ℤ) : bilateralExp {E | localSignedMargin δ Q x E = t} = 0 := by
+  let A : Set ExpSample := {E | t ≤ localSignedMargin δ Q x E}
+  let B : Set ExpSample := {E | t < localSignedMargin δ Q x E}
+  have hB : MeasurableSet B := measurableSet_lt measurable_const (measurable_localSignedMargin ..)
+  have hBA : B ⊆ A := by
+    intro E h
+    change t < localSignedMargin δ Q x E at h
+    change t ≤ localSignedMargin δ Q x E
+    exact h.le
+  have he : {E | localSignedMargin δ Q x E = t} = A \ B := by
+    ext E
+    change (localSignedMargin δ Q x E = t) ↔ _
+    simp only [A, B, Set.mem_sdiff, Set.mem_ofPred_eq, not_lt]
+    exact ⟨fun h => ⟨h.symm.le, h.le⟩, fun h => le_antisymm h.2 h.1⟩
+  rw [he, measure_sdiff hBA hB.nullMeasurableSet (measure_ne_top _ _)]
+  change bilateralExp {E | t ≤ localSignedMargin δ Q x E} -
+    bilateralExp {E | t < localSignedMargin δ Q x E} = 0
+  rw [localSignedMargin_tail hδ ht, localSignedMargin_strict_tail hδ ht, tsub_self]
+
 theorem localSignedMargin_positive_mean {δ : ℝ} (hδ : 0 ≤ δ) (Q : ℕ) (x : ℤ) :
     ∫⁻ E, ENNReal.ofReal (localPositiveMargin δ Q x E) ∂bilateralExp = windowBase δ Q := by
   rw [lintegral_eq_lintegral_meas_le bilateralExp (f := localPositiveMargin δ Q x)

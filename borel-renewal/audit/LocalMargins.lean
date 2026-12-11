@@ -1,4 +1,4 @@
-import BorelRenewal.LocalPatterns
+import BorelRenewal.LocalBlocks
 
 #check @BorelRenewal.bilateral_window_exterior_slopes
 #check @BorelRenewal.localSignedMargin_eq_secants
@@ -10,6 +10,9 @@ import BorelRenewal.LocalPatterns
 #check @BorelRenewal.mem_localContactEvent_iff_support
 #check @BorelRenewal.localPatternEvent_tendsto
 #check @BorelRenewal.global_facePattern_probability
+#check @BorelRenewal.localSignedMargin_nonnegative_level_null
+#check @BorelRenewal.continuous_gapBlockSignedMargins
+#check @BorelRenewal.measure_map_gapBlockSignedMargins
 
 #print axioms BorelRenewal.bilateral_window_exterior_slopes
 #print axioms BorelRenewal.localSignedMargin_eq_secants
@@ -21,3 +24,6 @@ import BorelRenewal.LocalPatterns
 #print axioms BorelRenewal.mem_localContactEvent_iff_support
 #print axioms BorelRenewal.localPatternEvent_tendsto
 #print axioms BorelRenewal.global_facePattern_probability
+#print axioms BorelRenewal.localSignedMargin_nonnegative_level_null
+#print axioms BorelRenewal.continuous_gapBlockSignedMargins
+#print axioms BorelRenewal.measure_map_gapBlockSignedMargins

@@ -33,20 +33,24 @@ theorem secant_pos {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
     {i j : ℕ} (hij : i < j) : 0 < secant x y i j :=
   div_pos (sub_pos.mpr (hy hij)) (sub_pos.mpr (hx hij))
 
-private theorem leftSecants_finite (x y : ℕ → ℝ) (i : ℕ) :
+theorem leftSecants_finite (x y : ℕ → ℝ) (i : ℕ) :
     ((fun j => secant x y j i) '' Iio i).Finite :=
   (finite_Iio i).image _
 
-theorem leftSecantInf_pos {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
-    {i : ℕ} (hi : 0 < i) : 0 < leftSecantInf x y i := by
-  obtain ⟨j, hj, hleast⟩ := Set.exists_min_image (Iio i) (fun j => secant x y j i)
-    (finite_Iio i) ⟨0, hi⟩
-  have hmin : IsLeast ((fun j => secant x y j i) '' Iio i) (secant x y j i) := by
+theorem sInf_leftSecants_pos {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
+    {i : ℕ} {D : Set ℕ} (hD : D.Finite) (hne : D.Nonempty) (hleft : D ⊆ Iio i) :
+    0 < sInf ((fun j => secant x y j i) '' D) := by
+  obtain ⟨j, hj, hleast⟩ := Set.exists_min_image D (fun j => secant x y j i) hD hne
+  have hmin : IsLeast ((fun j => secant x y j i) '' D) (secant x y j i) := by
     refine ⟨⟨j, hj, rfl⟩, ?_⟩
     rintro _ ⟨k, hk, rfl⟩
     exact hleast k hk
-  rw [leftSecantInf, hmin.csInf_eq]
-  exact secant_pos hx hy hj
+  rw [hmin.csInf_eq]
+  exact secant_pos hx hy (hleft hj)
+
+theorem leftSecantInf_pos {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
+    {i : ℕ} (hi : 0 < i) : 0 < leftSecantInf x y i :=
+  sInf_leftSecants_pos hx hy (finite_Iio i) ⟨0, hi⟩ Subset.rfl
 
 /-- A global support at any vertex bounds all right secants at every vertex. -/
 theorem rightSecants_bddAbove_of_contact {x y : ℕ → ℝ} (hx : StrictMono x) {u : ℕ}
