@@ -5,4 +5,5 @@ title: "Lean supplement for contact density and a conditional Borel law in colos
 authors:
   - family-names: Milhiet
     given-names: Louis
+repository-code: "https://github.com/LouisMlt/ca-contact-jumps-stat"
 abstract: "Lean 4 companion for Paper II. The recovered source formalizes the bilateral stochastic Borel renewal law for the integrated exponential walk. The arithmetic source is pending recovery."

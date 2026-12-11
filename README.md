@@ -1,6 +1,6 @@
 # Contact Density and a Conditional Borel Law in Colossally Abundant Contact Sets
 
-Lean 4 companion for Paper II by Louis Milhiet. The proposed GitHub repository name is `ca-contact-statistics`. The arithmetic model uses the complete numerical sequence of classical colossally abundant states, including all maximizing ties. [Paper I](https://ai.vixra.org/abs/2611.0057) · [Paper I code](https://github.com/LouisMlt/ca-contact-jumps)
+Lean 4 companion for Paper II by Louis Milhiet. The current snapshot contains the stochastic Borel renewal project. The arithmetic source is pending recovery. [Paper I](https://ai.vixra.org/abs/2611.0057) · [Paper I code](https://github.com/LouisMlt/ca-contact-jumps)
 
 ## Recovered source
 
