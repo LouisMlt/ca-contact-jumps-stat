@@ -1,3 +1,6 @@
 .lake/
 *.olean
 *.ilean
+
+/.paper-ii-local/
+/*.tar.gz

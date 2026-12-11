@@ -1,6 +1,6 @@
 # Paper II results and proofs
 
-This document summarizes manuscript v1.1 and the recorded Lean developments. The [Lean ledger](PAPER_II_LEAN_STATUS.md) identifies which declarations can be rebuilt from this checkout.
+This document summarizes the mathematical statements and proofs in manuscript v1.1. The accompanying declaration inventories specify the scope of the Lean projects. [Stochastic declarations](borel-renewal/reports/declarations-and-axioms.log) · [Arithmetic declarations](ca-contact-frequency/reports/declarations-and-axioms.log)
 
 ## The complete CA sequence
 
@@ -72,7 +72,7 @@ p_m(\delta)=e^{-m\delta}\frac{(m\delta)^{m-1}}{m!},\quad m\ge1,
 \qquad p_1(0)=1,\quad p_m(0)=0\ \ (m>1).
 $$
 
-The contact intensity is $1-\delta$, the Palm mean length is $1/(1-\delta)$ and the per-contact zero-skip frequency is $e^{-\delta}$. The manuscript also gives stationarity and ergodicity and a product law for the unit exponential corner margins, independent of all the lengths. See the [archived stochastic audit](borel-renewal/AUDIT.md) and [scope of the marked-law proof](PAPER_II_LEAN_STATUS.md#mathematical-extensions-and-open-claims).
+The contact intensity is $1-\delta$, the Palm mean length is $1/(1-\delta)$ and the per-contact zero-skip frequency is $e^{-\delta}$. The manuscript also proves stationarity, ergodicity and a product law for the unit exponential corner margins, independent of all the lengths. [Stochastic Lean audit](borel-renewal/AUDIT.md)
 
 **Volume and the unmarked proof.** For a face of length $m$, closing the internal gap vector to the simplex of total $m\delta$ gives a cyclic integrated bridge. Except on null hyperplanes, exactly one rotation puts every interior partial sum below the chord, by starting at the unique cyclic maximum. Rotation preserves simplex volume. The volume is $m^{m-2}\delta^{m-1}/(m-1)!$ for $m\ge 2$, and one for a singleton. Finite-hull probability factorization retains the separate first, last, interior and singleton weights. For prescribed consecutive faces with matched exterior padding, the cut exponentials telescope against the internal exponential density. The word probability is the common exterior factor times the product of the Borel masses. Shrinking finite contact events to the global events sends the exterior factor to the contact probability. The resulting cylinder laws identify the full bilateral Palm product, with independent half-sequences. The contact intensity follows from the reciprocal-mean identity by assigning each lattice site to its preceding contact.
 
@@ -110,7 +110,7 @@ The mean margin loss tends to $d_R-\alpha$ by conservation. The near-zero band c
 
 ## Separate positive-frequency theorem for $3/4<\alpha<1$
 
-The later pass records the theorem `CAFrequency.ca_jump_frequencies_above_three_quarters_of_guardMomentSieve`. With PNT, tie multiplicity, the Mastrostefano statement, `FourthMomentSieve` and `GuardMomentSieve`, every fixed $k\ge1$ and $3/4<\alpha<1$ has, on the same genuine CA sequence,
+The separate restricted-range implication in manuscript v1.1 uses PNT, tie multiplicity, the Mastrostefano statement, `FourthMomentSieve` and `GuardMomentSieve`. For every fixed $k\ge1$ and $3/4<\alpha<1$, it gives, on the same genuine CA sequence,
 
 $$
 \liminf_N D_N>0,
@@ -118,4 +118,4 @@ $$
 \qquad\forall M\ge1,\quad\liminf_J\frac{\#\{j\le J: W_j\ge M\}}{J}>0.
 $$
 
-The recovered earlier proofs give these frequency implications with separate threshold and guard inputs. They charge long faces directly using disjoint gap deficits and transfer a positive supply of rising blocks to distinct short faces. The one-prime bound further uses two-sided control of remote obstructions, leaving a positive proportion of globally supporting prime edges. The later status records the clean-window and sieve transfers and the reduction from `GuardMomentSieve` to the required uniform prime envelope. The later theorem's exact Lean type and analytic source-to-premise arguments await recovery of the final snapshot. [Exact recovered frequency theorem types](ca-contact-frequency/reports/declarations-and-axioms.log)
+The Lean project gives frequency implications with explicit threshold and guard inputs. It charges long faces directly using disjoint gap deficits and transfers a positive supply of rising blocks to distinct short faces. The one-prime bound uses two-sided control of remote obstructions, leaving a positive proportion of globally supporting prime edges. The restricted-range result uses the guard moments to supply a uniform prime envelope. [Exact frequency theorem types in this repository](ca-contact-frequency/reports/declarations-and-axioms.log)

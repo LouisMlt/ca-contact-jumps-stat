@@ -6,4 +6,4 @@ authors:
   - family-names: Milhiet
     given-names: Louis
 repository-code: "https://github.com/LouisMlt/ca-contact-jumps-stat"
-abstract: "Lean 4 companion for Paper II. The recovered source formalizes the bilateral stochastic Borel renewal law for the integrated exponential walk and earlier arithmetic CA frequency reductions with explicit analytic premises. The later results and verification record are documented in the repository."
+abstract: "Lean 4 companion for Paper II. It formalizes the bilateral stochastic Borel renewal law for the integrated exponential walk and arithmetic CA frequency reductions with explicit analytic premises."
