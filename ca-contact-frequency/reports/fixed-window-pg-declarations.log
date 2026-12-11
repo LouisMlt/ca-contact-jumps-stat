@@ -1,4 +1,4 @@
-audit/FixedWindowPG.lean:212:4: warning: Try this:
+audit/FixedWindowPG.lean:215:4: warning: Try this:
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -12,6 +12,9 @@ Try this:
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
 
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+audit/FixedWindowPG.lean:640:4: warning: Unused tactic linter: `change (c (J + j.val + 1) - 1) - (c (J + j.val) - 1) = n j + 1 ↔ _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
 CAFrequency.primeGap_modelMargins_of_PG : CAFrequency.PrimeGapProductHypothesis →
   ∀ {ι : Type u_1} [inst : Fintype ι] (δ : ℝ) (Q : ℕ) (lo : ℤ) {r : ℕ},
     0 < r →
@@ -72,9 +75,47 @@ CAFrequency.unitWidthWindowMargin_eq_integrated_walk : ∀ (δ : ℝ) (R : ℕ) 
                         (CAFrequency.prefixMean
                           (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
                         atTop (𝓝 α)
+@CAFrequency.ca_contact_pattern_of_PG : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B : ℕ} (F : Finset ℕ)
+  (bits : ℕ → Bool),
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.ClassicalCAMaxMultiplicityBound B →
+          CAFrequency.CAThresholdScales a z γ →
+            CAFrequency.PrimeRankAsymptotic →
+              CAFrequency.PrimeGapProductHypothesis →
+                0 < k →
+                  0 < α →
+                    α < 1 →
+                      Tendsto
+                        (CAFrequency.prefixMean
+                          (CAFrequency.indicator
+                            (CAFrequency.contactPattern F bits fun i => FixedLevelFaithful.Contact k α (a (i + 1)))))
+                        atTop
+                        (𝓝
+                          (BorelRenewal.bilateralExp
+                              (CAFrequency.modelContactPattern (BorelRenewal.globalContactEvent (1 - α)) F
+                                bits)).toReal)
+@CAFrequency.ca_joint_contact_spacing_of_PG : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B r : ℕ} (n : Fin r → ℕ),
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.ClassicalCAMaxMultiplicityBound B →
+          CAFrequency.CAThresholdScales a z γ →
+            CAFrequency.PrimeRankAsymptotic →
+              CAFrequency.PrimeGapProductHypothesis →
+                0 < k →
+                  0 < α →
+                    α < 1 →
+                      Tendsto
+                        (CAFrequency.prefixMean
+                          (CAFrequency.indicator fun J => ∀ (j : Fin r), c (J + ↑j + 1) - c (J + ↑j) = n j + 1))
+                        atTop (𝓝 (∏ j, (BorelRenewal.borelMass (1 - α) (n j)).toReal))
 'CAFrequency.primeGap_modelMargins_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.margin_coordinate_level_null' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.unitWidthWindowMargin_eq_integrated_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.ca_signed_margin_weak_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.ca_local_margin_mean_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.ca_contact_density_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_contact_pattern_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_joint_contact_spacing_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]

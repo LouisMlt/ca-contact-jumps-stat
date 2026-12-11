@@ -16,3 +16,4 @@ import CAFrequency.CAWindowDomination
 import CAFrequency.CACleanWindowGeometry
 import CAFrequency.CALocalMarginLaw
 import CAFrequency.GlobalContactPatterns
+import CAFrequency.CAFaceWords
