@@ -33,10 +33,13 @@ The declaration report records exact types and `#print axioms` output. The state
 
 ## Supporting-margin conservation
 
-`CAFrequency.ca_supporting_margin_conservation_of_slope_profile` proves that the empirical mean of the supporting margins on the complete CA tail tends to $\alpha$, given the full-sequence elementary log-slope profile. The proof uses the global supporting chords, their width-weighted slope formula and summation by parts. The geometric enumeration includes the reference vertex. Its margin has weight zero.
+`CAFrequency.ca_supporting_margin_conservation_of_threshold_scales` proves that the empirical mean of the supporting margins on the complete CA tail tends to $\alpha$ from the three classical scale asymptotics in `CAThresholdScales`. The proof derives the elementary slope profile, then uses global supporting chords, the width-weighted slope formula and summation by parts. The geometric enumeration includes the reference vertex with margin zero.
+
+`CAFrequency.contact_density_of_conservation_saturation` gives the deterministic passage from fixed-radius means, contact frequencies and small-margin bounds to the global contact density. [Types and kernel axioms](reports/conservation-declarations.log)
 
 ```sh
 lake build
 lake env lean audit/Conservation.lean
-lake env leanchecker -v CAFrequency.CAConservation
+lake env leanchecker -v CAFrequency.CAThresholdScales
+lake env leanchecker -v CAFrequency.ContactSaturation
 ```

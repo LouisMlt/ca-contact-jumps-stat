@@ -26,6 +26,10 @@ The contact intensity and lattice density declarations cover `0 < δ < 1`. The P
 
 The verification reports include the exact theorem types and kernel dependencies. [Declarations and axioms](reports/declarations-and-axioms.log) · [Clean build log](reports/build.log)
 
+## Finite-radius margins
+
+`localSignedMargin_eq_secants` identifies the signed margin with the left-minus-right extremal secants of the integrated walk. `localSignedMargin_tail` and `localSignedMargin_strict_tail` give the exponential tail with prefactor equal to the local contact probability. `localSignedMargin_positive_mean` gives the same prefactor for the positive mean, and `localPatternEvent_tendsto` takes finite patterns to the global hull. [Types and kernel axioms](reports/local-margin-declarations.log)
+
 ## Proof of the renewal law
 
 Fix a word of marked faces and pad each end by the same number of intervals. The left and right outside paths determine two nonnegative secant offsets. Given those outside paths, the independent exponential increments at the cuts have explicit tail probabilities. Their exponents telescope with the internal exponential density, leaving a common factor depending only on the two outside paths and a Borel mass for each marked face. The empty word is the event of a single marked contact with the same outside padding.

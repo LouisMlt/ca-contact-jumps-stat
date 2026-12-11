@@ -62,6 +62,71 @@
                   ∑ i ∈ Finset.range N,
                     CAFrequency.supportingMargin (CAFrequency.caX α a) (CAFrequency.caY k a) (i + 1))
               Filter.atTop (nhds α)
+@CAFrequency.ca_log_slope_asymptotic_of_threshold_scales : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ : ℝ},
+  0 < k →
+    0 < α →
+      CAFrequency.CATailEnumeration a →
+        CAFrequency.SharedThresholdCoordinates a z →
+          CAFrequency.CAThresholdScales a z γ →
+            Filter.Tendsto
+              (fun i =>
+                Real.log (CAFrequency.caSlope k α a i) -
+                  CAFrequency.logarithmicSlopeProfile α (↑k - 1 - α) (Real.log (↑k / α) + ↑k * γ) i)
+              Filter.atTop (nhds 0)
+@CAFrequency.ca_supporting_margin_conservation_of_threshold_scales : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ : ℝ},
+  0 < k →
+    0 < α →
+      CAFrequency.CATailEnumeration a →
+        CAFrequency.CAContactIndices k α a c →
+          CAFrequency.SharedThresholdCoordinates a z →
+            CAFrequency.CAThresholdScales a z γ →
+              Filter.Tendsto
+                (fun N =>
+                  (↑N)⁻¹ *
+                    ∑ i ∈ Finset.range N,
+                      CAFrequency.supportingMargin (CAFrequency.caX α a) (CAFrequency.caY k a) (i + 1))
+                Filter.atTop (nhds α)
+@CAFrequency.contact_indicator_sub_le_of_margin : ∀ {p : ℕ → Prop} {z g : ℕ → ℝ} {i : ℕ} {η : ℝ},
+  0 < η →
+    (p i → 0 ≤ z i) →
+      g i ≤ max (z i) 0 →
+        (¬p i → g i = 0) →
+          0 ≤ CAFrequency.indicator (fun j => 0 ≤ z j) i - CAFrequency.indicator p i ∧
+            CAFrequency.indicator (fun j => 0 ≤ z j) i - CAFrequency.indicator p i ≤
+              CAFrequency.indicator (fun j => 0 ≤ z j ∧ z j ≤ η) i + (max (z i) 0 - g i) / η
+@CAFrequency.eventual_empirical_contact_mismatch_le : ∀ {p : ℕ → Prop} {z g : ℕ → ℝ} {η d α ε : ℝ},
+  0 < η →
+    0 < ε →
+      (∀ (i : ℕ), p i → 0 ≤ z i) →
+        (∀ (i : ℕ), g i ≤ max (z i) 0) →
+          (∀ (i : ℕ), ¬p i → g i = 0) →
+            Filter.Tendsto (CAFrequency.prefixMean g) Filter.atTop (nhds α) →
+              Filter.Tendsto (CAFrequency.prefixMean fun i => max (z i) 0) Filter.atTop (nhds d) →
+                (∀ (e : ℝ),
+                    0 < e →
+                      ∀ᶠ (N : ℕ) in Filter.atTop,
+                        CAFrequency.prefixMean (CAFrequency.indicator fun i => 0 ≤ z i ∧ z i ≤ η) N ≤ η + e) →
+                  ∀ᶠ (N : ℕ) in Filter.atTop,
+                    CAFrequency.prefixMean (CAFrequency.indicator fun i => 0 ≤ z i) N -
+                        CAFrequency.prefixMean (CAFrequency.indicator p) N ≤
+                      η + (d - α) / η + ε
+@CAFrequency.contact_density_of_conservation_saturation : ∀ {p : ℕ → Prop} {z : ℕ → ℕ → ℝ} {g d : ℕ → ℝ} {α : ℝ},
+  (∀ (R i : ℕ), p i → 0 ≤ z R i) →
+    (∀ (R i : ℕ), g i ≤ max (z R i) 0) →
+      (∀ (i : ℕ), ¬p i → g i = 0) →
+        Filter.Tendsto (CAFrequency.prefixMean g) Filter.atTop (nhds α) →
+          (∀ (R : ℕ), Filter.Tendsto (CAFrequency.prefixMean fun i => max (z R i) 0) Filter.atTop (nhds (d R))) →
+            (∀ (R : ℕ),
+                Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator fun i => 0 ≤ z R i)) Filter.atTop
+                  (nhds (d R))) →
+              (∀ (R : ℕ) (η : ℝ),
+                  0 < η →
+                    ∀ (e : ℝ),
+                      0 < e →
+                        ∀ᶠ (N : ℕ) in Filter.atTop,
+                          CAFrequency.prefixMean (CAFrequency.indicator fun i => 0 ≤ z R i ∧ z R i ≤ η) N ≤ η + e) →
+                Filter.Tendsto d Filter.atTop (nhds α) →
+                  Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator p)) Filter.atTop (nhds α)
 'CAFrequency.adjacent_face_endpoint_reversal_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.secant_eq_width_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.supportingMargin_eq_logSlope_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -72,3 +137,10 @@
 'CAFrequency.ca_supporting_margin_conservation_of_slope_profile' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CAFrequency.ca_log_slope_asymptotic_of_threshold_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_supporting_margin_conservation_of_threshold_scales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CAFrequency.contact_indicator_sub_le_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.eventual_empirical_contact_mismatch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.contact_density_of_conservation_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]

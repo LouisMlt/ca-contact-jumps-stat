@@ -36,7 +36,7 @@ private theorem tendsto_mean_weighted_drops_of_tendsto_zero {e : ℕ → ℝ}
   have hNz : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
   rw [sum_weighted_drops, mul_sub, ← mul_assoc, inv_mul_cancel₀ hNz, one_mul]
 
-private theorem log_increment_bounds (a : ℝ) (ha : 0 < a) :
+theorem log_increment_bounds (a : ℝ) (ha : 0 < a) :
     (a + 1)⁻¹ ≤ Real.log (a + 1) - Real.log a ∧
       Real.log (a + 1) - Real.log a ≤ a⁻¹ := by
   have hb : 0 < a + 1 := by positivity

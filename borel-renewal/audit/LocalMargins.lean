@@ -1,0 +1,23 @@
+import BorelRenewal.LocalPatterns
+
+#check @BorelRenewal.bilateral_window_exterior_slopes
+#check @BorelRenewal.localSignedMargin_eq_secants
+#check @BorelRenewal.localSignedMargin_tail
+#check @BorelRenewal.localSignedMargin_strict_tail
+#check @BorelRenewal.localSignedMargin_small_band_le
+#check @BorelRenewal.localSignedMargin_positive_mean
+#check @BorelRenewal.localPositiveMargin_mean_tendsto
+#check @BorelRenewal.mem_localContactEvent_iff_support
+#check @BorelRenewal.localPatternEvent_tendsto
+#check @BorelRenewal.global_facePattern_probability
+
+#print axioms BorelRenewal.bilateral_window_exterior_slopes
+#print axioms BorelRenewal.localSignedMargin_eq_secants
+#print axioms BorelRenewal.localSignedMargin_tail
+#print axioms BorelRenewal.localSignedMargin_strict_tail
+#print axioms BorelRenewal.localSignedMargin_small_band_le
+#print axioms BorelRenewal.localSignedMargin_positive_mean
+#print axioms BorelRenewal.localPositiveMargin_mean_tendsto
+#print axioms BorelRenewal.mem_localContactEvent_iff_support
+#print axioms BorelRenewal.localPatternEvent_tendsto
+#print axioms BorelRenewal.global_facePattern_probability

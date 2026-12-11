@@ -1,4 +1,5 @@
-import CAFrequency.CAConservation
+import CAFrequency.CAThresholdScales
+import CAFrequency.ContactSaturation
 
 #check @CAFrequency.adjacent_face_endpoint_reversal_strict
 #check @CAFrequency.secant_eq_width_weighted
@@ -8,6 +9,11 @@ import CAFrequency.CAConservation
 #check @CAFrequency.tendsto_mean_weighted_logSlope_drops
 #check @CAFrequency.ca_adjacentHullContacts
 #check @CAFrequency.ca_supporting_margin_conservation_of_slope_profile
+#check @CAFrequency.ca_log_slope_asymptotic_of_threshold_scales
+#check @CAFrequency.ca_supporting_margin_conservation_of_threshold_scales
+#check @CAFrequency.contact_indicator_sub_le_of_margin
+#check @CAFrequency.eventual_empirical_contact_mismatch_le
+#check @CAFrequency.contact_density_of_conservation_saturation
 
 #print axioms CAFrequency.adjacent_face_endpoint_reversal_strict
 #print axioms CAFrequency.secant_eq_width_weighted
@@ -17,3 +23,8 @@ import CAFrequency.CAConservation
 #print axioms CAFrequency.tendsto_mean_weighted_logSlope_drops
 #print axioms CAFrequency.ca_adjacentHullContacts
 #print axioms CAFrequency.ca_supporting_margin_conservation_of_slope_profile
+#print axioms CAFrequency.ca_log_slope_asymptotic_of_threshold_scales
+#print axioms CAFrequency.ca_supporting_margin_conservation_of_threshold_scales
+#print axioms CAFrequency.contact_indicator_sub_le_of_margin
+#print axioms CAFrequency.eventual_empirical_contact_mismatch_le
+#print axioms CAFrequency.contact_density_of_conservation_saturation

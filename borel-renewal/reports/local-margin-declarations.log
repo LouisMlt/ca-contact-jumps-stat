@@ -1,0 +1,70 @@
+@BorelRenewal.bilateral_window_exterior_slopes : ∀ {δ : ℝ} {E : BorelRenewal.ExpSample} {S Z : ℤ → ℝ},
+  BorelRenewal.BilateralIntegratedWalk δ E S Z →
+    ∀ (Q : ℕ) (c : ℤ),
+      BorelRenewal.localLeftSecantInf Z Q c = S c - BorelRenewal.exteriorOffset δ (BorelRenewal.leftChart E c Q) ∧
+        BorelRenewal.localRightSecantSup Z Q c =
+          S (c + 1) + BorelRenewal.exteriorOffset δ (BorelRenewal.rightChart E c Q)
+BorelRenewal.localSignedMargin_eq_secants : ∀ (δ : ℝ) (Q : ℕ) (c : ℤ) (E : BorelRenewal.ExpSample),
+  BorelRenewal.localSignedMargin δ Q c E =
+    BorelRenewal.localLeftSecantInf (BorelRenewal.bilateralPath δ E) Q c -
+      BorelRenewal.localRightSecantSup (BorelRenewal.bilateralPath δ E) Q c
+@BorelRenewal.localSignedMargin_tail : ∀ {δ t : ℝ},
+  0 ≤ δ →
+    0 ≤ t →
+      ∀ (Q : ℕ) (x : ℤ),
+        BorelRenewal.bilateralExp {E | t ≤ BorelRenewal.localSignedMargin δ Q x E} =
+          BorelRenewal.windowBase δ Q * ENNReal.ofReal (Real.exp (-t))
+@BorelRenewal.localSignedMargin_strict_tail : ∀ {δ t : ℝ},
+  0 ≤ δ →
+    0 ≤ t →
+      ∀ (Q : ℕ) (x : ℤ),
+        BorelRenewal.bilateralExp {E | t < BorelRenewal.localSignedMargin δ Q x E} =
+          BorelRenewal.windowBase δ Q * ENNReal.ofReal (Real.exp (-t))
+@BorelRenewal.localSignedMargin_small_band_le : ∀ {δ η : ℝ},
+  0 ≤ δ →
+    0 ≤ η →
+      ∀ (Q : ℕ) (x : ℤ),
+        BorelRenewal.bilateralExp
+            {E | 0 ≤ BorelRenewal.localSignedMargin δ Q x E ∧ BorelRenewal.localSignedMargin δ Q x E ≤ η} ≤
+          ENNReal.ofReal η
+@BorelRenewal.localSignedMargin_positive_mean : ∀ {δ : ℝ},
+  0 ≤ δ →
+    ∀ (Q : ℕ) (x : ℤ),
+      ∫⁻ (E : BorelRenewal.ExpSample),
+          ENNReal.ofReal (BorelRenewal.localPositiveMargin δ Q x E) ∂BorelRenewal.bilateralExp =
+        BorelRenewal.windowBase δ Q
+@BorelRenewal.localPositiveMargin_mean_tendsto : ∀ {δ : ℝ},
+  0 < δ →
+    δ < 1 →
+      ∀ (x : ℤ),
+        Filter.Tendsto
+          (fun Q =>
+            ∫⁻ (E : BorelRenewal.ExpSample),
+              ENNReal.ofReal (BorelRenewal.localPositiveMargin δ Q x E) ∂BorelRenewal.bilateralExp)
+          Filter.atTop (nhds (ENNReal.ofReal (1 - δ)))
+BorelRenewal.mem_localContactEvent_iff_support : ∀ (δ : ℝ) (Q : ℕ) (x : ℤ) (E : BorelRenewal.ExpSample),
+  E ∈ BorelRenewal.localContactEvent δ Q x ↔
+    BorelRenewal.SupportContact (BorelRenewal.bilateralPath δ E) (Set.Icc (x - ↑(Q + 1)) (x + ↑(Q + 1))) x
+BorelRenewal.localPatternEvent_tendsto : ∀ (δ : ℝ) (F : Finset ℤ) (p : ℤ → Bool),
+  Filter.Tendsto
+    (fun Q => BorelRenewal.bilateralExp (BorelRenewal.contactPatternEvent (BorelRenewal.localContactEvent δ Q) F p))
+    Filter.atTop
+    (nhds (BorelRenewal.bilateralExp (BorelRenewal.contactPatternEvent (BorelRenewal.globalContactEvent δ) F p)))
+@BorelRenewal.global_facePattern_probability : ∀ {k : ℕ} (n : Fin k → ℕ) {δ : ℝ},
+  0 < δ →
+    δ < 1 →
+      ∀ {c : ℕ → ℤ},
+        StrictMono c →
+          (∀ (i : Fin k), c (↑i + 1) = c ↑i + ↑(n i) + 1) →
+            BorelRenewal.bilateralExp {E | BorelRenewal.FaceWord (BorelRenewal.bilateralPath δ E) c k} =
+              ENNReal.ofReal (1 - δ) * ∏ i, BorelRenewal.borelMass δ (n i)
+'BorelRenewal.bilateral_window_exterior_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.localSignedMargin_eq_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.localSignedMargin_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.localSignedMargin_strict_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.localSignedMargin_small_band_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.localSignedMargin_positive_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.localPositiveMargin_mean_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.mem_localContactEvent_iff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.localPatternEvent_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.global_facePattern_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
