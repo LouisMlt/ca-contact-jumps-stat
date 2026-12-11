@@ -1,0 +1,126 @@
+@CAFrequency.ca_clean_width_factorization : ∀ {a : ℕ → ℕ},
+  CAFrequency.CATailEnumeration a →
+    ∀ {i p : ℕ} {α : ℝ},
+      0 < α →
+        Nat.Prime p →
+          a (i + 1) = a i * p →
+            CAFrequency.caX α a (i + 1) - CAFrequency.caX α a i =
+              Real.log ↑p * α * Real.log ↑(a i) ^ (α - 1) *
+                CAFrequency.normalizedPowerIncrement α (Real.log ↑p / Real.log ↑(a i))
+@CAFrequency.tendsto_ca_clean_width_ratio : ∀ {ι : Type u_1} {l : Filter ι} {a : ℕ → ℕ},
+  CAFrequency.CATailEnumeration a →
+    ∀ {α : ℝ},
+      0 < α →
+        ∀ {i j p q : ι → ℕ},
+          (∀ (t : ι), Nat.Prime (p t)) →
+            (∀ (t : ι), Nat.Prime (q t)) →
+              (∀ (t : ι), a (i t + 1) = a (i t) * p t) →
+                (∀ (t : ι), a (j t + 1) = a (j t) * q t) →
+                  Filter.Tendsto (fun t => Real.log ↑(p t) / Real.log ↑(a (i t))) l (nhds 0) →
+                    Filter.Tendsto (fun t => Real.log ↑(q t) / Real.log ↑(p t)) l (nhds 1) →
+                      Filter.Tendsto (fun t => Real.log ↑(a (j t)) / Real.log ↑(a (i t))) l (nhds 1) →
+                        Filter.Tendsto
+                          (fun t =>
+                            (CAFrequency.caX α a (j t + 1) - CAFrequency.caX α a (j t)) /
+                              (CAFrequency.caX α a (i t + 1) - CAFrequency.caX α a (i t)))
+                          l (nhds 1)
+@CAFrequency.tendsto_scaled_log_secant : ∀ {ι : Type u_1} {l : Filter ι} {x y : ℕ → ℝ},
+  StrictMono x →
+    StrictMono y →
+      ∀ {m : ℕ},
+        0 < m →
+          ∀ (u : ι → ℕ) {w s h : ι → ℝ} {a : ℕ → ℝ},
+            (∀ᶠ (n : ι) in l, 0 < w n) →
+              (∀ᶠ (n : ι) in l, 0 < s n) →
+                Filter.Tendsto h l (nhds 0) →
+                  (∀ᶠ (n : ι) in l, 0 < h n) →
+                    (∀ j < m, Filter.Tendsto (fun n => (x (u n + j + 1) - x (u n + j)) / w n) l (nhds 1)) →
+                      (∀ j < m,
+                          Filter.Tendsto (fun n => Real.log (CAFrequency.edgeSlope x y (u n + j) / s n) / h n) l
+                            (nhds (a j))) →
+                        Filter.Tendsto (fun n => Real.log (CAFrequency.secant x y (u n) (u n + m) / s n) / h n) l
+                          (nhds ((∑ j ∈ Finset.range m, a j) / ↑m))
+@CAFrequency.tendsto_localSignedSupportingMargin_of_log_edges : ∀ {ι : Type u_1} {l : Filter ι} {x y : ℕ → ℝ},
+  StrictMono x →
+    StrictMono y →
+      ∀ (R : ℕ) (u : ι → ℕ) {w s h : ι → ℝ} {a : ℕ → ℝ},
+        (∀ᶠ (n : ι) in l, 0 < w n) →
+          (∀ᶠ (n : ι) in l, 0 < s n) →
+            Filter.Tendsto h l (nhds 0) →
+              (∀ᶠ (n : ι) in l, 0 < h n) →
+                Filter.Tendsto (fun n => ↑(u n + (R + 1)) * h n) l (nhds 1) →
+                  (∀ j < 2 * (R + 1), Filter.Tendsto (fun n => (x (u n + j + 1) - x (u n + j)) / w n) l (nhds 1)) →
+                    (∀ j < 2 * (R + 1),
+                        Filter.Tendsto (fun n => Real.log (CAFrequency.edgeSlope x y (u n + j) / s n) / h n) l
+                          (nhds (a j))) →
+                      Filter.Tendsto (fun n => CAFrequency.localSignedSupportingMargin x y R (u n + (R + 1))) l
+                        (nhds
+                          ((Finset.univ.inf' ⋯ fun j => (∑ k ∈ Finset.range (R + 1 - ↑j), a (↑j + k)) / ↑(R + 1 - ↑j)) -
+                            Finset.univ.sup' ⋯ fun j => (∑ k ∈ Finset.range (↑j + 1), a (R + 1 + k)) / ↑(↑j + 1)))
+@CAFrequency.ca_log_slope_drop_le_threshold_log_drop : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      0 < k →
+        0 < α →
+          α ≤ 1 →
+            ∀ (i : ℕ),
+              Real.log (CAFrequency.caSlope k α a i) - Real.log (CAFrequency.caSlope k α a (i + 1)) ≤
+                Real.log (FixedLevelFaithful.firstCritical (z i)) -
+                  Real.log (FixedLevelFaithful.firstCritical (z (i + 1)))
+@CAFrequency.ca_positive_local_margin_eventually_dominated : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ α ε : ℝ} {k : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        0 < k →
+          0 < α →
+            α ≤ 1 →
+              0 < ε →
+                ∀ᶠ (i : ℕ) in Filter.atTop,
+                  ∀ (R : ℕ),
+                    max (CAFrequency.localSignedSupportingMargin (CAFrequency.caX α a) (CAFrequency.caY k a) R (i + 1))
+                        0 ≤
+                      (1 + ε) * CAFrequency.thresholdGaps z i
+@CAFrequency.signedMarginPattern_frequency_of_weak_empirical_limit : ∀ {ι : Type u_1} [inst : Fintype ι] {a : ℕ → ι → ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (ι → ℝ)},
+  Filter.Tendsto (CAFrequency.empiricalProbability a) Filter.atTop (nhds μ) →
+    ∀ (F : Finset ι) (bit : ι → Bool),
+      (∀ i ∈ F, ↑μ {v | v i = 0} = 0) →
+        Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator fun j => ∀ i ∈ F, 0 ≤ a j i ↔ bit i = true))
+          Filter.atTop (nhds ((↑μ).real (CAFrequency.signedMarginPattern F bit)))
+@CAFrequency.signedMarginBand_frequency_of_weak_empirical_limit : ∀ {a : ℕ → ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure ℝ},
+  Filter.Tendsto (CAFrequency.empiricalProbability a) Filter.atTop (nhds μ) →
+    ∀ {η : ℝ},
+      0 ≤ η →
+        ↑μ {0} = 0 →
+          ↑μ {η} = 0 →
+            Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator fun j => 0 ≤ a j ∧ a j ≤ η)) Filter.atTop
+              (nhds ((↑μ).real (Set.Icc 0 η)))
+@CAFrequency.prefixMean_of_weak_empirical_limit_of_dominated : ∀ {f g : ℕ → ℝ}
+  {μ ν : MeasureTheory.ProbabilityMeasure ℝ},
+  Filter.Tendsto (CAFrequency.empiricalProbability f) Filter.atTop (nhds μ) →
+    Filter.Tendsto (CAFrequency.empiricalProbability g) Filter.atTop (nhds ν) →
+      (∀ (i : ℕ), 0 ≤ f i) →
+        (∀ (i : ℕ), 0 ≤ g i) →
+          (∀ᶠ (i : ℕ) in Filter.atTop, f i ≤ g i) →
+            (∀ᵐ (x : ℝ) ∂↑μ, 0 ≤ x) →
+              (∀ᵐ (x : ℝ) ∂↑ν, 0 ≤ x) →
+                MeasureTheory.Integrable id ↑μ →
+                  MeasureTheory.Integrable id ↑ν →
+                    Filter.Tendsto (CAFrequency.prefixMean g) Filter.atTop (nhds (∫ (x : ℝ), x ∂↑ν)) →
+                      Filter.Tendsto (CAFrequency.prefixMean f) Filter.atTop (nhds (∫ (x : ℝ), x ∂↑μ))
+'CAFrequency.ca_clean_width_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.tendsto_ca_clean_width_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.tendsto_scaled_log_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.tendsto_localSignedSupportingMargin_of_log_edges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CAFrequency.ca_log_slope_drop_le_threshold_log_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_positive_local_margin_eventually_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.signedMarginPattern_frequency_of_weak_empirical_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CAFrequency.signedMarginBand_frequency_of_weak_empirical_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CAFrequency.prefixMean_of_weak_empirical_limit_of_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]

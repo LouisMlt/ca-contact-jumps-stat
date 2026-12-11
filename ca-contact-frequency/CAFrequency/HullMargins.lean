@@ -207,7 +207,7 @@ theorem supportingMargin_le_adjacent {x y : ℕ → ℝ} (hx : StrictMono x)
     (sub_le_sub (Real.log_le_log (leftSecantInf_pos hx hy (Nat.succ_pos _)) hl)
       (Real.log_le_log (secant_pos hx hy (Nat.lt_succ_self _)) hr)) le_rfl) (by positivity)
 
-private theorem sum_Ico_slope_differences (f : ℕ → ℝ) {u v : ℕ} (h : u ≤ v) :
+theorem sum_Ico_slope_differences (f : ℕ → ℝ) {u v : ℕ} (h : u ≤ v) :
     (∑ i ∈ Finset.Ico u v, (f (i + 1) - f i)) = f v - f u := by
   induction v, h using Nat.le_induction with
   | base => simp

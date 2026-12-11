@@ -10,3 +10,6 @@ import CAFrequency.ThresholdGapMean
 import CAFrequency.LocalSecants
 import CAFrequency.PrimeGapProduct
 import CAFrequency.EmpiricalTransfer
+import CAFrequency.WeightedSecantLimit
+import CAFrequency.FiniteMarginStatistics
+import CAFrequency.CAWindowDomination

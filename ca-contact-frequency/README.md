@@ -60,3 +60,13 @@ lake env lean audit/WindowComparison.lean
 LEAN_PATH="$(realpath ../borel-renewal/.lake/build/lib/lean)${LEAN_PATH:+:$LEAN_PATH}" \
   lake env lean audit/FixedWindowPG.lean
 ```
+
+`tendsto_localSignedSupportingMargin_of_log_edges` passes from a fixed array of rescaled log slopes and width ratios to the actual local signed margin. It applies the log mean-value formula to each chord, then takes the finite left minimum and right maximum. `ca_positive_local_margin_eventually_dominated` bounds its positive part by $(1+\varepsilon)$ times the normalized threshold gap, simultaneously for every radius and including ties. The empirical frequency and mean lemmas use null frontiers and truncation with an integrable dominating law. [Types and kernel axioms](reports/local-transference-declarations.log) · [Build and kernel replay](reports/local-transference-verification.log)
+
+```sh
+lake build
+lake env lean audit/LocalTransference.lean
+for target in WeightedSecantLimit CAWindowDomination FiniteMarginStatistics; do
+  lake env leanchecker -v "CAFrequency.$target"
+done
+```

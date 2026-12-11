@@ -1,0 +1,21 @@
+import CAFrequency
+
+#check @CAFrequency.ca_clean_width_factorization
+#check @CAFrequency.tendsto_ca_clean_width_ratio
+#check @CAFrequency.tendsto_scaled_log_secant
+#check @CAFrequency.tendsto_localSignedSupportingMargin_of_log_edges
+#check @CAFrequency.ca_log_slope_drop_le_threshold_log_drop
+#check @CAFrequency.ca_positive_local_margin_eventually_dominated
+#check @CAFrequency.signedMarginPattern_frequency_of_weak_empirical_limit
+#check @CAFrequency.signedMarginBand_frequency_of_weak_empirical_limit
+#check @CAFrequency.prefixMean_of_weak_empirical_limit_of_dominated
+
+#print axioms CAFrequency.ca_clean_width_factorization
+#print axioms CAFrequency.tendsto_ca_clean_width_ratio
+#print axioms CAFrequency.tendsto_scaled_log_secant
+#print axioms CAFrequency.tendsto_localSignedSupportingMargin_of_log_edges
+#print axioms CAFrequency.ca_log_slope_drop_le_threshold_log_drop
+#print axioms CAFrequency.ca_positive_local_margin_eventually_dominated
+#print axioms CAFrequency.signedMarginPattern_frequency_of_weak_empirical_limit
+#print axioms CAFrequency.signedMarginBand_frequency_of_weak_empirical_limit
+#print axioms CAFrequency.prefixMean_of_weak_empirical_limit_of_dominated
