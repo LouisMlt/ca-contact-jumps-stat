@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this Lean development, please cite this repository and the commit used."
+type: software
+title: "Lean supplement for contact density and a conditional Borel law in colossally abundant contact sets"
+authors:
+  - family-names: Milhiet
+    given-names: Louis
+abstract: "Lean 4 companion for Paper II. The recovered source formalizes the bilateral stochastic Borel renewal law for the integrated exponential walk. The arithmetic source is pending recovery."

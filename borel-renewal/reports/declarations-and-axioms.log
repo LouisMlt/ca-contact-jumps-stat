@@ -1,0 +1,248 @@
+@green_diff : ∀ {m : ℕ},
+  0 < m → ∀ (t h : ℕ), 2 * green m (t + 1) h - green m t h - green m (t + 2) h = if t + 1 = h then 1 else 0
+@mem_residualPolytope_iff_green : ∀ {n : ℕ} (δ : ℝ) (u : Chart n),
+  u ∈ residualPolytope n δ ↔
+    (∀ (i : Fin n), 0 ≤ u i) ∧
+      ∀ (t : Fin n), ∑ h, green (n + 1) (↑t + 1) (↑h + 1) * u h ≤ δ / 2 * ↑(↑t + 1) * (↑(n + 1) - ↑(↑t + 1))
+volume_simplex : ∀ (n : ℕ) {c : ℝ}, 0 ≤ c → MeasureTheory.volume (simplex n c) = ENNReal.ofReal (c ^ n / ↑n.factorial)
+volume_centeredSimplex_eq_mul_sector : ∀ (n : ℕ) (δ : ℝ),
+  MeasureTheory.volume (centeredSimplex n δ) = ↑(n + 1) * MeasureTheory.volume (heightSector δ (Fin.last n))
+volume_residualPolytope : ∀ (n : ℕ) {δ : ℝ},
+  0 ≤ δ → MeasureTheory.volume (residualPolytope n δ) = ENNReal.ofReal ((↑(n + 1) * δ) ^ n / ↑(n + 1).factorial)
+volume_residualPolytope_cayley : ∀ (m : ℕ),
+  2 ≤ m →
+    ∀ {δ : ℝ},
+      0 ≤ δ → MeasureTheory.volume.real (residualPolytope (m - 1) δ) = ↑m ^ (m - 2) / ↑(m - 1).factorial * δ ^ (m - 1)
+@finite_chordResidual : ∀ {n : ℕ} (δ : ℝ) (u : Chart n) (i : Fin n),
+  finitePath δ u (↑i + 1) - ↑(↑i + 1) * meanSlope δ u = chordResidual δ u (↑i + 1)
+@chordPartition_least_majorant : ∀ {z : ℕ → ℝ} {cut : ℕ → ℕ} {K : ℕ},
+  0 < K →
+    ChordPartition z cut K →
+      ∃ f,
+        IsLeastConcaveMajorant z (cut K) f ∧ ∀ i < K, ∀ x ∈ Set.Icc ↑(cut i) ↑(cut (i + 1)), f x = blockChord z cut i x
+supportContact_iff_secants : ∀ (z : ℤ → ℝ) (domain : Set ℤ),
+  ∀ k ∈ domain,
+    (∃ i ∈ domain, i < k) →
+      (∃ j ∈ domain, k < j) →
+        (SupportContact z domain k ↔ ∀ i ∈ domain, ∀ j ∈ domain, i < k → k < j → secant z k j ≤ secant z k i)
+supportContact_eventually_stabilizes : ∀ (z : ℤ → ℝ) (k : ℤ),
+  ∃ R, ∀ Q ≥ R, SupportContact z (Set.Icc (k - ↑Q) (k + ↑Q)) k ↔ SupportContact z Set.univ k
+supportContact_affine : ∀ (z : ℤ → ℝ) (D : Set ℤ) (k : ℤ) (a b : ℝ),
+  SupportContact (fun j => z j + a + b * ↑j) D k ↔ SupportContact z D k
+iidExp_withDensity : ∀ (n : ℕ),
+  iidExp n = MeasureTheory.volume.withDensity fun u => ∏ i, ProbabilityTheory.exponentialPDF 1 (u i)
+one_face_probability : ∀ (n : ℕ) (δ : ℝ),
+  (iidExp n) {u | chordDominates δ u} = ENNReal.ofReal (Real.exp (-↑n * δ)) * weightC n δ
+@finite_partition_probability : ∀ {k : ℕ} (n : Fin (k + 1) → ℕ) (δ : ℝ),
+  0 ≤ δ →
+    (partitionInput n) (partitionEvent n δ) =
+      ENNReal.ofReal (Real.exp (-(↑k + ∑ b, ↑(n b)) * δ)) * ∏ b, blockWeight b (n b) δ
+@partitionEvent_iff_chordPartition : ∀ {k : ℕ} (n : Fin (k + 1) → ℕ) {δ : ℝ} {E S Z : ℕ → ℝ},
+  IntegratedWalk δ E S Z →
+    ∀ (cut : ℕ → ℕ),
+      cut 0 = 0 →
+        StrictMono cut →
+          (∀ (b : Fin (k + 1)), cut (↑b + 1) = cut ↑b + n b + 1) →
+            (∀ (t : ℕ), 0 ≤ E t) →
+              ((internalOf n cut E, boundaryOf k cut E) ∈ partitionEvent n δ ↔ ChordPartition Z cut (k + 1))
+blockWeight_first : ∀ (k n : ℕ) (δ : ℝ), blockWeight 0 n δ = weightA n δ
+blockWeight_last : ∀ (k n : ℕ) (δ : ℝ), blockWeight (Fin.last (k + 1)) n δ = weightB n δ
+@blockWeight_interior : ∀ {k : ℕ} (b : Fin (k + 1)),
+  b ≠ 0 → b ≠ Fin.last k → ∀ (n : ℕ) (δ : ℝ), blockWeight b n δ = MeasureTheory.volume (residualPolytope n δ)
+blockWeight_single : ∀ (n : ℕ) (δ : ℝ), blockWeight 0 n δ = weightC n δ
+normalized_volume_borel_mass : ∀ (n : ℕ) {δ : ℝ},
+  0 ≤ δ →
+    ENNReal.ofReal (Real.exp (-↑(n + 1) * δ)) * MeasureTheory.volume (residualPolytope n δ) =
+      ENNReal.ofReal (Real.exp (-δ * ↑(n + 1)) * (δ * ↑(n + 1)) ^ n / ↑(n + 1).factorial)
+@chordPartition_iff_specifiedFaces : ∀ {z : ℕ → ℝ} {cut : ℕ → ℕ} {K : ℕ},
+  cut 0 = 0 → StrictMono cut → 0 < K → (ChordPartition z cut K ↔ HasSpecifiedFaces z cut K)
+@readInput_measurePreserving : ∀ {k N : ℕ} {n : Fin (k + 1) → ℕ} (e : Inputs n ≃ Fin N),
+  MeasureTheory.MeasurePreserving (readInput e) (iidExp N) (partitionInput n)
+@ordered_partition_probability : ∀ {k : ℕ} (n : Fin (k + 1) → ℕ) (δ : ℝ),
+  0 ≤ δ →
+    ∀ (cut : ℕ → ℕ),
+      cut 0 = 0 →
+        StrictMono cut →
+          (∀ (b : Fin (k + 1)), cut (↑b + 1) = cut ↑b + n b + 1) →
+            (iidExp (cut (k + 1) - 1)) {u | ChordPartition (finitePath δ u) cut (k + 1)} =
+              ENNReal.ofReal (Real.exp (-↑(cut (k + 1) - 1) * δ)) * ∏ b, blockWeight b (n b) δ
+@finite_hull_probability : ∀ {k : ℕ} (n : Fin (k + 1) → ℕ) (δ : ℝ),
+  0 ≤ δ →
+    ∀ (cut : ℕ → ℕ),
+      cut 0 = 0 →
+        StrictMono cut →
+          (∀ (b : Fin (k + 1)), cut (↑b + 1) = cut ↑b + n b + 1) →
+            (iidExp (cut (k + 1) - 1)) {u | HasSpecifiedFaces (finitePath δ u) cut (k + 1)} =
+              ENNReal.ofReal (Real.exp (-↑(cut (k + 1) - 1) * δ)) * ∏ b, blockWeight b (n b) δ
+@globalHull_least : ∀ {z : ℤ → ℝ},
+  (affineMajorants z).Nonempty →
+    ConcaveOn ℝ Set.univ (globalHull z) ∧
+      (∀ (i : ℤ), z i ≤ globalHull z ↑i) ∧
+        ∀ (g : ℝ → ℝ), ConcaveOn ℝ Set.univ g → (∀ (i : ℤ), z i ≤ g ↑i) → ∀ (x : ℝ), globalHull z x ≤ g x
+@globalHull_contact_iff : ∀ {z : ℤ → ℝ},
+  (affineMajorants z).Nonempty → ∀ (k : ℤ), SupportContact z Set.univ k ↔ globalHull z ↑k = z k
+@global_contacts_stabilize_on_finset : ∀ {z : ℤ → ℝ},
+  (affineMajorants z).Nonempty →
+    ∀ (F : Finset ℤ), ∃ R, ∀ Q ≥ R, ∀ k ∈ F, SupportContact z (Set.Icc (-↑Q) ↑Q) k ↔ globalHull z ↑k = z k
+bilateral_integrated : ∀ (δ : ℝ) (E : ExpSample), BilateralIntegratedWalk δ E (bilateralSlope δ E) (bilateralPath δ E)
+@marked_probability : ∀ {k : ℕ} (n : Fin k → ℕ) {δ a b : ℝ},
+  0 ≤ δ →
+    0 ≤ a →
+      0 ≤ b → (markedInput n) (markedEvent n δ a b) = ENNReal.ofReal (Real.exp (-(δ + a + b))) * ∏ i, borelMass δ (n i)
+@window_hullWord_iff : ∀ {δ : ℝ} {E : ExpSample} {S Z : ℤ → ℝ},
+  BilateralIntegratedWalk δ E S Z →
+    (∀ (i : ℤ), 0 ≤ E i) →
+      ∀ {c : ℕ → ℤ},
+        StrictMono c →
+          ∀ {k : ℕ} (n : Fin k → ℕ),
+            (∀ (i : Fin k), c (↑i + 1) = c ↑i + ↑(n i) + 1) →
+              ∀ (Q : ℕ),
+                HullWord Z (wordWindow c k Q) c k ↔
+                  (markedCharts n E c, markedCuts E c k) ∈
+                    markedEvent n δ (exteriorOffset δ (leftChart E (c 0) Q)) (exteriorOffset δ (rightChart E (c k) Q))
+@windowWord_probability : ∀ {k : ℕ} (n : Fin k → ℕ) {δ : ℝ},
+  0 ≤ δ →
+    ∀ {c : ℕ → ℤ},
+      StrictMono c →
+        (∀ (i : Fin k), c (↑i + 1) = c ↑i + ↑(n i) + 1) →
+          ∀ (Q : ℕ), bilateralExp (windowHullWord δ c k Q) = windowBase δ Q * ∏ i, borelMass δ (n i)
+@global_word_probability : ∀ {k : ℕ} (n : Fin k → ℕ) {δ : ℝ},
+  0 ≤ δ →
+    ∀ {c : ℕ → ℤ},
+      StrictMono c →
+        (∀ (i : Fin k), c (↑i + 1) = c ↑i + ↑(n i) + 1) →
+          ∀ (x : ℤ),
+            bilateralExp (globalHullWord δ c k) = bilateralExp (globalContactEvent δ x) * ∏ i, borelMass δ (n i)
+@bilateralPath_ae_coercive : ∀ {δ : ℝ}, δ < 1 → ∀ᵐ (E : ExpSample) ∂bilateralExp, CoercivePath (bilateralPath δ E)
+bilateralPath_ae_noCollinear : ∀ (δ : ℝ), ∀ᵐ (E : ExpSample) ∂bilateralExp, NoCollinearTriples (bilateralPath δ E)
+@globalHull_face_eq : ∀ {z : ℤ → ℝ},
+  CoercivePath z →
+    NoCollinearTriples z →
+      ∀ {a b : ℤ}, NextContact z a b → ∀ {x : ℝ}, x ∈ Set.Icc ↑a ↑b → globalHull z x = z a + (x - ↑a) * secant z a b
+@globalHull_face_slope_drop : ∀ {z : ℤ → ℝ},
+  NoCollinearTriples z → ∀ {a b c : ℤ}, NextContact z a b → NextContact z b c → secant z b c < secant z a b
+@palmMeasure_isProbability : ∀ {δ : ℝ}, 0 ≤ δ → δ < 1 → ∀ (x : ℤ), MeasureTheory.IsProbabilityMeasure (palmMeasure δ x)
+@borel_palm_renewal : ∀ {k : ℕ} (n : Fin k → ℕ) {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 →
+      ∀ {c : ℕ → ℤ},
+        StrictMono c →
+          (∀ (i : Fin k), c (↑i + 1) = c ↑i + ↑(n i) + 1) →
+            ∀ r ≤ k, (palmMeasure δ (c r)) (faceWordEvent δ c k) = ∏ i, borelMass δ (n i)
+@borelMass_normalized : ∀ {δ : ℝ}, 0 ≤ δ → δ < 1 → ∑' (n : ℕ), borelMass δ n = 1
+@borelMass_mean : ∀ {δ : ℝ}, 0 < δ → δ < 1 → ∑' (n : ℕ), ↑(n + 1) * borelMass δ n = ENNReal.ofReal (1 / (1 - δ))
+@contactIntensity_mul_mean : ∀ {δ : ℝ}, 0 ≤ δ → δ < 1 → contactIntensity δ * ∑' (n : ℕ), ↑(n + 1) * borelMass δ n = 1
+@contactIntensity_eq : ∀ {δ : ℝ}, 0 < δ → δ < 1 → contactIntensity δ = ENNReal.ofReal (1 - δ)
+@contact_probability_eq : ∀ {δ : ℝ},
+  0 < δ → δ < 1 → ∀ (x : ℤ), bilateralExp (globalContactEvent δ x) = ENNReal.ofReal (1 - δ)
+@zero_skip_palm_probability : ∀ {δ : ℝ},
+  0 ≤ δ → δ < 1 → ∀ (x : ℤ), (palmMeasure δ x) (gapEvent δ x 0) = ENNReal.ofReal (Real.exp (-δ))
+@palmMeasure_ae_consecutive : ∀ {δ : ℝ},
+  δ < 1 →
+    ∀ (a : ℤ),
+      ∀ᵐ (E : ExpSample) ∂palmMeasure δ a,
+        ∀ (i : ℤ),
+          NextContact (bilateralPath δ E) (contactAt (bilateralPath δ E) a i) (contactAt (bilateralPath δ E) a (i + 1))
+@segment_skip_law : ∀ {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 →
+      ∀ (a : ℤ) (k r : ℕ),
+        r ≤ k →
+          MeasureTheory.Measure.map (fun E i => skippedAt δ a E (-↑r + ↑↑i)) (palmMeasure δ a) =
+            MeasureTheory.Measure.pi fun x => borelDistribution δ
+@palm_borel_product : ∀ {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 →
+      ∀ (a : ℤ),
+        MeasureTheory.Measure.map (skippedAt δ a) (palmMeasure δ a) =
+          MeasureTheory.Measure.infinitePi fun x => borelDistribution δ
+@palm_borel_iid : ∀ {δ : ℝ},
+  0 ≤ δ → δ < 1 → ∀ (a : ℤ), ProbabilityTheory.iIndepFun (fun i E => skippedAt δ a E i) (palmMeasure δ a)
+@palm_borel_halves_independent : ∀ {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 →
+      ∀ (a : ℤ),
+        ProbabilityTheory.IndepFun (fun E i => skippedAt δ a E (-↑i - 1)) (fun E i => skippedAt δ a E ↑i)
+          (palmMeasure δ a)
+borelLengthDistribution_singleton : ∀ (δ : ℝ) {m : ℕ},
+  1 ≤ m → (borelLengthDistribution δ) {m} = ENNReal.ofReal (Real.exp (-δ * ↑m) * (δ * ↑m) ^ (m - 1) / ↑m.factorial)
+@palm_borel_faceLength_product : ∀ {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 →
+      ∀ (a : ℤ),
+        MeasureTheory.Measure.map (faceLengthAt δ a) (palmMeasure δ a) =
+          MeasureTheory.Measure.infinitePi fun x => borelLengthDistribution δ
+contactField_stationary : ∀ (δ : ℝ) (a : ℤ),
+  MeasureTheory.Measure.map (fun E j => contactField δ E (a + j)) bilateralExp =
+    MeasureTheory.Measure.map (contactField δ) bilateralExp
+@ae_zero_skip_frequency_at_contacts : ∀ {δ : ℝ},
+  0 ≤ δ →
+    δ < 1 →
+      ∀ (g : ℕ → ℤ),
+        Function.Injective g →
+          ∀ᵐ (E : ExpSample) ∂bilateralExp,
+            ∀ (a : ℤ),
+              E ∈ globalContactEvent δ a →
+                Filter.Tendsto (fun N => (∑ i ∈ Finset.range N, skipIndicator 0 (skippedAt δ a E (g i))) / ↑N)
+                  Filter.atTop (nhds (Real.exp (-δ)))
+@ae_lattice_contact_density : ∀ {δ : ℝ},
+  0 < δ →
+    δ < 1 →
+      ∀ᵐ (E : ExpSample) ∂bilateralExp,
+        ∀ (b : ℤ),
+          Filter.Tendsto (fun N => ↑(latticeContactCount (bilateralPath δ E) b N) / ↑(N + 1)) Filter.atTop
+            (nhds (1 - δ))
+'BorelRenewal.green_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.mem_residualPolytope_iff_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.volume_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.volume_centeredSimplex_eq_mul_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.volume_residualPolytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.volume_residualPolytope_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.finite_chordResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.chordPartition_least_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.supportContact_iff_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.supportContact_eventually_stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.supportContact_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.iidExp_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.one_face_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.finite_partition_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.partitionEvent_iff_chordPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.blockWeight_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.blockWeight_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.blockWeight_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.blockWeight_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.normalized_volume_borel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.chordPartition_iff_specifiedFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.readInput_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.ordered_partition_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.finite_hull_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.globalHull_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.globalHull_contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.global_contacts_stabilize_on_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.bilateral_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.marked_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.window_hullWord_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.windowWord_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.global_word_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.bilateralPath_ae_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.bilateralPath_ae_noCollinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.globalHull_face_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.globalHull_face_slope_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.palmMeasure_isProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.borel_palm_renewal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.borelMass_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.borelMass_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.contactIntensity_mul_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.contactIntensity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.contact_probability_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.zero_skip_palm_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.palmMeasure_ae_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.segment_skip_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.palm_borel_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.palm_borel_iid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.palm_borel_halves_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.borelLengthDistribution_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.palm_borel_faceLength_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.contactField_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.ae_zero_skip_frequency_at_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRenewal.ae_lattice_contact_density' depends on axioms: [propext, Classical.choice, Quot.sound]
