@@ -144,6 +144,53 @@ theorem empiricalProbability_tendsto_of_prefixMatching {Ω : Type*} [PseudoMetri
     exact (prefixMean_error_of_matching f hη.le hC hK N G p hG hp hi hc hnear).trans_lt hlt
   simpa only [add_zero, add_sub_cancel] using h.add hd
 
+theorem empiricalProbability_tendsto_iff_shift {Ω : Type*} [PseudoMetricSpace Ω]
+    [MeasurableSpace Ω] [BorelSpace Ω] [MeasurableSingletonClass Ω]
+    (a : ℕ → Ω) (d : ℕ) {μ : ProbabilityMeasure Ω} :
+    Tendsto (empiricalProbability a) atTop (𝓝 μ) ↔
+      Tendsto (empiricalProbability (fun i => a (i + d))) atTop (𝓝 μ) := by
+  classical
+  have hmatch : PrefixMatching a (fun i => a (i + d)) := by
+    intro ε hε
+    have hd := (Tendsto.const_mul_atTop hε (tendsto_natCast_atTop_atTop (R := ℝ))).eventually_ge_atTop (d : ℝ)
+    filter_upwards [eventually_ge_atTop d, hd] with N hN hlarge
+    let G := Finset.Ico d (N + 1)
+    refine ⟨G, (fun i => i - d), (fun i hi => Finset.mem_range.mpr (Finset.mem_Ico.mp hi).2), ?_, ?_, ?_, ?_⟩
+    · intro j hj
+      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hj
+      exact Finset.mem_range.mpr ((Nat.sub_le i d).trans_lt (Finset.mem_Ico.mp hi).2)
+    · intro i hi j hj hij
+      have hdi := (Finset.mem_Ico.mp hi).1
+      have hdj := (Finset.mem_Ico.mp hj).1
+      change i - d = j - d at hij
+      omega
+    · rw [show G.card = N + 1 - d from Nat.card_Ico _ _, Nat.cast_sub (by omega), Nat.cast_succ]
+      change (d : ℝ) ≤ ε * (N : ℝ) at hlarge
+      nlinarith only [hlarge, hε]
+    · intro i hi
+      change dist (a i) (a (i - d + d)) ≤ ε
+      rw [Nat.sub_add_cancel (Finset.mem_Ico.mp hi).1, dist_self]
+      exact hε.le
+  have hmatch' : PrefixMatching (fun i => a (i + d)) a := by
+    intro ε hε
+    have hd := (Tendsto.const_mul_atTop hε (tendsto_natCast_atTop_atTop (R := ℝ))).eventually_ge_atTop (d : ℝ)
+    filter_upwards [eventually_ge_atTop d, hd] with N hN hlarge
+    let G := Finset.range (N + 1 - d)
+    refine ⟨G, (fun i => i + d), Finset.range_mono (Nat.sub_le _ _), ?_, ?_, ?_,
+      fun _ _ => by simpa using hε.le⟩
+    · intro j hj
+      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hj
+      have h := Finset.mem_range.mp hi
+      exact Finset.mem_range.mpr (by omega)
+    · intro i _ j _ hij
+      change i + d = j + d at hij
+      omega
+    · rw [show G.card = N + 1 - d from Finset.card_range _, Nat.cast_sub (by omega), Nat.cast_succ]
+      change (d : ℝ) ≤ ε * (N : ℝ) at hlarge
+      nlinarith only [hlarge, hε]
+  exact ⟨empiricalProbability_tendsto_of_prefixMatching hmatch',
+    empiricalProbability_tendsto_of_prefixMatching hmatch⟩
+
 end
 
 end CAFrequency

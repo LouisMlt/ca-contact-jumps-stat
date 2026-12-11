@@ -1,3 +1,17 @@
+audit/FixedWindowPG.lean:212:4: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
 CAFrequency.primeGap_modelMargins_of_PG : CAFrequency.PrimeGapProductHypothesis →
   ∀ {ι : Type u_1} [inst : Fintype ι] (δ : ℝ) (Q : ℕ) (lo : ℤ) {r : ℕ},
     0 < r →
@@ -10,5 +24,57 @@ CAFrequency.primeGap_modelMargins_of_PG : CAFrequency.PrimeGapProductHypothesis 
               atTop (𝓝 (CAFrequency.modelMarginLaw δ Q root))
 @CAFrequency.margin_coordinate_level_null : ∀ {ι : Type u_1} {δ t : ℝ},
   0 ≤ δ → 0 ≤ t → ∀ (Q : ℕ) (root : ι → ℤ) (i : ι), ↑(CAFrequency.modelMarginLaw δ Q root) {v | v i = t} = 0
+CAFrequency.unitWidthWindowMargin_eq_integrated_walk : ∀ (δ : ℝ) (R : ℕ) (g : Fin (CAFrequency.localGapCount R) → ℝ),
+  CAFrequency.unitWidthWindowMargin δ R g =
+    BorelRenewal.localSignedMargin δ R (↑R + 1) (BorelRenewal.extendGapBlock 2 g)
+@CAFrequency.ca_signed_margin_weak_of_PG : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B : ℕ} (R : ℕ),
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.ClassicalCAMaxMultiplicityBound B →
+        CAFrequency.CAThresholdScales a z γ →
+          CAFrequency.PrimeRankAsymptotic →
+            CAFrequency.PrimeGapProductHypothesis →
+              0 < k →
+                0 < α →
+                  Tendsto
+                    (CAFrequency.empiricalProbability fun i =>
+                      CAFrequency.localSignedSupportingMargin (CAFrequency.caX α a) (CAFrequency.caY k a) R (i + 1))
+                    atTop (𝓝 (CAFrequency.modelSignedMarginLaw (1 - α) R (↑R + 1)))
+@CAFrequency.ca_local_margin_mean_of_PG : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B : ℕ} (R : ℕ),
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.ClassicalCAMaxMultiplicityBound B →
+        CAFrequency.CAThresholdScales a z γ →
+          CAFrequency.PrimeRankAsymptotic →
+            CAFrequency.PrimeGapProductHypothesis →
+              0 < k →
+                0 < α →
+                  α < 1 →
+                    Tendsto
+                      (CAFrequency.prefixMean fun i =>
+                        max
+                          (CAFrequency.localSignedSupportingMargin (CAFrequency.caX α a) (CAFrequency.caY k a) R
+                            (i + 1))
+                          0)
+                      atTop (𝓝 (BorelRenewal.windowBase (1 - α) R).toReal)
+@CAFrequency.ca_contact_density_of_PG : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.ClassicalCAMaxMultiplicityBound B →
+          CAFrequency.CAThresholdScales a z γ →
+            CAFrequency.PrimeRankAsymptotic →
+              CAFrequency.PrimeGapProductHypothesis →
+                0 < k →
+                  0 < α →
+                    α < 1 →
+                      Tendsto
+                        (CAFrequency.prefixMean
+                          (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
+                        atTop (𝓝 α)
 'CAFrequency.primeGap_modelMargins_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.margin_coordinate_level_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.unitWidthWindowMargin_eq_integrated_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_signed_margin_weak_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_local_margin_mean_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_contact_density_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]

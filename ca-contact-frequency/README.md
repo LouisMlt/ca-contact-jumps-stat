@@ -61,6 +61,8 @@ LEAN_PATH="$(realpath ../borel-renewal/.lake/build/lib/lean)${LEAN_PATH:+:$LEAN_
   lake env lean audit/FixedWindowPG.lean
 ```
 
+`ca_contact_density_of_PG` proves the arithmetic density limit $\alpha$ on the complete CA tail, omitting the reference observation. Its premises are PG, the prime rank form of the PNT, the classical optimizer multiplicity bound, and the full-sequence threshold scales, along with the genuine CA and contact enumerations. It derives the local signed margin laws, band estimates and positive-margin means from those premises. [Exact type and axioms](reports/fixed-window-pg-declarations.log)
+
 `tendsto_localSignedSupportingMargin_of_log_edges` passes from a fixed array of rescaled log slopes and width ratios to the actual local signed margin. It applies the log mean-value formula to each chord, then takes the finite left minimum and right maximum. `ca_positive_local_margin_eventually_dominated` bounds its positive part by $(1+\varepsilon)$ times the normalized threshold gap, simultaneously for every radius and including ties. The empirical frequency and mean lemmas use null frontiers and truncation with an integrable dominating law. [Types and kernel axioms](reports/local-transference-declarations.log) · [Build and kernel replay](reports/local-transference-verification.log)
 
 ```sh

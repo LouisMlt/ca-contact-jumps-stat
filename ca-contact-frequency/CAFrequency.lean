@@ -14,3 +14,5 @@ import CAFrequency.WeightedSecantLimit
 import CAFrequency.FiniteMarginStatistics
 import CAFrequency.CAWindowDomination
 import CAFrequency.CACleanWindowGeometry
+import CAFrequency.CALocalMarginLaw
+import CAFrequency.GlobalContactPatterns
