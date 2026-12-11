@@ -1,0 +1,19 @@
+import CAFrequency.CAConservation
+
+#check @CAFrequency.adjacent_face_endpoint_reversal_strict
+#check @CAFrequency.secant_eq_width_weighted
+#check @CAFrequency.supportingMargin_eq_logSlope_drop
+#check @CAFrequency.supportingMargin_le_adjacent
+#check @CAFrequency.tendsto_fitted_logSlope_sub_of_elementary
+#check @CAFrequency.tendsto_mean_weighted_logSlope_drops
+#check @CAFrequency.ca_adjacentHullContacts
+#check @CAFrequency.ca_supporting_margin_conservation_of_slope_profile
+
+#print axioms CAFrequency.adjacent_face_endpoint_reversal_strict
+#print axioms CAFrequency.secant_eq_width_weighted
+#print axioms CAFrequency.supportingMargin_eq_logSlope_drop
+#print axioms CAFrequency.supportingMargin_le_adjacent
+#print axioms CAFrequency.tendsto_fitted_logSlope_sub_of_elementary
+#print axioms CAFrequency.tendsto_mean_weighted_logSlope_drops
+#print axioms CAFrequency.ca_adjacentHullContacts
+#print axioms CAFrequency.ca_supporting_margin_conservation_of_slope_profile

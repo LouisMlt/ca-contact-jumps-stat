@@ -1,0 +1,74 @@
+@CAFrequency.adjacent_face_endpoint_reversal_strict : ∀ {x y : ℕ → ℝ},
+  StrictMono x →
+    ∀ {u v : ℕ},
+      CAFrequency.AdjacentContacts x y u v →
+        u + 1 < v →
+          CAFrequency.edgeSlope x y u < CAFrequency.secant x y u v ∧
+            CAFrequency.secant x y u v < CAFrequency.edgeSlope x y (v - 1)
+@CAFrequency.secant_eq_width_weighted : ∀ {x y : ℕ → ℝ},
+  StrictMono x →
+    ∀ {u v : ℕ},
+      u < v →
+        CAFrequency.secant x y u v =
+          (∑ i ∈ Finset.Ico u v, (x (i + 1) - x i) * CAFrequency.edgeSlope x y i) / (x v - x u)
+@CAFrequency.supportingMargin_eq_logSlope_drop : ∀ {x y : ℕ → ℝ},
+  StrictMono x →
+    StrictMono y →
+      ∀ {contacts : ℕ → ℕ} (hc : StrictMono contacts) (h0 : contacts 0 = 0),
+        (∀ (j : ℕ), CAFrequency.AdjacentContacts x y (contacts j) (contacts (j + 1))) →
+          ∀ (i : ℕ),
+            CAFrequency.supportingMargin x y (i + 1) =
+              ↑(i + 1) *
+                (Real.log (CAFrequency.fittedSlope x y contacts hc h0 i) -
+                  Real.log (CAFrequency.fittedSlope x y contacts hc h0 (i + 1)))
+@CAFrequency.supportingMargin_le_adjacent : ∀ {x y : ℕ → ℝ},
+  StrictMono x →
+    StrictMono y →
+      ∀ {u : ℕ},
+        CAFrequency.IsContact x y u →
+          ∀ (i : ℕ),
+            CAFrequency.supportingMargin x y (i + 1) ≤
+              ↑(i + 1) * max (Real.log (CAFrequency.edgeSlope x y i) - Real.log (CAFrequency.edgeSlope x y (i + 1))) 0
+@CAFrequency.tendsto_fitted_logSlope_sub_of_elementary : ∀ {x y : ℕ → ℝ},
+  StrictMono x →
+    StrictMono y →
+      ∀ {c : ℕ → ℕ} (hc : StrictMono c) (h0 : c 0 = 0),
+        (∀ (j : ℕ), CAFrequency.AdjacentContacts x y (c j) (c (j + 1))) →
+          ∀ {f : ℕ → ℝ},
+            (∀ᶠ (u : ℕ) in Filter.atTop, ∀ (v : ℕ), u ≤ v → f v ≤ f u) →
+              Filter.Tendsto (fun i => Real.log (CAFrequency.edgeSlope x y i) - f i) Filter.atTop (nhds 0) →
+                Filter.Tendsto (fun i => Real.log (CAFrequency.fittedSlope x y c hc h0 i) - f i) Filter.atTop (nhds 0)
+@CAFrequency.tendsto_mean_weighted_logSlope_drops : ∀ {f : ℕ → ℝ} {α β C : ℝ},
+  Filter.Tendsto (fun i => f i - CAFrequency.logarithmicSlopeProfile α β C i) Filter.atTop (nhds 0) →
+    Filter.Tendsto (fun N => (↑N)⁻¹ * ∑ i ∈ Finset.range N, (↑i + 1) * (f i - f (i + 1))) Filter.atTop (nhds α)
+@CAFrequency.ca_adjacentHullContacts : ∀ {a c : ℕ → ℕ} {k : ℕ} {α : ℝ},
+  0 < α →
+    CAFrequency.CATailEnumeration a →
+      CAFrequency.CAContactIndices k α a c →
+        ∀ (j : ℕ),
+          CAFrequency.AdjacentContacts (CAFrequency.caX α a) (CAFrequency.caY k a) (CAFrequency.caHullContacts c j)
+            (CAFrequency.caHullContacts c (j + 1))
+@CAFrequency.ca_supporting_margin_conservation_of_slope_profile : ∀ {a c : ℕ → ℕ} {k : ℕ} {α C : ℝ},
+  0 < k →
+    0 < α →
+      CAFrequency.CATailEnumeration a →
+        CAFrequency.CAContactIndices k α a c →
+          Filter.Tendsto
+              (fun i => Real.log (CAFrequency.caSlope k α a i) - CAFrequency.logarithmicSlopeProfile α (↑k - 1 - α) C i)
+              Filter.atTop (nhds 0) →
+            Filter.Tendsto
+              (fun N =>
+                (↑N)⁻¹ *
+                  ∑ i ∈ Finset.range N,
+                    CAFrequency.supportingMargin (CAFrequency.caX α a) (CAFrequency.caY k a) (i + 1))
+              Filter.atTop (nhds α)
+'CAFrequency.adjacent_face_endpoint_reversal_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.secant_eq_width_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.supportingMargin_eq_logSlope_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.supportingMargin_le_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.tendsto_fitted_logSlope_sub_of_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.tendsto_mean_weighted_logSlope_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_adjacentHullContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_supporting_margin_conservation_of_slope_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

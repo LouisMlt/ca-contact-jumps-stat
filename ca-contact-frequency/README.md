@@ -30,3 +30,13 @@ bash scripts/replay_kernels.sh
 The import overlay is optional with a full Mathlib cache. It narrows two `import Mathlib` lines in the pinned dependency checkout and checks the commit before editing. The project rebuilds the baseline proof texts with those imports. Lake reports the resulting local changes in that checkout. The checked source uses the older module format where it imports legacy CA modules, which accounts for the mixed module-format warnings. [Import overlay](scripts/reduce_baseline_imports.py)
 
 The declaration report records exact types and `#print axioms` output. The stated premises are ordinary theorem parameters. [Build log](reports/build.log) · [Kernel replay](reports/kernel-replay.log) · [Declarations and axioms](reports/declarations-and-axioms.log) · [External inputs](EXTERNAL_INPUTS.md) · [Stochastic project](../borel-renewal/README.md)
+
+## Supporting-margin conservation
+
+`CAFrequency.ca_supporting_margin_conservation_of_slope_profile` proves that the empirical mean of the supporting margins on the complete CA tail tends to $\alpha$, given the full-sequence elementary log-slope profile. The proof uses the global supporting chords, their width-weighted slope formula and summation by parts. The geometric enumeration includes the reference vertex. Its margin has weight zero.
+
+```sh
+lake build
+lake env lean audit/Conservation.lean
+lake env leanchecker -v CAFrequency.CAConservation
+```
