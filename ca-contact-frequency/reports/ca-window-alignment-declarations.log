@@ -1,0 +1,54 @@
+@CAFrequency.threshold_eq_prime_of_freshPrimeEdge : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {i p : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z → CAFrequency.FreshPrimeEdge a i p → z i = ↑p
+@CAFrequency.freshPrimeRun_consecutive_primeAt : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {i m : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      0 < m →
+        ∀ {p : ℕ → ℕ},
+          (∀ j < m, CAFrequency.FreshPrimeEdge a (i + j) (p j)) → ∃ b, ∀ j < m, CAFrequency.primeAt (b + j) = p j
+@CAFrequency.simpleFreshPrimeEdge_unique_index : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {i j p : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.SimpleFreshPrimeEdge a i p → CAFrequency.SimpleFreshPrimeEdge a j p → i = j
+CAFrequency.ClassicalCAMaxMultiplicityBound (B : ℕ) : Prop
+CAFrequency.PrimeRankAsymptotic : Prop
+@CAFrequency.exceptionalCAEdges_density_zero : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {B : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.ClassicalCAMaxMultiplicityBound B →
+        CAFrequency.CAThresholdScales a z γ →
+          Filter.Tendsto (fun N => ↑(CAFrequency.exceptionalCAEdges a N).card / ↑N) Filter.atTop (nhds 0)
+@CAFrequency.ca_thresholdGapBlock_weak_of_PG : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {B r : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.ClassicalCAMaxMultiplicityBound B →
+        CAFrequency.CAThresholdScales a z γ →
+          CAFrequency.PrimeRankAsymptotic →
+            CAFrequency.PrimeGapProductHypothesis →
+              0 < r →
+                Filter.Tendsto (CAFrequency.empiricalProbability (CAFrequency.thresholdGapBlock z r)) Filter.atTop
+                  (nhds (CAFrequency.exponentialGapProduct r))
+@CAFrequency.ca_clean_window_margin_uniform : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ α K : ℝ} {k : ℕ} (R : ℕ),
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        0 < k →
+          0 < α →
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∀ᶠ (i : ℕ) in Filter.atTop,
+                  CAFrequency.SimplePrimeRun a (2 * (R + 1)) i →
+                    (∀ (j : Fin (CAFrequency.localGapCount R)),
+                        CAFrequency.thresholdGapBlock z (CAFrequency.localGapCount R) i j ≤ K) →
+                      |CAFrequency.localSignedSupportingMargin (CAFrequency.caX α a) (CAFrequency.caY k a) R
+                              (i + (R + 1)) -
+                            CAFrequency.unitWidthWindowMargin (1 - α) R
+                              (CAFrequency.thresholdGapBlock z (CAFrequency.localGapCount R) i)| ≤
+                        ε
+'CAFrequency.threshold_eq_prime_of_freshPrimeEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.freshPrimeRun_consecutive_primeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.simpleFreshPrimeEdge_unique_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.exceptionalCAEdges_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_thresholdGapBlock_weak_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_clean_window_margin_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

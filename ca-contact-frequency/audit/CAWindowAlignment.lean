@@ -1,0 +1,17 @@
+import CAFrequency
+
+#check @CAFrequency.threshold_eq_prime_of_freshPrimeEdge
+#check @CAFrequency.freshPrimeRun_consecutive_primeAt
+#check @CAFrequency.simpleFreshPrimeEdge_unique_index
+#check CAFrequency.ClassicalCAMaxMultiplicityBound
+#check CAFrequency.PrimeRankAsymptotic
+#check @CAFrequency.exceptionalCAEdges_density_zero
+#check @CAFrequency.ca_thresholdGapBlock_weak_of_PG
+#check @CAFrequency.ca_clean_window_margin_uniform
+
+#print axioms CAFrequency.threshold_eq_prime_of_freshPrimeEdge
+#print axioms CAFrequency.freshPrimeRun_consecutive_primeAt
+#print axioms CAFrequency.simpleFreshPrimeEdge_unique_index
+#print axioms CAFrequency.exceptionalCAEdges_density_zero
+#print axioms CAFrequency.ca_thresholdGapBlock_weak_of_PG
+#print axioms CAFrequency.ca_clean_window_margin_uniform

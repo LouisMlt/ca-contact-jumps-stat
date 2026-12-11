@@ -13,6 +13,8 @@ The mathematical formulations below follow manuscript v1.1. External mathematica
 
 The classical CA optimizer, complete enumeration, contact uniqueness and divisibility used in the arithmetic deductions come from the pinned all-ties baseline. [Paper I source](https://github.com/LouisMlt/ca-contact-jumps/tree/7e68dcda685b774c8b26d635eadc74e3e00c1a47) · [Erdős–Nicolas](https://doi.org/10.24033/bsmf.1793)
 
+`ClassicalCAMaxMultiplicityBound B` bounds the size of every finite collection of maximizers at any one positive parameter by $B$. The classical two-event bound gives $B=4$: each critical event gives at most two exponent choices, and all remaining exponents are fixed. `PrimeRankAsymptotic` states $j/(p_j/\log p_j)\to1$ using zero-based ranks. The Lean threshold-gap transfer takes these forms of the classical inputs together with `CAThresholdScales` and `PrimeGapProductHypothesis`. A simple first-prime edge has no other event at its level, which makes the rank map injective on the clean roots. [Alignment and threshold-gap declarations](ca-contact-frequency/reports/ca-window-alignment-declarations.log)
+
 ## Mastrostefano's prime-window input
 
 For every fixed integer $m\ge0$, there is $\lambda_0(m)>0$ such that for every fixed $0<\lambda<\lambda_0(m)$ there exist $c(m,\lambda)>0$ and $X_0(m,\lambda)$ with

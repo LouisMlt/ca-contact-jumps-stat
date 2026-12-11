@@ -70,3 +70,13 @@ for target in WeightedSecantLimit CAWindowDomination FiniteMarginStatistics; do
   lake env leanchecker -v "CAFrequency.$target"
 done
 ```
+
+`ca_clean_window_margin_uniform` proves the clean-window comparison uniformly on bounded gap vectors. `exceptionalCAEdges_density_zero` counts the complement of simple first-prime edges in the complete CA sequence under a classical optimizer multiplicity bound. Consecutive clean edges carry consecutive primes. `ca_thresholdGapBlock_weak_of_PG` uses that alignment, the threshold scale and the prime rank form of the PNT to transfer PG to whole prefixes of CA threshold-gap blocks. [Types and kernel axioms](reports/ca-window-alignment-declarations.log) · [Verification log](reports/ca-window-alignment-verification.log)
+
+```sh
+lake build
+lake env lean audit/CAWindowAlignment.lean
+for target in CAPrimeAlignment PrefixCutoff CAThresholdGapLaw CACleanWindowGeometry; do
+  lake env leanchecker -v "CAFrequency.$target"
+done
+```

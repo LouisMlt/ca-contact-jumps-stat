@@ -39,6 +39,20 @@ theorem tendsto_logThreshold_atTop {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ
   change (-1 : ℝ) < Real.log (z i) - (caIndexLog i + Real.log (caIndexLog i)) at he
   linarith
 
+theorem tendsto_log_ca_state_div_threshold {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+    (ha : CATailEnumeration a) (hz : ∀ i, 1 < z i) (hsc : CAThresholdScales a z γ) :
+    Tendsto (fun i => Real.log (a i : ℝ) / z i) atTop (𝓝 1) := by
+  have h := Real.continuous_exp.continuousAt.tendsto.comp (hsc.abscissa.sub hsc.threshold)
+  simp only [sub_self, Real.exp_zero] at h
+  refine h.congr (fun i => ?_)
+  have h₁ : 0 < Real.log (a i : ℝ) :=
+    Real.log_pos (by exact_mod_cast (show 1 < a i by have := (tail_state_allowed ha i).2; omega))
+  have h₂ := zero_lt_one.trans (hz i)
+  rw [← Real.exp_log (div_pos h₁ h₂), Real.log_div h₁.ne' h₂.ne']
+  simp only [Function.comp_apply]
+  congr 1
+  ring
+
 theorem tendsto_log_logThreshold_sub_index {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
     (hz : ∀ i, 1 < z i) (h : CAThresholdScales a z γ) :
     Tendsto (fun i => Real.log (Real.log (z i)) - Real.log (caIndexLog i)) atTop (𝓝 0) := by
@@ -124,6 +138,18 @@ theorem tendsto_logThreshold_succ_sub {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : 
   have hb := (((h.threshold.comp hs).sub h.threshold).add tendsto_caIndexLog_succ_sub).add
     tendsto_log_caIndexLog_succ_sub
   simpa only [sub_self, add_zero] using hb.congr (fun i => by dsimp; ring)
+
+theorem tendsto_logThreshold_offset_sub {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+    (hsc : CAThresholdScales a z γ) (j : ℕ) :
+    Tendsto (fun i => Real.log (z (i + j)) - Real.log (z i)) atTop (𝓝 0) := by
+  induction j with
+  | zero => simp [tendsto_const_nhds]
+  | succ j ih =>
+    have hshift : Tendsto (fun i : ℕ => i + j) atTop atTop :=
+      tendsto_atTop_mono (fun i => Nat.le_add_right i j) tendsto_id
+    have h := ((tendsto_logThreshold_succ_sub hsc).comp hshift).add ih
+    simp only [add_zero] at h
+    exact h.congr (fun i => by dsimp; rw [← Nat.add_assoc]; ring)
 
 theorem ca_threshold_index_asymptotic_of_threshold_scales {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
     (hz : ∀ i, 1 < z i) (h : CAThresholdScales a z γ) :

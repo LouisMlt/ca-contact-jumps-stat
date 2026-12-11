@@ -13,3 +13,4 @@ import CAFrequency.EmpiricalTransfer
 import CAFrequency.WeightedSecantLimit
 import CAFrequency.FiniteMarginStatistics
 import CAFrequency.CAWindowDomination
+import CAFrequency.CACleanWindowGeometry
