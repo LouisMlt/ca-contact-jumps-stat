@@ -99,3 +99,14 @@ for target in CAQuantitativeDensity CAWindowTruncation PrimeWindowMoments PrimeW
   lake env leanchecker -v "CAFrequency.$target"
 done
 ```
+
+## Short prime clusters and completed faces
+
+The Mastrostefano transfer maps clean integer starts to actual consecutive edges of the complete CA tail and controls their multiplicity on every late prefix. `ca_contact_density_upper_strict` gives a strict upper contact density bound for every $0<\alpha<1$. `ca_transition_weighted_large_jumps` gives positive lower mass of completed faces with at least any fixed number of distinct prime factors in the jump. The mass is weighted by face lengths. Both results use the classical CA scales and the named prime-window input. [Types and kernel axioms](reports/cluster-statistics-declarations.log) · [Verification log](reports/cluster-statistics-verification.log)
+
+```sh
+lake build
+lake env lean audit/ClusterStatistics.lean
+lake env leanchecker -v CAFrequency.CAClusterTransfer
+lake env leanchecker -v CAFrequency.CAClusterStatistics
+```

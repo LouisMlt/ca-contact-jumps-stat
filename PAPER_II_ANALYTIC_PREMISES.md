@@ -24,7 +24,7 @@ $$
 \quad(X\ge X_0).
 $$
 
-Theorem 1.1 gives this eventual lower bound for each such $m,\lambda$ using the closed windows in its definition (1.1). Replacing $1\le n\le X$ by the Lean prefix convention changes at most two starts, and the real upper endpoint can be floored when counting integer primes. The width and the lower density may depend on $m$, and the cutoff may depend on both $m$ and the width. The source supplies a positive proportion of starts. Controlling exceptional transitions and mapping the surviving starts to actual CA blocks require the separate arithmetic transfer. [Mastrostefano, Theorem 1.1](https://arxiv.org/abs/1812.11784) · [`MastrostefanoInput`](ca-contact-frequency/CAFrequency/PrimeWindows.lean)
+Theorem 1.1 gives this eventual lower bound for each such $m,\lambda$ using the closed windows in its definition (1.1). Replacing $1\le n\le X$ by the Lean prefix convention changes at most two starts, and the real upper endpoint can be floored when counting integer primes. The width and the lower density may depend on $m$, and the cutoff may depend on both $m$ and the width. The source supplies a positive proportion of starts. Lean proves the transfer from its published prime-window formulation to a positive lower frequency of actual consecutive CA blocks. It removes integer windows intersecting higher critical levels and uses a logarithmic multiplicity bound on each complete CA prefix. [Transfer and density declarations](ca-contact-frequency/reports/cluster-statistics-declarations.log) [Mastrostefano, Theorem 1.1](https://arxiv.org/abs/1812.11784) · [`MastrostefanoInput`](ca-contact-frequency/CAFrequency/PrimeWindows.lean)
 
 ## Weighted prime-pair input for the coefficient 3.454
 

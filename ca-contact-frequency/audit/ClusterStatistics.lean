@@ -1,0 +1,19 @@
+import CAFrequency.CAClusterStatistics
+
+#check @CAFrequency.narrowCleanBlock_of_primeLogWindow
+#check @CAFrequency.cleanWindowAccounting_of_threshold_scales
+#check @CAFrequency.ca_positive_rising_candidates_of_mastrostefano
+#check @CAFrequency.ca_positive_noncontact_frequency_of_mastrostefano
+#check @CAFrequency.ca_contact_density_upper_strict
+#check @CAFrequency.ca_faces_eventual_relative_width
+#check @CAFrequency.completedLargeJumpMass
+#check @CAFrequency.ca_transition_weighted_large_jumps
+
+#print axioms CAFrequency.narrowCleanBlock_of_primeLogWindow
+#print axioms CAFrequency.cleanWindowAccounting_of_threshold_scales
+#print axioms CAFrequency.ca_positive_rising_candidates_of_mastrostefano
+#print axioms CAFrequency.ca_positive_noncontact_frequency_of_mastrostefano
+#print axioms CAFrequency.ca_contact_density_upper_strict
+#print axioms CAFrequency.ca_faces_eventual_relative_width
+#print axioms CAFrequency.completedLargeJumpMass
+#print axioms CAFrequency.ca_transition_weighted_large_jumps

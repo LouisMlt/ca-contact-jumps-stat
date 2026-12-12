@@ -1,0 +1,79 @@
+@CAFrequency.narrowCleanBlock_of_primeLogWindow : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      ∀ (P : ℕ) {width : ℝ},
+        0 ≤ width →
+          ∃ P₀,
+            ∀ (n m : ℕ),
+              max P P₀ ≤ n →
+                0 < m →
+                  (CAFrequency.primeLogWindow width n).card = m →
+                    FixedLevelFaithful.CleanWindow n ⌊width * Real.log ↑n⌋₊ →
+                      ∃ i, CAFrequency.NarrowCleanBlock a m P width i ∧ ↑n ≤ z i ∧ z i ≤ ↑(n + ⌊width * Real.log ↑n⌋₊)
+@CAFrequency.cleanWindowAccounting_of_threshold_scales : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        ∀ {m : ℕ}, 0 < m → ∀ (P : ℕ) {width : ℝ}, 0 < width → CAFrequency.CleanWindowAccounting a m P width
+@CAFrequency.ca_positive_rising_candidates_of_mastrostefano : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k m : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        1 ≤ k →
+          0 < α →
+            α < 1 →
+              0 < m →
+                CAFrequency.MastrostefanoInput →
+                  CAFrequency.PositiveLowerFrequency (CAFrequency.RisingPrimeCandidate k α a m)
+@CAFrequency.ca_positive_noncontact_frequency_of_mastrostefano : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        1 ≤ k →
+          0 < α →
+            α < 1 →
+              CAFrequency.MastrostefanoInput →
+                CAFrequency.PositiveLowerFrequency fun i => ¬FixedLevelFaithful.Contact k α (a (i + 1))
+@CAFrequency.ca_contact_density_upper_strict : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        1 ≤ k →
+          0 < α →
+            α < 1 →
+              CAFrequency.MastrostefanoInput →
+                ∃ d,
+                  0 < d ∧
+                    Filter.limsup
+                        (CAFrequency.prefixMean
+                          (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
+                        Filter.atTop ≤
+                      1 - d
+@CAFrequency.ca_faces_eventual_relative_width : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ ε : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          0 < k → 0 < α → 0 < ε → ∀ᶠ (j : ℕ) in Filter.atTop, ↑(c (j + 1)) ≤ (1 + ε) * ↑(c j)
+CAFrequency.completedLargeJumpMass : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℝ
+@CAFrequency.ca_transition_weighted_large_jumps : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k M : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          1 ≤ k →
+            0 < α →
+              α < 1 →
+                0 < M →
+                  CAFrequency.MastrostefanoInput →
+                    ∃ d, 0 < d ∧ ∀ᶠ (N : ℕ) in Filter.atTop, d * ↑N ≤ CAFrequency.completedLargeJumpMass a c M N
+'CAFrequency.narrowCleanBlock_of_primeLogWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.cleanWindowAccounting_of_threshold_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_positive_rising_candidates_of_mastrostefano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_positive_noncontact_frequency_of_mastrostefano' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CAFrequency.ca_contact_density_upper_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_faces_eventual_relative_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.completedLargeJumpMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_transition_weighted_large_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
