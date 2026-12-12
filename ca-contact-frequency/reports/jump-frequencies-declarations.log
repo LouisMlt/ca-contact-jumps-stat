@@ -1,0 +1,136 @@
+def CAFrequency.PositiveLowerFrequency : (ℕ → Prop) → Prop :=
+fun p => ∃ d, 0 < d ∧ ∀ᶠ (N : ℕ) in Filter.atTop, d * ↑N ≤ ↑(CAFrequency.prefixCount p N)
+def CAFrequency.PrimeCountingAsymptotic : Prop :=
+Filter.Tendsto (fun X => ↑(CAFrequency.primesAtMost X).card * Real.log ↑X / ↑X) Filter.atTop (nhds 1)
+def CAFrequency.ClassicalCAMaxMultiplicityBound : ℕ → Prop :=
+fun B => ∀ (ε : ℝ), 0 < ε → ∀ (A : Finset ℕ), (∀ n ∈ A, FixedLevelFaithful.GlobalCAMax ε n) → A.card ≤ B
+def CAFrequency.MastrostefanoInput : Prop :=
+∀ (m : ℕ),
+  ∃ width₀,
+    0 < width₀ ∧
+      ∀ (width : ℝ),
+        0 < width →
+          width < width₀ → CAFrequency.PositiveLowerFrequency fun n => (CAFrequency.primeLogWindow width n).card = m
+structure CAFrequency.CAThresholdScales (a : ℕ → ℕ) (z : ℕ → ℝ) (γ : ℝ) : Prop
+number of parameters: 3
+fields:
+  CAFrequency.CAThresholdScales.threshold : Filter.Tendsto
+      (fun i => Real.log (z i) - (CAFrequency.caIndexLog i + Real.log (CAFrequency.caIndexLog i))) Filter.atTop (nhds 0)
+  CAFrequency.CAThresholdScales.abscissa : Filter.Tendsto
+      (fun i => Real.log (Real.log ↑(a i)) - (CAFrequency.caIndexLog i + Real.log (CAFrequency.caIndexLog i)))
+      Filter.atTop (nhds 0)
+  CAFrequency.CAThresholdScales.ordinate : Filter.Tendsto
+      (fun i => Real.log (FixedLevelFaithful.rho (a i)) - Real.log (CAFrequency.caIndexLog i)) Filter.atTop (nhds γ)
+constructor:
+  CAFrequency.CAThresholdScales.mk {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+    (threshold :
+      Filter.Tendsto (fun i => Real.log (z i) - (CAFrequency.caIndexLog i + Real.log (CAFrequency.caIndexLog i)))
+        Filter.atTop (nhds 0))
+    (abscissa :
+      Filter.Tendsto
+        (fun i => Real.log (Real.log ↑(a i)) - (CAFrequency.caIndexLog i + Real.log (CAFrequency.caIndexLog i)))
+        Filter.atTop (nhds 0))
+    (ordinate :
+      Filter.Tendsto (fun i => Real.log (FixedLevelFaithful.rho (a i)) - Real.log (CAFrequency.caIndexLog i))
+        Filter.atTop (nhds γ)) :
+    CAFrequency.CAThresholdScales a z γ
+CAFrequency.ProtectedPrimeStart : ℝ → ℝ → ℝ → ℝ → ℕ → ℕ → Prop
+CAFrequency.CleanGuard : ℝ → ℕ → ℕ → Prop
+@CAFrequency.cleanGuard_noHigher : ∀ {T : ℝ} {X n : ℕ},
+  CAFrequency.guardIntegerRadius T X ≤ n →
+    CAFrequency.CleanGuard T X n →
+      ∀ {y : ℝ},
+        1 < y →
+          |y - ↑n| ≤ T * Real.log ↑X →
+            ∀ {p b : ℕ}, Nat.Prime p → 2 ≤ b → FixedLevelFaithful.criticalValue p b ≠ FixedLevelFaithful.firstCritical y
+@CAFrequency.protected_prime_start_excludes_reversal : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {β w H T : ℝ} {X n p i j : ℕ}
+  {right : Bool},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      0 < β →
+        0 < w →
+          w < H →
+            1 < X →
+              CAFrequency.guardIntegerRadius T X ≤ n →
+                CAFrequency.CleanGuard T X n →
+                  CAFrequency.ProtectedPrimeStart β w H T X n →
+                    p ∈ CAFrequency.centrePrimes w X n →
+                      z i = ↑p →
+                        (if right = true then i < j else j < i) →
+                          |z i - ↑n| ≤ T * Real.log ↑X →
+                            |z j - ↑n| ≤ T * Real.log ↑X →
+                              |z j - z i| ≤ β * (↑(max i j - min i j) + 1) * Real.log ↑X → False
+@CAFrequency.bad_cleanGuard_dyadic_fraction_zero : ∀ {T : ℝ},
+  0 < T →
+    ∀ {e : ℝ},
+      0 < e → ∀ᶠ (X : ℕ) in Filter.atTop, CAFrequency.dyadicGoodFraction (fun n => ¬CAFrequency.CleanGuard T X n) X ≤ e
+@CAFrequency.clean_protected_starts_positive : ∀ {β w H d T : ℝ},
+  0 < T →
+    0 < d →
+      (∀ᶠ (X : ℕ) in Filter.atTop, d ≤ CAFrequency.dyadicGoodFraction (CAFrequency.ProtectedPrimeStart β w H T X) X) →
+        ∀ᶠ (X : ℕ) in Filter.atTop,
+          d / 2 ≤
+            CAFrequency.dyadicGoodFraction
+              (fun n => CAFrequency.ProtectedPrimeStart β w H T X n ∧ CAFrequency.CleanGuard T X n) X
+@CAFrequency.dyadic_protected_start_gives_local_edge : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ β w H : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        0 < k →
+          0 < α →
+            α < 1 →
+              1 - α < β →
+                0 < w →
+                  w < H →
+                    ∀ (Q : ℕ),
+                      ∃ T,
+                        0 < T ∧
+                          ∀ᶠ (X : ℕ) in Filter.atTop,
+                            ∀ n ∈ Finset.Ioc X (2 * X),
+                              CAFrequency.ProtectedPrimeStart β w H T X n →
+                                CAFrequency.CleanGuard T X n →
+                                  ∃ i p,
+                                    CAFrequency.SimpleFreshPrimeEdge a i p ∧
+                                      CAFrequency.LocalSlopeOrder (CAFrequency.caSlope k α a) Q i ∧
+                                        p ∈ CAFrequency.centrePrimes w X n ∧ ↑p ≤ 3 * ↑X
+@CAFrequency.ca_uniformlyLocallyOrdered_of_primeEnvelope : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ β : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        0 < k →
+          0 < α →
+            α < 1 →
+              1 - α < β →
+                CAFrequency.UniformPrimeEnvelope β →
+                  CAFrequency.UniformlyLocallyOrdered (CAFrequency.caSlope k α a) (CAFrequency.PrimeEdge k α a)
+@CAFrequency.ca_jump_frequencies_above_three_quarters_of_guardMomentSieve : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k B : ℕ}
+  {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          CAFrequency.ClassicalCAMaxMultiplicityBound B →
+            CAFrequency.PrimeCountingAsymptotic →
+              1 ≤ k →
+                3 / 4 < α →
+                  α < 1 →
+                    CAFrequency.FourthMomentSieve →
+                      CAFrequency.GuardMomentSieve →
+                        CAFrequency.MastrostefanoInput →
+                          (CAFrequency.PositiveLowerFrequency fun i => FixedLevelFaithful.Contact k α (a i)) ∧
+                            (CAFrequency.PositiveLowerFrequency fun j =>
+                                CAFrequency.faceLength c j = 1 ∧ Nat.Prime (a (c (j + 1)) / a (c j))) ∧
+                              ∀ (M : ℕ),
+                                CAFrequency.PositiveLowerFrequency fun j =>
+                                  M ≤ FixedLevelFaithful.omega (a (c (j + 1)) / a (c j))
+'CAFrequency.ProtectedPrimeStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.CleanGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.cleanGuard_noHigher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.protected_prime_start_excludes_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.bad_cleanGuard_dyadic_fraction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.clean_protected_starts_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.dyadic_protected_start_gives_local_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_uniformlyLocallyOrdered_of_primeEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_jump_frequencies_above_three_quarters_of_guardMomentSieve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

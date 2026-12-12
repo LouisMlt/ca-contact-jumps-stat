@@ -1,0 +1,27 @@
+import CAFrequency.CAGuardTransfer
+
+#print CAFrequency.PositiveLowerFrequency
+#print CAFrequency.PrimeCountingAsymptotic
+#print CAFrequency.ClassicalCAMaxMultiplicityBound
+#print CAFrequency.MastrostefanoInput
+#print CAFrequency.CAThresholdScales
+
+#check @CAFrequency.ProtectedPrimeStart
+#check @CAFrequency.CleanGuard
+#check @CAFrequency.cleanGuard_noHigher
+#check @CAFrequency.protected_prime_start_excludes_reversal
+#check @CAFrequency.bad_cleanGuard_dyadic_fraction_zero
+#check @CAFrequency.clean_protected_starts_positive
+#check @CAFrequency.dyadic_protected_start_gives_local_edge
+#check @CAFrequency.ca_uniformlyLocallyOrdered_of_primeEnvelope
+#check @CAFrequency.ca_jump_frequencies_above_three_quarters_of_guardMomentSieve
+
+#print axioms CAFrequency.ProtectedPrimeStart
+#print axioms CAFrequency.CleanGuard
+#print axioms CAFrequency.cleanGuard_noHigher
+#print axioms CAFrequency.protected_prime_start_excludes_reversal
+#print axioms CAFrequency.bad_cleanGuard_dyadic_fraction_zero
+#print axioms CAFrequency.clean_protected_starts_positive
+#print axioms CAFrequency.dyadic_protected_start_gives_local_edge
+#print axioms CAFrequency.ca_uniformlyLocallyOrdered_of_primeEnvelope
+#print axioms CAFrequency.ca_jump_frequencies_above_three_quarters_of_guardMomentSieve
