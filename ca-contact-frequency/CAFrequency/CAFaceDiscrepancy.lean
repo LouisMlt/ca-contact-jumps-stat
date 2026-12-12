@@ -9,7 +9,7 @@ namespace CAFrequency
 
 noncomputable section
 
-private theorem ca_of_remove_growing_prime {ε : ℝ} {a b p : ℕ} (hp : Nat.Prime p)
+theorem ca_of_remove_growing_prime {ε : ℝ} {a b p : ℕ} (hp : Nat.Prime p)
     (ha : GlobalCAMax ε a) (hb : GlobalCAMax ε b) (h : a.factorization p < b.factorization p) :
     GlobalCAMax ε (b / p) := by
   have hl := (globalCAMax_iff_exponent_boundaries ha.1 ha.2.1).mp ha p hp

@@ -1,0 +1,19 @@
+import CAFrequency.CAReversal
+
+#check @CAFrequency.ca_of_remove_growing_prime
+#check @CAFrequency.ca_log_width_le_log_threshold
+#check @CAFrequency.firstCritical_log_drop_lower
+#check @CAFrequency.ca_logSlope_threshold_profile
+#check @CAFrequency.ca_reversal_log_threshold_width
+#check @CAFrequency.ca_log_drop_of_slope_reversal
+#check @CAFrequency.ca_threshold_reversal_bound
+#check @CAFrequency.ca_reversal_endpoints_located
+
+#print axioms CAFrequency.ca_of_remove_growing_prime
+#print axioms CAFrequency.ca_log_width_le_log_threshold
+#print axioms CAFrequency.firstCritical_log_drop_lower
+#print axioms CAFrequency.ca_logSlope_threshold_profile
+#print axioms CAFrequency.ca_reversal_log_threshold_width
+#print axioms CAFrequency.ca_log_drop_of_slope_reversal
+#print axioms CAFrequency.ca_threshold_reversal_bound
+#print axioms CAFrequency.ca_reversal_endpoints_located

@@ -1,0 +1,63 @@
+@CAFrequency.ca_of_remove_growing_prime : ∀ {ε : ℝ} {a b p : ℕ},
+  Nat.Prime p →
+    FixedLevelFaithful.GlobalCAMax ε a →
+      FixedLevelFaithful.GlobalCAMax ε b →
+        a.factorization p < b.factorization p → FixedLevelFaithful.GlobalCAMax ε (b / p)
+@CAFrequency.ca_log_width_le_log_threshold : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z → ∀ (i : ℕ), Real.log ↑(a (i + 1)) - Real.log ↑(a i) ≤ Real.log (z i)
+@CAFrequency.firstCritical_log_drop_lower : ∀ {z w : ℝ},
+  1 < z →
+    z ≤ w →
+      z * ((w - z) / (w * (z + 1))) ≤
+        Real.log (FixedLevelFaithful.firstCritical z) - Real.log (FixedLevelFaithful.firstCritical w)
+@CAFrequency.ca_logSlope_threshold_profile : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        0 < k →
+          0 < α →
+            Filter.Tendsto
+              (fun i =>
+                Real.log (CAFrequency.caSlope k α a i) -
+                  (Real.log (↑k / α) + ↑k * γ - α * Real.log (z i) + (↑k - 1) * Real.log (Real.log (z i))))
+              Filter.atTop (nhds 0)
+@CAFrequency.ca_reversal_log_threshold_width : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ η : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        0 < k →
+          0 < α →
+            0 < η →
+              ∀ᶠ (u : ℕ) in Filter.atTop,
+                ∀ (v : ℕ),
+                  u ≤ v →
+                    CAFrequency.caSlope k α a u ≤ CAFrequency.caSlope k α a v → Real.log (z v) - Real.log (z u) ≤ η
+@CAFrequency.ca_log_drop_of_slope_reversal : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k u v : ℕ} {α : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      0 < k →
+        0 < α →
+          α ≤ 1 →
+            u < v →
+              CAFrequency.caSlope k α a u ≤ CAFrequency.caSlope k α a v →
+                Real.log (FixedLevelFaithful.firstCritical (z u)) - Real.log (FixedLevelFaithful.firstCritical (z v)) ≤
+                  (↑k * (z u * Real.log (z u))⁻¹ + (1 - α) / Real.log ↑(a u)) * ((↑(v - u) + 1) * Real.log (z v))
+@CAFrequency.ca_threshold_reversal_bound : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        0 < k → 0 < α → α < 1 → CAFrequency.ThresholdReversalBound (CAFrequency.caSlope k α a) z (1 - α)
+@CAFrequency.ca_reversal_endpoints_located : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        0 < k → 0 < α → CAFrequency.ReversalEndpointsLocated (CAFrequency.caSlope k α a)
+'CAFrequency.ca_of_remove_growing_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_log_width_le_log_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.firstCritical_log_drop_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_logSlope_threshold_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_reversal_log_threshold_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_log_drop_of_slope_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_threshold_reversal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_reversal_endpoints_located' depends on axioms: [propext, Classical.choice, Quot.sound]
