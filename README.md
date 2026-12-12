@@ -1,6 +1,6 @@
 # Contact Density and Conditional Jump Statistics in Fixed-Level Colossally Abundant Contact Sets
 
-Lean 4 companion for Paper II by Louis Milhiet. It includes a formal proof of the stochastic Borel renewal law and arithmetic reductions for contact density and prime-factor jump frequencies on the complete CA sequence with all maximizing ties. [Paper I article](https://ai.vixra.org/abs/2611.0057) · [Paper I Lean repository](https://github.com/LouisMlt/ca-contact-jumps)
+Lean 4 companion for Paper II. It includes a formal proof of the stochastic Borel renewal law and arithmetic reductions for contact density and prime-factor jump frequencies on the complete CA sequence with all maximizing ties. [Paper I article](https://ai.vixra.org/abs/2611.0057) · [Paper I Lean repository](https://github.com/LouisMlt/ca-contact-jumps)
 
 ## Code and verification
 
@@ -17,3 +17,5 @@ Both projects pin Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1
 - [Analytic premises and references](PAPER_II_ANALYTIC_PREMISES.md)
 - [Conditional arithmetic Borel law under PG](ca-contact-frequency/reports/fixed-window-pg-declarations.log)
 - [Quantitative lower density from the weighted prime-pair sieve](ca-contact-frequency/reports/quantitative-density-declarations.log)
+
+To cite the formalization, use the repository title and the commit you verified.

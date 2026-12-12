@@ -1,9 +1,0 @@
-cff-version: 1.2.0
-message: "If you use this Lean development, please cite this repository and the commit used."
-type: software
-title: "Lean supplement for contact density and conditional jump statistics in fixed-level colossally abundant contact sets"
-authors:
-  - family-names: Milhiet
-    given-names: Louis
-repository-code: "https://github.com/LouisMlt/ca-contact-jumps-stat"
-abstract: "Lean 4 companion for Paper II. It formalizes the bilateral stochastic Borel renewal law for the integrated exponential walk and arithmetic CA frequency reductions with explicit analytic premises."

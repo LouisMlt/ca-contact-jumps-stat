@@ -2,7 +2,7 @@
 
 **Verdict.** The random-model conclusions follow from the audited argument. The manuscript omits details about the triangular change of variables, the analytic continuation step, and the connection between finite-window contacts and the global hull. The derivations below supply those details. The separate Lean project verifies both finite identities and the two-sided Palm theorem by the alternative argument below.
 
-The input is the seven-page note *A Borel Renewal Law for the Two-Sided Integrated Exponential Walk* by Louis Milhiet. The reference repository was inspected at commit `7e68dcda685b774c8b26d635eadc74e3e00c1a47`. It treats arithmetic CA contact jumps. This project follows its practice of explicit model definitions, pinned dependencies, and separate theorem-type and axiom logs. [Reference repository](https://github.com/LouisMlt/ca-contact-jumps/tree/7e68dcda685b774c8b26d635eadc74e3e00c1a47)
+The input is the seven-page note *A Borel Renewal Law for the Two-Sided Integrated Exponential Walk*. The reference repository was inspected at commit `7e68dcda685b774c8b26d635eadc74e3e00c1a47`. It treats arithmetic CA contact jumps. This project follows its practice of explicit model definitions, pinned dependencies, and separate theorem-type and axiom logs. [Reference repository](https://github.com/LouisMlt/ca-contact-jumps/tree/7e68dcda685b774c8b26d635eadc74e3e00c1a47)
 
 ## Equations (3)–(7) — coordinates and finite probabilities
 

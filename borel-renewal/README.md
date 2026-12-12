@@ -1,6 +1,6 @@
 # Borel renewal law for the integrated exponential walk
 
-An independent Lean 4 and Mathlib verification of the random-model theorem in Louis Milhiet's manuscript. The model uses a bilateral product of unit exponential measures, the integrated slope walk, and the global least concave majorant of its integer data. Conditioning is at a specified contact.
+An independent Lean 4 and Mathlib verification of the random-model theorem in the manuscript. The model uses a bilateral product of unit exponential measures, the integrated slope walk, and the global least concave majorant of its integer data. Conditioning is at a specified contact.
 
 ## Verification status
 
