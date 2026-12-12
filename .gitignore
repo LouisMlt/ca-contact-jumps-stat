@@ -4,3 +4,6 @@
 
 /.paper-ii-local/
 /*.tar.gz
+
+/reports/ci/
+__pycache__/

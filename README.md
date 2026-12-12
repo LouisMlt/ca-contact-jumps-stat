@@ -1,5 +1,7 @@
 # Contact Density and Conditional Jump Statistics in Fixed-Level Colossally Abundant Contact Sets
 
+[![Lean build and kernel replay](https://github.com/LouisMlt/ca-contact-jumps-stat/actions/workflows/verify-lean.yml/badge.svg?branch=main)](https://github.com/LouisMlt/ca-contact-jumps-stat/actions/workflows/verify-lean.yml)
+
 Lean 4 companion for Paper II. It includes the stochastic Borel renewal theorem, the exact arithmetic Borel law under PG, and quantitative contact-density and jump-frequency results from explicit sieve inputs. The arithmetic code retains the complete CA sequence with all maximizing ties. [Paper I article](https://ai.vixra.org/abs/2611.0057) · [Paper I Lean repository](https://github.com/LouisMlt/ca-contact-jumps)
 
 ## Code and verification
@@ -19,6 +21,15 @@ Both projects pin Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1
 - [Conditional arithmetic Borel law under PG](ca-contact-frequency/reports/fixed-window-pg-declarations.log)
 - [Quantitative lower density from the weighted prime-pair sieve](ca-contact-frequency/reports/quantitative-density-declarations.log)
 
-After setting up both Lake projects, run `bash scripts/verify.sh` from the repository root to build both projects, review their theorem axioms, replay the principal modules and check the cross-project arithmetic Borel proof. [Verification log](reports/verification.log)
+For the same clean build as CI, use a fresh checkout with Bash, Python 3, Git, ripgrep and elan. The two projects share one pinned Mathlib checkout and cache.
+
+```sh
+elan toolchain install "$(cat borel-renewal/lean-toolchain)"
+python3 scripts/verification_dependencies.py --fetch
+(cd borel-renewal && lake exe cache get)
+bash scripts/verify.sh
+```
+
+The root verification script checks the exact Paper I dependency and both Mathlib pins before and after the build. It compares regenerated theorem statements, printed premises and axiom dependencies with the committed reports. It replays every local proof module and the cross-project arithmetic Borel module with the pinned Lean kernel. CI runs on pushes and supports manual dispatch. The `lean-verification-<commit>` artifact contains the commit, pins, source hashes and detailed verification logs. [GitHub Actions runs](https://github.com/LouisMlt/ca-contact-jumps-stat/actions)
 
 To cite the formalization, use the repository title and the commit you verified.

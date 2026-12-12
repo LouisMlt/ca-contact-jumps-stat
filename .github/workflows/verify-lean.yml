@@ -1,0 +1,74 @@
+name: Lean build and kernel replay
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      MATHLIB_CACHE_DIR: ${{ runner.temp }}/mathlib-cache
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Record checkout and toolchain pins
+        run: |
+          mkdir -p reports/ci
+          {
+            git rev-parse HEAD
+            printf 'Workflow: %s\nWorkflow commit: %s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA"
+            printf 'Runner: %s / %s\n' "$RUNNER_OS" "$RUNNER_ARCH"
+            git ls-files -z -- '*.lean' '**/lean-toolchain' '**/lake-manifest.json' '**/lakefile.toml' | xargs -0 sha256sum
+            df -h .
+            test ! -e borel-renewal/.lake/build
+            test ! -e ca-contact-frequency/.lake/build
+          } 2>&1 | tee reports/ci/provenance.log
+
+      - name: Install pinned Lean toolchain
+        run: |
+          export ELAN_HOME="$RUNNER_TEMP/elan"
+          installer_dir="$(mktemp -d "$RUNNER_TEMP/elan-installer.XXXXXX")"
+          installer="$installer_dir/elan.tar.gz"
+          curl --fail --show-error --silent --location --retry 3 \
+            --output "$installer" \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          printf '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  %s\n' "$installer" | sha256sum --check
+          tar -xzf "$installer" -C "$installer_dir"
+          "$installer_dir/elan-init" -y --no-modify-path --default-toolchain none
+          printf 'ELAN_HOME=%s\n' "$ELAN_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          "$ELAN_HOME/bin/elan" toolchain install "$(cat borel-renewal/lean-toolchain)" 2>&1 | tee reports/ci/toolchain-install.log
+
+      - name: Fetch and verify exact pinned checkouts
+        run: python3 scripts/verification_dependencies.py --fetch 2>&1 | tee reports/ci/dependency-setup.log
+
+      - name: Fetch one shared Mathlib cache
+        run: |
+          cd borel-renewal
+          lake exe cache get 2>&1 | tee ../reports/ci/mathlib-cache.log
+
+      - name: Build, audit and replay the proof projects
+        run: bash scripts/verify.sh 2>&1 | tee reports/ci/verification.log
+
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lean-verification-${{ github.sha }}
+          path: |
+            reports/ci/
+            borel-renewal/lean-toolchain
+            borel-renewal/lake-manifest.json
+            ca-contact-frequency/lean-toolchain
+            ca-contact-frequency/lake-manifest.json
+          if-no-files-found: error
