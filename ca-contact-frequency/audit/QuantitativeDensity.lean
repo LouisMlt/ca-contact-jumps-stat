@@ -1,4 +1,4 @@
-import CAFrequency.PrimePairSieve
+import CAFrequency.PrimePairSingularSeries
 
 #check @CAFrequency.WeightedPrimePairSieve
 #check @CAFrequency.primeRankAsymptotic_of_primeCountingAsymptotic
@@ -15,6 +15,13 @@ import CAFrequency.PrimePairSieve
 #check @CAFrequency.ca_contact_density_lower_at_truncation
 #check @CAFrequency.ca_contact_density_lower_of_truncated_gaps
 #check @CAFrequency.ca_contact_density_lower_of_weighted_prime_pairs
+#check @CAFrequency.twinPrimeConstant
+#check @CAFrequency.primePairSingularSeries
+#check @CAFrequency.primePairSingularSeries_two_mul
+#check @CAFrequency.primePairSingularSeries_mean
+#check @CAFrequency.FouvryGruppPrimePairInput
+#check @CAFrequency.ca_excess_gap_mean_upper_of_fouvry_grupp
+#check @CAFrequency.ca_contact_density_lower_3454_of_fouvry_grupp
 
 #print axioms CAFrequency.WeightedPrimePairSieve
 #print axioms CAFrequency.primeRankAsymptotic_of_primeCountingAsymptotic
@@ -31,3 +38,10 @@ import CAFrequency.PrimePairSieve
 #print axioms CAFrequency.ca_contact_density_lower_at_truncation
 #print axioms CAFrequency.ca_contact_density_lower_of_truncated_gaps
 #print axioms CAFrequency.ca_contact_density_lower_of_weighted_prime_pairs
+#print axioms CAFrequency.twinPrimeConstant
+#print axioms CAFrequency.primePairSingularSeries
+#print axioms CAFrequency.primePairSingularSeries_two_mul
+#print axioms CAFrequency.primePairSingularSeries_mean
+#print axioms CAFrequency.FouvryGruppPrimePairInput
+#print axioms CAFrequency.ca_excess_gap_mean_upper_of_fouvry_grupp
+#print axioms CAFrequency.ca_contact_density_lower_3454_of_fouvry_grupp

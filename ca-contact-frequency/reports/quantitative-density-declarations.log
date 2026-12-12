@@ -123,6 +123,41 @@ CAFrequency.triangularShiftSum_asymptotic : ∀ (S : ℕ → ℝ),
                                 (CAFrequency.prefixMean
                                   (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
                                 Filter.atTop
+CAFrequency.twinPrimeConstant : ℝ
+CAFrequency.primePairSingularSeries : ℕ → ℝ
+@CAFrequency.primePairSingularSeries_two_mul : ∀ {n : ℕ},
+  0 < n →
+    CAFrequency.primePairSingularSeries (2 * n) =
+      2 * CAFrequency.twinPrimeConstant * ∏ p ∈ n.primeFactors with 2 < p, (↑p - 1) / (↑p - 2)
+CAFrequency.primePairSingularSeries_mean : Filter.Tendsto (CAFrequency.prefixMean CAFrequency.primePairSingularSeries)
+  Filter.atTop (nhds 1)
+CAFrequency.FouvryGruppPrimePairInput : Prop
+@CAFrequency.ca_excess_gap_mean_upper_of_fouvry_grupp : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ t : ℝ},
+  CAFrequency.SharedThresholdCoordinates a z →
+    CAFrequency.CAThresholdScales a z γ →
+      0 < t →
+        CAFrequency.FouvryGruppPrimePairInput →
+          CAFrequency.PrimeCountingAsymptotic →
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∀ᶠ (N : ℕ) in Filter.atTop,
+                  CAFrequency.prefixMean (fun i => max (CAFrequency.thresholdGaps z i - t) 0) N ≤
+                    1 - t / (1 + 3.454 * t) + ε
+@CAFrequency.ca_contact_density_lower_3454_of_fouvry_grupp : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          0 < k →
+            0 < α →
+              α < 1 →
+                CAFrequency.FouvryGruppPrimePairInput →
+                  CAFrequency.PrimeCountingAsymptotic →
+                    max (1 - √(3.454 * (1 - α))) 0 ^ 2 ≤
+                      Filter.liminf
+                        (CAFrequency.prefixMean
+                          (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
+                        Filter.atTop
 'CAFrequency.WeightedPrimePairSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.primeRankAsymptotic_of_primeCountingAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.primeWindowMean_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -142,3 +177,10 @@ CAFrequency.triangularShiftSum_asymptotic : ∀ (S : ℕ → ℝ),
 'CAFrequency.ca_contact_density_lower_of_weighted_prime_pairs' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CAFrequency.twinPrimeConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primePairSingularSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primePairSingularSeries_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primePairSingularSeries_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.FouvryGruppPrimePairInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_excess_gap_mean_upper_of_fouvry_grupp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_contact_density_lower_3454_of_fouvry_grupp' depends on axioms: [propext, Classical.choice, Quot.sound]

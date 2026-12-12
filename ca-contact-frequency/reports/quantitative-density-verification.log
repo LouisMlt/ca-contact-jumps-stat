@@ -1,8 +1,22 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-✔ [3005/3006] Built CAFrequency (2.6s)
-Build completed successfully (3006 jobs).
+warning: CAFrequency/PrimePairSingularSeries.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3014/3015] Built CAFrequency (1.7s)
+Build completed successfully (3015 jobs).
 warning: ca_all_ties_followup: repository has local changes:
   /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
 replaying CAFrequency.CAQuantitativeDensity
 warning: ca_all_ties_followup: repository has local changes:
   /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.CAWindowTruncation
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.PrimeWindowMoments
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.PrimeWindowAsymptotics
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.PrimePairSieve
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.PrimePairSingularSeries

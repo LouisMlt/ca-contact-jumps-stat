@@ -22,7 +22,8 @@ lake exe cache get \
   Mathlib.Tactic.NormNum.Prime Mathlib.Tactic.GCongr Mathlib.Tactic.Positivity \
   Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Data.Nat.Nth \
   Mathlib.Algebra.Order.Floor.Ring Mathlib.Topology.Order.IntermediateValue \
-  Mathlib.Analysis.Calculus.Deriv.MeanValue
+  Mathlib.Analysis.Calculus.Deriv.MeanValue \
+  Mathlib.Analysis.Normed.Group.Tannery Mathlib.Analysis.SpecialFunctions.Log.Summable
 bash scripts/check_submission.sh
 bash scripts/replay_kernels.sh
 ```
@@ -89,12 +90,12 @@ done
 
 ## Quantitative lower contact density
 
-`ca_contact_density_lower_of_weighted_prime_pairs` derives the lower bound $(1-\sqrt{B(1-\alpha)})_+^2$ from the weighted prime-pair sieve with a parity-inclusive mean-one series. The proof counts ordered pairs in integer-start windows, applies the first two moments, and converts nonempty windows into a truncated-gap bound on complete CA prefixes. The theorem lists the PNT, classical scale data and pair sieve as explicit inputs. [Types and kernel axioms](reports/quantitative-density-declarations.log) · [Verification log](reports/quantitative-density-verification.log)
+`ca_contact_density_lower_of_weighted_prime_pairs` derives the lower bound $(1-\sqrt{B(1-\alpha)})_+^2$ from the weighted prime-pair sieve with a parity-inclusive mean-one series. The proof counts ordered pairs in integer-start windows, applies the first two moments, and converts nonempty windows into a truncated-gap bound on complete CA prefixes. The theorem lists the PNT, classical scale data and pair sieve as explicit inputs. `ca_contact_density_lower_3454_of_fouvry_grupp` uses the textbook singular series and proves its mean-one normalization, leaving the published sieve estimate as an explicit premise. [Types and kernel axioms](reports/quantitative-density-declarations.log) · [Verification log](reports/quantitative-density-verification.log)
 
 ```sh
 lake build
 lake env lean audit/QuantitativeDensity.lean
-for target in CAQuantitativeDensity CAWindowTruncation PrimeWindowMoments PrimeWindowAsymptotics PrimePairSieve; do
+for target in CAQuantitativeDensity CAWindowTruncation PrimeWindowMoments PrimeWindowAsymptotics PrimePairSieve PrimePairSingularSeries; do
   lake env leanchecker -v "CAFrequency.$target"
 done
 ```

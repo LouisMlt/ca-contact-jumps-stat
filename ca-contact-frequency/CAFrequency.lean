@@ -19,3 +19,4 @@ import CAFrequency.GlobalContactPatterns
 import CAFrequency.CAFaceWords
 import CAFrequency.CAFaceDiscrepancy
 import CAFrequency.PrimePairSieve
+import CAFrequency.PrimePairSingularSeries
