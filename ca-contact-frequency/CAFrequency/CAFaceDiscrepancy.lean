@@ -324,18 +324,18 @@ private theorem prefixMean_tendsto_add_offset {f : ℕ → ℝ} {a : ℝ}
   field_simp [hN0, hNj']
   ring
 
-theorem joint_nat_word_of_vanishing_mean_discrepancy {L W : ℕ → ℕ} {r : ℕ} (n : Fin r → ℕ)
+private theorem prefixMean_word_of_vanishing_mean_discrepancy
+    {L W : ℕ → ℕ} {r : ℕ} {p q : ℕ → Prop}
     (hWL : ∀ i, W i ≤ L i)
-    (hd : Tendsto (prefixMean (fun i => ((L i - W i : ℕ) : ℝ))) atTop (𝓝 0)) {a : ℝ}
-    (hL : Tendsto (prefixMean (indicator (fun i => ∀ j : Fin r, L (i + j.val) = n j + 1))) atTop (𝓝 a)) :
-    Tendsto (prefixMean (indicator (fun i => ∀ j : Fin r, W (i + j.val) = n j + 1))) atTop (𝓝 a) := by
+    (hd : Tendsto (prefixMean (fun i => ((L i - W i : ℕ) : ℝ))) atTop (𝓝 0))
+    (hword : ∀ i, (∀ j : Fin r, W (i + j.val) = L (i + j.val)) → (p i ↔ q i))
+    {a : ℝ} (hL : Tendsto (prefixMean (indicator q)) atTop (𝓝 a)) :
+    Tendsto (prefixMean (indicator p)) atTop (𝓝 a) := by
   classical
   let d (i : ℕ) : ℝ := ((L i - W i : ℕ) : ℝ)
-  let p (i : ℕ) := ∀ j : Fin r, W (i + j.val) = n j + 1
-  let q (i : ℕ) := ∀ j : Fin r, L (i + j.val) = n j + 1
   have hp (i : ℕ) : |indicator p i - indicator q i| ≤ ∑ j : Fin r, d (i + j.val) := by
     by_cases h : ∀ j : Fin r, W (i + j.val) = L (i + j.val)
-    · have he : p i ↔ q i := by simp only [p, q, h]
+    · have he := hword i h
       have he' : indicator p i = indicator q i := by
         by_cases hq : q i
         · simp [indicator, hq, he.mpr hq]
@@ -365,8 +365,40 @@ theorem joint_nat_word_of_vanishing_mean_discrepancy {L W : ℕ → ℕ} {r : �
     unfold prefixMean
     rw [abs_mul, abs_of_nonneg (show 0 ≤ (N : ℝ)⁻¹ by positivity)]
     exact mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (by positivity)
-  change Tendsto (prefixMean (indicator q)) atTop (𝓝 a) at hL
   simpa only [add_zero, add_sub_cancel] using hL.add ((tendsto_zero_iff_abs_tendsto_zero _).mpr ht)
+
+theorem joint_nat_word_of_vanishing_mean_discrepancy {L W : ℕ → ℕ} {r : ℕ} (n : Fin r → ℕ)
+    (hWL : ∀ i, W i ≤ L i)
+    (hd : Tendsto (prefixMean (fun i => ((L i - W i : ℕ) : ℝ))) atTop (𝓝 0)) {a : ℝ}
+    (hL : Tendsto (prefixMean (indicator (fun i => ∀ j : Fin r, L (i + j.val) = n j + 1))) atTop (𝓝 a)) :
+    Tendsto (prefixMean (indicator (fun i => ∀ j : Fin r, W (i + j.val) = n j + 1))) atTop (𝓝 a) :=
+  prefixMean_word_of_vanishing_mean_discrepancy (r := r) hWL hd (fun _ h => by simp only [h]) hL
+
+/-- The limit for the paired words is supported on equal spacing and jump words. -/
+theorem coupled_nat_words_of_vanishing_mean_discrepancy {L W : ℕ → ℕ} {r : ℕ}
+    (n m : Fin r → ℕ) (hWL : ∀ i, W i ≤ L i)
+    (hd : Tendsto (prefixMean (fun i => ((L i - W i : ℕ) : ℝ))) atTop (𝓝 0)) {a : ℝ}
+    (hL : Tendsto (prefixMean (indicator (fun i => ∀ j : Fin r, L (i + j.val) = n j + 1))) atTop (𝓝 a)) :
+    Tendsto (prefixMean (indicator (fun i => ∀ j : Fin r,
+      L (i + j.val) = n j + 1 ∧ W (i + j.val) = m j + 1))) atTop
+      (𝓝 (if n = m then a else 0)) := by
+  by_cases h : n = m
+  · subst m
+    rw [ite_eq_left rfl]
+    exact prefixMean_word_of_vanishing_mean_discrepancy (r := r) hWL hd (fun _ he => by simp only [he, and_self]) hL
+  · rw [ite_eq_right h]
+    apply prefixMean_word_of_vanishing_mean_discrepancy (r := r) hWL hd (q := fun _ => False)
+    · intro i he
+      simp only [iff_false]
+      intro hh
+      apply h
+      funext j
+      exact Nat.add_right_cancel ((hh j).1.symm.trans ((he j).symm.trans (hh j).2))
+    · have hzero : prefixMean (indicator (fun _ => False)) = fun _ => 0 := by
+        funext N
+        simp [prefixMean, indicator]
+      rw [hzero]
+      exact tendsto_const_nhds
 
 theorem ca_prime_zero_skip_frequency_of_spacing {a c : ℕ → ℕ} {β : ℝ}
     (ha : CATailEnumeration a) (hc : StrictMono c)

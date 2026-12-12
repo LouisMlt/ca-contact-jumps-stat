@@ -1,6 +1,6 @@
 # Contact Density and Conditional Jump Statistics in Fixed-Level Colossally Abundant Contact Sets
 
-Lean 4 companion for Paper II. It includes a formal proof of the stochastic Borel renewal law and arithmetic reductions for contact density and prime-factor jump frequencies on the complete CA sequence with all maximizing ties. [Paper I article](https://ai.vixra.org/abs/2611.0057) · [Paper I Lean repository](https://github.com/LouisMlt/ca-contact-jumps)
+Lean 4 companion for Paper II. It includes the stochastic Borel renewal theorem, the exact arithmetic Borel law under PG, and quantitative contact-density and jump-frequency results from explicit sieve inputs. The arithmetic code retains the complete CA sequence with all maximizing ties. [Paper I article](https://ai.vixra.org/abs/2611.0057) · [Paper I Lean repository](https://github.com/LouisMlt/ca-contact-jumps)
 
 ## Code and verification
 
@@ -13,9 +13,12 @@ Both projects pin Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1
 
 ## Paper II results
 
+- [Lean verification status](PAPER_II_LEAN_STATUS.md)
 - [Mathematical results and proof summaries](PAPER_II_VERIFIED_RESULTS.md)
 - [Analytic premises and references](PAPER_II_ANALYTIC_PREMISES.md)
 - [Conditional arithmetic Borel law under PG](ca-contact-frequency/reports/fixed-window-pg-declarations.log)
 - [Quantitative lower density from the weighted prime-pair sieve](ca-contact-frequency/reports/quantitative-density-declarations.log)
+
+After setting up both Lake projects, run `bash scripts/verify.sh` from the repository root to build both projects, review their theorem axioms, replay the principal modules and check the cross-project arithmetic Borel proof. [Verification log](reports/verification.log)
 
 To cite the formalization, use the repository title and the commit you verified.

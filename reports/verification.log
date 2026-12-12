@@ -1,0 +1,47 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+CA baseline 7e68dcda685b774c8b26d635eadc74e3e00c1a47
+Build completed successfully (3246 jobs).
+audit/Declarations.lean passed (54 dependency reports)
+audit/LocalMargins.lean passed (13 dependency reports)
+replaying BorelRenewal.CylinderLaw
+replaying BorelRenewal.LocalPatterns
+Build completed successfully (3022 jobs).
+audit/CAWindowAlignment.lean passed (6 dependency reports)
+audit/ClusterStatistics.lean passed (8 dependency reports)
+audit/Conservation.lean passed (13 dependency reports)
+audit/Declarations.lean passed (37 dependency reports)
+audit/FaceDiscrepancy.lean passed (5 dependency reports)
+audit/GuardMoments.lean passed (8 dependency reports)
+audit/JumpFrequencies.lean passed (9 dependency reports)
+audit/LocalTransference.lean passed (9 dependency reports)
+audit/QuantitativeDensity.lean passed (22 dependency reports)
+audit/Reversal.lean passed (8 dependency reports)
+audit/UnweightedSieve.lean passed (8 dependency reports)
+audit/WindowComparison.lean passed (13 dependency reports)
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.CAThresholdScales
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.CAFaceDiscrepancy
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.PrimePairSingularSeries
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.CAClusterStatistics
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.CAReversal
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.CAUnweightedSieve
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.GuardMoments
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.CAGuardTransfer
+audit/FixedWindowPG.lean passed (12 dependency reports)

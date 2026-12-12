@@ -90,7 +90,7 @@ $$
 
 tends to $\prod_{h=1}^r p_{m_h}(1-\alpha)$. The same product holds for the $W$ word, and the coupled unmarked limit is concentrated on equal words. Both the frequency of $L_j=1$ and the frequency of $L_j=1$ with $b_{j+1}/b_j$ prime tend to $e^{\alpha-1}$. The empirical means of $L_j$ and $W_j$ each tend to $1/\alpha$.
 
-The manuscript additionally proves that the site-rooted empirical law of $H_i$ tends weakly to $(1-\alpha)\delta_0+\alpha\operatorname{Exp}(1)$. At contact roots it proves that $r$ consecutive lengths and their $r+1$ endpoint margins have limiting law $p_\bullet(\delta)^{\otimes r}\otimes\operatorname{Exp}(1)^{\otimes(r+1)}$, also with $W$ in place of $L$. These statements describe empirical limits of the arithmetic sequence.
+The manuscript additionally proves that the site-rooted empirical law of $H_i$ tends weakly to $(1-\alpha)\delta_0+\alpha\operatorname{Exp}(1)$. At contact roots it proves that $r$ consecutive lengths and their $r+1$ endpoint margins have limiting law $p_\bullet(\delta)^{\otimes r}\otimes\operatorname{Exp}(1)^{\otimes(r+1)}$, also with $W$ in place of $L$. These statements describe empirical limits of the arithmetic sequence. The continuous marked laws are mathematical results in the manuscript. The Lean arithmetic declarations establish the unmarked laws and the fixed-radius signed-margin statistics. [Unmarked declaration types](ca-contact-frequency/reports/fixed-window-pg-declarations.log)
 
 **Fixed-radius approximation.** For adjacent clean prime edges at $p<q$ and $q-p\le K\log p$, with $K$ fixed, the exact clean-edge factorization gives
 

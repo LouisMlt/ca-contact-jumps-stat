@@ -127,6 +127,25 @@ CAFrequency.unitWidthWindowMargin_eq_integrated_walk : ∀ (δ : ℝ) (R : ℕ) 
                           (CAFrequency.indicator fun J =>
                             ∀ (j : Fin r), CAFrequency.caPrimeJumpSize a c (J + ↑j) = n j + 1))
                         atTop (𝓝 (∏ j, (BorelRenewal.borelMass (1 - α) (n j)).toReal))
+@CAFrequency.ca_coupled_contact_spacing_and_prime_jump_of_PG : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B r : ℕ}
+  (n m : Fin r → ℕ),
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.ClassicalCAMaxMultiplicityBound B →
+          CAFrequency.CAThresholdScales a z γ →
+            CAFrequency.PrimeRankAsymptotic →
+              CAFrequency.PrimeGapProductHypothesis →
+                0 < k →
+                  0 < α →
+                    α < 1 →
+                      Tendsto
+                        (CAFrequency.prefixMean
+                          (CAFrequency.indicator fun J =>
+                            ∀ (j : Fin r),
+                              CAFrequency.caContactSpacing c (J + ↑j) = n j + 1 ∧
+                                CAFrequency.caPrimeJumpSize a c (J + ↑j) = m j + 1))
+                        atTop (𝓝 (if n = m then ∏ j, (BorelRenewal.borelMass (1 - α) (n j)).toReal else 0))
 @CAFrequency.ca_zero_skip_frequencies_of_PG : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B : ℕ},
   CAFrequency.CATailEnumeration a →
     CAFrequency.CAContactIndices k α a c →
@@ -168,5 +187,6 @@ CAFrequency.unitWidthWindowMargin_eq_integrated_walk : ∀ (δ : ℝ) (R : ℕ) 
 'CAFrequency.ca_contact_pattern_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.ca_joint_contact_spacing_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.ca_joint_prime_jump_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_coupled_contact_spacing_and_prime_jump_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.ca_zero_skip_frequencies_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CAFrequency.ca_first_moments_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]

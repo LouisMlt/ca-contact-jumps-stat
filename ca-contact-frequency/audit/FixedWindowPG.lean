@@ -643,6 +643,20 @@ theorem ca_joint_prime_jump_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α :
     (fun j => (ca_face_discrepancy ha hc hz hk hα hα' j).1)
     (ca_discrepancy_mean_zero ha hc hz hB hsc hk hα hα' hD) hL
 
+theorem ca_coupled_contact_spacing_and_prime_jump_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ}
+    {k B r : ℕ} (n m : Fin r → ℕ) (ha : CATailEnumeration a) (hc : CAContactIndices k α a c)
+    (hz : SharedThresholdCoordinates a z) (hB : ClassicalCAMaxMultiplicityBound B)
+    (hsc : CAThresholdScales a z γ) (hpnt : PrimeRankAsymptotic) (hPG : PrimeGapProductHypothesis)
+    (hk : 0 < k) (hα : 0 < α) (hα' : α < 1) :
+    Tendsto (prefixMean (indicator (fun J => ∀ j : Fin r,
+      caContactSpacing c (J + j.val) = n j + 1 ∧ caPrimeJumpSize a c (J + j.val) = m j + 1))) atTop
+      (𝓝 (if n = m then ∏ j, (BorelRenewal.borelMass (1 - α) (n j)).toReal else 0)) := by
+  have hD := ca_contact_density_of_PG ha hc hz hB hsc hpnt hPG hk hα hα'
+  exact coupled_nat_words_of_vanishing_mean_discrepancy n m
+    (fun j => (ca_face_discrepancy ha hc hz hk hα hα' j).1)
+    (ca_discrepancy_mean_zero ha hc hz hB hsc hk hα hα' hD)
+    (ca_joint_contact_spacing_of_PG n ha hc hz hB hsc hpnt hPG hk hα hα')
+
 theorem ca_zero_skip_frequencies_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B : ℕ}
     (ha : CATailEnumeration a) (hc : CAContactIndices k α a c)
     (hz : SharedThresholdCoordinates a z) (hB : ClassicalCAMaxMultiplicityBound B)
@@ -684,6 +698,7 @@ end CAFrequency
 #check @CAFrequency.ca_contact_pattern_of_PG
 #check @CAFrequency.ca_joint_contact_spacing_of_PG
 #check @CAFrequency.ca_joint_prime_jump_of_PG
+#check @CAFrequency.ca_coupled_contact_spacing_and_prime_jump_of_PG
 #check @CAFrequency.ca_zero_skip_frequencies_of_PG
 #check @CAFrequency.ca_first_moments_of_PG
 #print axioms CAFrequency.primeGap_modelMargins_of_PG
@@ -695,5 +710,6 @@ end CAFrequency
 #print axioms CAFrequency.ca_contact_pattern_of_PG
 #print axioms CAFrequency.ca_joint_contact_spacing_of_PG
 #print axioms CAFrequency.ca_joint_prime_jump_of_PG
+#print axioms CAFrequency.ca_coupled_contact_spacing_and_prime_jump_of_PG
 #print axioms CAFrequency.ca_zero_skip_frequencies_of_PG
 #print axioms CAFrequency.ca_first_moments_of_PG

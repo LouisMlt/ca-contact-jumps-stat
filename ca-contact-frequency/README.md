@@ -66,7 +66,7 @@ LEAN_PATH="$(realpath ../borel-renewal/.lake/build/lib/lean)${LEAN_PATH:+:$LEAN_
 
 With the same premises, `ca_joint_contact_spacing_of_PG` proves the empirical Borel product law for every fixed vector of consecutive contact spacings. Its argument `n j` counts skipped states, so the sampled spacing is `n j + 1`. The site law for a word of contact flags is converted to contact-rooted sampling by evaluating whole prefixes at contact cutoffs and dividing by the contact density. [Exact types and axioms](reports/fixed-window-pg-declarations.log)
 
-`ca_face_discrepancy` bounds $L_j-W_j$ between zero and the number of nonsimple edges inside the face. The bound also controls its sum over completed faces. Under PG the resulting limits are the joint Borel law for the distinct prime-factor jump sizes, the zero-skip frequency $e^{\alpha-1}$ with or without the prime-quotient requirement, and the two empirical first moments $1/\alpha$. [Face discrepancy](reports/face-discrepancy-declarations.log) · [Conditional limit declarations](reports/fixed-window-pg-declarations.log) · [Verification log](reports/pg-density-verification.log)
+`ca_face_discrepancy` bounds $L_j-W_j$ between zero and the number of nonsimple edges inside the face. The bound also controls its sum over completed faces. Under PG the resulting limits are the joint Borel law for the distinct prime-factor jump sizes, the coupled law of spacing and jump words, the zero-skip frequency $e^{\alpha-1}$ with or without the prime-quotient requirement, and the two empirical first moments $1/\alpha$. [Face discrepancy](reports/face-discrepancy-declarations.log) · [Conditional limit declarations](reports/fixed-window-pg-declarations.log) · [Verification log](reports/pg-density-verification.log)
 
 `tendsto_localSignedSupportingMargin_of_log_edges` passes from a fixed array of rescaled log slopes and width ratios to the actual local signed margin. It applies the log mean-value formula to each chord, then takes the finite left minimum and right maximum. `ca_positive_local_margin_eventually_dominated` bounds its positive part by $(1+\varepsilon)$ times the normalized threshold gap, simultaneously for every radius and including ties. The empirical frequency and mean lemmas use null frontiers and truncation with an integrable dominating law. [Types and kernel axioms](reports/local-transference-declarations.log) · [Build and kernel replay](reports/local-transference-verification.log)
 
@@ -110,3 +110,7 @@ lake env lean audit/ClusterStatistics.lean
 lake env leanchecker -v CAFrequency.CAClusterTransfer
 lake env leanchecker -v CAFrequency.CAClusterStatistics
 ```
+
+## Positive contact-rooted frequencies above three quarters
+
+`ca_jump_frequencies_above_three_quarters_of_guardMomentSieve` gives positive lower contact density, positive lower frequency of singleton faces with prime quotient, and positive lower frequency of jumps above every fixed prime-factor threshold. The threshold, cluster, unweighted sieve and guarded weighted sieve reductions are in the arithmetic library. [Exact types and kernel axioms](reports/jump-frequencies-declarations.log) · [Verification log](reports/jump-frequencies-verification.log) · [Analytic source audit](../PAPER_II_ANALYTIC_PREMISES.md)
