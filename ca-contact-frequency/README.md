@@ -86,3 +86,15 @@ for target in CAPrimeAlignment PrefixCutoff CAThresholdGapLaw CACleanWindowGeome
   lake env leanchecker -v "CAFrequency.$target"
 done
 ```
+
+## Quantitative lower contact density
+
+`ca_contact_density_lower_of_weighted_prime_pairs` derives the lower bound $(1-\sqrt{B(1-\alpha)})_+^2$ from the weighted prime-pair sieve with a parity-inclusive mean-one series. The proof counts ordered pairs in integer-start windows, applies the first two moments, and converts nonempty windows into a truncated-gap bound on complete CA prefixes. The theorem lists the PNT, classical scale data and pair sieve as explicit inputs. [Types and kernel axioms](reports/quantitative-density-declarations.log) · [Verification log](reports/quantitative-density-verification.log)
+
+```sh
+lake build
+lake env lean audit/QuantitativeDensity.lean
+for target in CAQuantitativeDensity CAWindowTruncation PrimeWindowMoments PrimeWindowAsymptotics PrimePairSieve; do
+  lake env leanchecker -v "CAFrequency.$target"
+done
+```

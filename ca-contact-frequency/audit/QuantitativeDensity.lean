@@ -1,0 +1,33 @@
+import CAFrequency.PrimePairSieve
+
+#check @CAFrequency.WeightedPrimePairSieve
+#check @CAFrequency.primeRankAsymptotic_of_primeCountingAsymptotic
+#check @CAFrequency.primeWindowMean_tendsto
+#check @CAFrequency.primeWindowCount_sq_sum_le
+#check @CAFrequency.primePairBases_card_le_of_weighted
+#check @CAFrequency.triangularShiftSum_asymptotic
+#check @CAFrequency.primeWindowSecondMoment_upper_of_weighted
+#check @CAFrequency.primeWindow_nonempty_lower_of_secondMoment
+#check @CAFrequency.no_prime_between_shared_threshold_coordinates
+#check @CAFrequency.nonemptyPrimeStarts_card_le_truncated_threshold_widths
+#check @CAFrequency.ca_truncated_gap_mean_lower_of_nonempty_windows
+#check @CAFrequency.ca_excess_gap_mean_upper_of_nonempty_windows
+#check @CAFrequency.ca_contact_density_lower_at_truncation
+#check @CAFrequency.ca_contact_density_lower_of_truncated_gaps
+#check @CAFrequency.ca_contact_density_lower_of_weighted_prime_pairs
+
+#print axioms CAFrequency.WeightedPrimePairSieve
+#print axioms CAFrequency.primeRankAsymptotic_of_primeCountingAsymptotic
+#print axioms CAFrequency.primeWindowMean_tendsto
+#print axioms CAFrequency.primeWindowCount_sq_sum_le
+#print axioms CAFrequency.primePairBases_card_le_of_weighted
+#print axioms CAFrequency.triangularShiftSum_asymptotic
+#print axioms CAFrequency.primeWindowSecondMoment_upper_of_weighted
+#print axioms CAFrequency.primeWindow_nonempty_lower_of_secondMoment
+#print axioms CAFrequency.no_prime_between_shared_threshold_coordinates
+#print axioms CAFrequency.nonemptyPrimeStarts_card_le_truncated_threshold_widths
+#print axioms CAFrequency.ca_truncated_gap_mean_lower_of_nonempty_windows
+#print axioms CAFrequency.ca_excess_gap_mean_upper_of_nonempty_windows
+#print axioms CAFrequency.ca_contact_density_lower_at_truncation
+#print axioms CAFrequency.ca_contact_density_lower_of_truncated_gaps
+#print axioms CAFrequency.ca_contact_density_lower_of_weighted_prime_pairs

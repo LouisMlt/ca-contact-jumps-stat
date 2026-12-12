@@ -1,0 +1,144 @@
+CAFrequency.WeightedPrimePairSieve : ℝ → (ℕ → ℝ) → Prop
+CAFrequency.primeRankAsymptotic_of_primeCountingAsymptotic : CAFrequency.PrimeCountingAsymptotic →
+  CAFrequency.PrimeRankAsymptotic
+CAFrequency.primeWindowMean_tendsto : CAFrequency.PrimeCountingAsymptotic →
+  ∀ {t : ℝ}, 0 ≤ t → Filter.Tendsto (CAFrequency.primeWindowMean t) Filter.atTop (nhds t)
+CAFrequency.primeWindowCount_sq_sum_le : ∀ (X H : ℕ),
+  ∑ s ∈ Finset.range X, ↑(CAFrequency.primeWindowCount s H) ^ 2 ≤
+    ∑ s ∈ Finset.range X, ↑(CAFrequency.primeWindowCount s H) +
+      2 * ∑ h ∈ Finset.Ico 1 H, ↑(H - h) * ↑(CAFrequency.primePairBases (X + H) h).card
+CAFrequency.primePairBases_card_le_of_weighted : ∀ (X h M : ℕ),
+  1 < M → ↑(CAFrequency.primePairBases X h).card ≤ ↑M + CAFrequency.weightedPrimePairs X h / Real.log ↑M ^ 2
+CAFrequency.triangularShiftSum_asymptotic : ∀ (S : ℕ → ℝ),
+  S 0 = 0 →
+    Filter.Tendsto (CAFrequency.prefixMean S) Filter.atTop (nhds 1) →
+      Filter.Tendsto (fun H => 2 * CAFrequency.triangularShiftSum S H / ↑H ^ 2) Filter.atTop (nhds 1)
+@CAFrequency.primeWindowSecondMoment_upper_of_weighted : ∀ {B : ℝ} {S : ℕ → ℝ},
+  0 ≤ B →
+    S 0 = 0 →
+      (∀ (h : ℕ), ¬Even h → S h = 0) →
+        Filter.Tendsto (CAFrequency.prefixMean S) Filter.atTop (nhds 1) →
+          CAFrequency.WeightedPrimePairSieve B S →
+            CAFrequency.PrimeCountingAsymptotic →
+              ∀ {t : ℝ},
+                0 < t →
+                  ∀ (ε : ℝ),
+                    0 < ε → ∀ᶠ (X : ℕ) in Filter.atTop, CAFrequency.primeWindowSecondMoment t X ≤ t + B * t ^ 2 + ε
+@CAFrequency.primeWindow_nonempty_lower_of_secondMoment : ∀ {t B : ℝ},
+  0 < t →
+    0 ≤ B →
+      Filter.Tendsto (CAFrequency.primeWindowMean t) Filter.atTop (nhds t) →
+        (∀ (ε : ℝ), 0 < ε → ∀ᶠ (X : ℕ) in Filter.atTop, CAFrequency.primeWindowSecondMoment t X ≤ t + B * t ^ 2 + ε) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ᶠ (X : ℕ) in Filter.atTop,
+                t / (1 + B * t) - ε ≤
+                  ↑(CAFrequency.nonemptyPrimeStarts X (CAFrequency.logarithmicPrimeWindowLength t X)).card / ↑X
+@CAFrequency.no_prime_between_shared_threshold_coordinates : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ},
+  CAFrequency.SharedThresholdCoordinates a z → ∀ (i p : ℕ), Nat.Prime p → z i < ↑p → ↑p < z (i + 1) → False
+@CAFrequency.nonemptyPrimeStarts_card_le_truncated_threshold_widths : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ},
+  CAFrequency.SharedThresholdCoordinates a z →
+    ∀ (N H : ℕ),
+      ↑(CAFrequency.nonemptyPrimeStarts ⌈z N⌉₊ H).card ≤ ↑⌈z 0⌉₊ + ∑ i ∈ Finset.range N, min (z (i + 1) - z i) ↑H + ↑N
+@CAFrequency.ca_truncated_gap_mean_lower_of_nonempty_windows : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ t c : ℝ},
+  CAFrequency.SharedThresholdCoordinates a z →
+    CAFrequency.CAThresholdScales a z γ →
+      0 ≤ t →
+        (∀ (ε : ℝ),
+            0 < ε →
+              ∀ᶠ (X : ℕ) in Filter.atTop,
+                c - ε ≤ ↑(CAFrequency.nonemptyPrimeStarts X (CAFrequency.logarithmicPrimeWindowLength t X)).card / ↑X) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ᶠ (N : ℕ) in Filter.atTop,
+                c - ε ≤ CAFrequency.prefixMean (fun i => min (CAFrequency.thresholdGaps z i) t) N
+@CAFrequency.ca_excess_gap_mean_upper_of_nonempty_windows : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {γ t c : ℝ},
+  CAFrequency.SharedThresholdCoordinates a z →
+    CAFrequency.CAThresholdScales a z γ →
+      0 ≤ t →
+        (∀ (ε : ℝ),
+            0 < ε →
+              ∀ᶠ (X : ℕ) in Filter.atTop,
+                c - ε ≤ ↑(CAFrequency.nonemptyPrimeStarts X (CAFrequency.logarithmicPrimeWindowLength t X)).card / ↑X) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ᶠ (N : ℕ) in Filter.atTop,
+                CAFrequency.prefixMean (fun i => max (CAFrequency.thresholdGaps z i - t) 0) N ≤ 1 - c + ε
+@CAFrequency.ca_contact_density_lower_at_truncation : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α t A : ℝ} {k : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          0 < k →
+            0 < α →
+              α ≤ 1 →
+                0 < t →
+                  (∀ (ε : ℝ),
+                      0 < ε →
+                        ∀ᶠ (N : ℕ) in Filter.atTop,
+                          CAFrequency.prefixMean (fun i => max (CAFrequency.thresholdGaps z i - t) 0) N ≤ A + ε) →
+                    (α - A) / t ≤
+                      Filter.liminf
+                        (CAFrequency.prefixMean
+                          (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
+                        Filter.atTop
+@CAFrequency.ca_contact_density_lower_of_truncated_gaps : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α B : ℝ} {k : ℕ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          0 < k →
+            0 < α →
+              α < 1 →
+                0 < B →
+                  (∀ (t : ℝ),
+                      0 < t →
+                        ∀ (ε : ℝ),
+                          0 < ε →
+                            ∀ᶠ (N : ℕ) in Filter.atTop,
+                              CAFrequency.prefixMean (fun i => max (CAFrequency.thresholdGaps z i - t) 0) N ≤
+                                1 - t / (1 + B * t) + ε) →
+                    max (1 - √(B * (1 - α))) 0 ^ 2 ≤
+                      Filter.liminf
+                        (CAFrequency.prefixMean
+                          (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
+                        Filter.atTop
+@CAFrequency.ca_contact_density_lower_of_weighted_prime_pairs : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α B : ℝ} {k : ℕ}
+  {S : ℕ → ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          0 < k →
+            0 < α →
+              α < 1 →
+                0 < B →
+                  S 0 = 0 →
+                    (∀ (h : ℕ), ¬Even h → S h = 0) →
+                      Filter.Tendsto (CAFrequency.prefixMean S) Filter.atTop (nhds 1) →
+                        CAFrequency.WeightedPrimePairSieve B S →
+                          CAFrequency.PrimeCountingAsymptotic →
+                            max (1 - √(B * (1 - α))) 0 ^ 2 ≤
+                              Filter.liminf
+                                (CAFrequency.prefixMean
+                                  (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
+                                Filter.atTop
+'CAFrequency.WeightedPrimePairSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primeRankAsymptotic_of_primeCountingAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primeWindowMean_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primeWindowCount_sq_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primePairBases_card_le_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.triangularShiftSum_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primeWindowSecondMoment_upper_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.primeWindow_nonempty_lower_of_secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.no_prime_between_shared_threshold_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.nonemptyPrimeStarts_card_le_truncated_threshold_widths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CAFrequency.ca_truncated_gap_mean_lower_of_nonempty_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_excess_gap_mean_upper_of_nonempty_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_contact_density_lower_at_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_contact_density_lower_of_truncated_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_contact_density_lower_of_weighted_prime_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
