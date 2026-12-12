@@ -4,6 +4,7 @@ import CAFrequency.CALocalMarginLaw
 import CAFrequency.CAWindowDomination
 import CAFrequency.GlobalContactPatterns
 import CAFrequency.CAFaceWords
+import CAFrequency.CAFaceDiscrepancy
 import BorelRenewal.LocalBlocks
 import BorelRenewal.Stationary
 
@@ -596,20 +597,6 @@ private theorem model_faceWord_real_probability {r : ℕ} (n : Fin r → ℕ) {�
       (fun j => by have h := faceCut_succ n j; rw [h]; push_cast; ring),
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (sub_nonneg.mpr hδ'.le), ENNReal.toReal_prod]
 
-private theorem observedContactIndices {a c : ℕ → ℕ} {k : ℕ} {α : ℝ}
-    (ha : CATailEnumeration a) (hc : CAContactIndices k α a c) :
-    StrictMono (fun j => c j - 1) ∧ ∀ i, FixedLevelFaithful.Contact k α (a (i + 1)) ↔
-      ∃ j, c j - 1 = i := by
-  have hpos := ca_contact_index_pos ha hc
-  refine ⟨?_, fun i => ?_⟩
-  · intro i j hij
-    change c i - 1 < c j - 1
-    have := hc.strictMono hij
-    have := hpos i
-    omega
-  · rw [hc.complete]
-    constructor <;> rintro ⟨j, hj⟩ <;> exact ⟨j, by have := hpos j; omega⟩
-
 theorem ca_joint_contact_spacing_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ}
     {k B r : ℕ} (n : Fin r → ℕ) (ha : CATailEnumeration a) (hc : CAContactIndices k α a c)
     (hz : SharedThresholdCoordinates a z) (hB : ClassicalCAMaxMultiplicityBound B)
@@ -621,7 +608,7 @@ theorem ca_joint_contact_spacing_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ
   let p (i : ℕ) := FixedLevelFaithful.Contact k α (a (i + 1))
   let q := contactPattern (faceWordSites n) (faceWordBits n) p
   have hq (i : ℕ) (hi : q i) : p i := ((contactPattern_faceWord_iff n p i).mp hi).1
-  obtain ⟨hc', hp⟩ := observedContactIndices ha hc
+  obtain ⟨hc', hp⟩ := ca_observedContactIndices ha hc
   have hD := ca_contact_density_of_PG ha hc hz hB hsc hpnt hPG hk hα hα'
   have hQ := ca_contact_pattern_of_PG (faceWordSites n) (faceWordBits n) ha hc hz hB hsc hpnt hPG hk hα hα'
   have hQ' : Tendsto (prefixMean (indicator q)) atTop
@@ -643,6 +630,47 @@ theorem ca_joint_contact_spacing_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ
     omega
   simpa only [he] using h
 
+theorem ca_joint_prime_jump_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ}
+    {k B r : ℕ} (n : Fin r → ℕ) (ha : CATailEnumeration a) (hc : CAContactIndices k α a c)
+    (hz : SharedThresholdCoordinates a z) (hB : ClassicalCAMaxMultiplicityBound B)
+    (hsc : CAThresholdScales a z γ) (hpnt : PrimeRankAsymptotic) (hPG : PrimeGapProductHypothesis)
+    (hk : 0 < k) (hα : 0 < α) (hα' : α < 1) :
+    Tendsto (prefixMean (indicator (fun J => ∀ j : Fin r, caPrimeJumpSize a c (J + j.val) = n j + 1))) atTop
+      (𝓝 (∏ j, (BorelRenewal.borelMass (1 - α) (n j)).toReal)) := by
+  have hD := ca_contact_density_of_PG ha hc hz hB hsc hpnt hPG hk hα hα'
+  have hL := ca_joint_contact_spacing_of_PG n ha hc hz hB hsc hpnt hPG hk hα hα'
+  exact joint_nat_word_of_vanishing_mean_discrepancy n
+    (fun j => (ca_face_discrepancy ha hc hz hk hα hα' j).1)
+    (ca_discrepancy_mean_zero ha hc hz hB hsc hk hα hα' hD) hL
+
+theorem ca_zero_skip_frequencies_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B : ℕ}
+    (ha : CATailEnumeration a) (hc : CAContactIndices k α a c)
+    (hz : SharedThresholdCoordinates a z) (hB : ClassicalCAMaxMultiplicityBound B)
+    (hsc : CAThresholdScales a z γ) (hpnt : PrimeRankAsymptotic) (hPG : PrimeGapProductHypothesis)
+    (hk : 0 < k) (hα : 0 < α) (hα' : α < 1) :
+    Tendsto (prefixMean (indicator (fun j => caContactSpacing c j = 1))) atTop (𝓝 (Real.exp (α - 1))) ∧
+    Tendsto (prefixMean (indicator (fun j => caContactSpacing c j = 1 ∧
+      Nat.Prime (a (c (j + 1)) / a (c j))))) atTop (𝓝 (Real.exp (α - 1))) := by
+  have h := ca_joint_contact_spacing_of_PG (fun _ : Fin 1 => 0) ha hc hz hB hsc hpnt hPG hk hα hα'
+  have he (J : ℕ) : (∀ j : Fin 1, c (J + j.val + 1) - c (J + j.val) = (0 : ℕ) + 1) ↔
+      caContactSpacing c J = 1 := by
+    rw [Fin.forall_fin_one]
+    rfl
+  have hBorel := BorelRenewal.borelMass_zero_skip (1 - α)
+  simp only [he, Fin.prod_univ_one, hBorel, ENNReal.toReal_ofReal (Real.exp_nonneg _), neg_sub] at h
+  exact ⟨h, ca_prime_zero_skip_frequency_of_spacing ha hc.strictMono
+    (ca_exceptional_face_mean_zero ha hc hz hB hsc hα (ca_contact_density_of_PG ha hc hz hB hsc hpnt hPG hk hα hα')) h⟩
+
+theorem ca_first_moments_of_PG {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ α : ℝ} {k B : ℕ}
+    (ha : CATailEnumeration a) (hc : CAContactIndices k α a c)
+    (hz : SharedThresholdCoordinates a z) (hB : ClassicalCAMaxMultiplicityBound B)
+    (hsc : CAThresholdScales a z γ) (hpnt : PrimeRankAsymptotic) (hPG : PrimeGapProductHypothesis)
+    (hk : 0 < k) (hα : 0 < α) (hα' : α < 1) :
+    Tendsto (prefixMean (fun j => (caContactSpacing c j : ℝ))) atTop (𝓝 (1 / α)) ∧
+      Tendsto (prefixMean (fun j => (caPrimeJumpSize a c j : ℝ))) atTop (𝓝 (1 / α)) :=
+  ca_first_moments_of_density ha hc hz hB hsc hk hα hα'
+    (ca_contact_density_of_PG ha hc hz hB hsc hpnt hPG hk hα hα')
+
 end
 
 end CAFrequency
@@ -655,6 +683,9 @@ end CAFrequency
 #check @CAFrequency.ca_contact_density_of_PG
 #check @CAFrequency.ca_contact_pattern_of_PG
 #check @CAFrequency.ca_joint_contact_spacing_of_PG
+#check @CAFrequency.ca_joint_prime_jump_of_PG
+#check @CAFrequency.ca_zero_skip_frequencies_of_PG
+#check @CAFrequency.ca_first_moments_of_PG
 #print axioms CAFrequency.primeGap_modelMargins_of_PG
 #print axioms CAFrequency.margin_coordinate_level_null
 #print axioms CAFrequency.unitWidthWindowMargin_eq_integrated_walk
@@ -663,3 +694,6 @@ end CAFrequency
 #print axioms CAFrequency.ca_contact_density_of_PG
 #print axioms CAFrequency.ca_contact_pattern_of_PG
 #print axioms CAFrequency.ca_joint_contact_spacing_of_PG
+#print axioms CAFrequency.ca_joint_prime_jump_of_PG
+#print axioms CAFrequency.ca_zero_skip_frequencies_of_PG
+#print axioms CAFrequency.ca_first_moments_of_PG

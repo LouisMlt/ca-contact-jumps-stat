@@ -1,0 +1,72 @@
+@CAFrequency.ca_face_discrepancy : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        0 < k →
+          0 < α →
+            α < 1 →
+              ∀ (j : ℕ),
+                CAFrequency.caPrimeJumpSize a c j ≤ CAFrequency.caContactSpacing c j ∧
+                  CAFrequency.caContactSpacing c j - CAFrequency.caPrimeJumpSize a c j ≤
+                    CAFrequency.caFaceExceptionalCount a c j
+@CAFrequency.ca_cumulative_face_discrepancy : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {α : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        0 < k →
+          0 < α →
+            α < 1 →
+              ∀ (J : ℕ),
+                ∑ j ∈ Finset.range J, ↑(CAFrequency.caContactSpacing c j - CAFrequency.caPrimeJumpSize a c j) ≤
+                  ↑(CAFrequency.exceptionalCAEdges a (c J)).card
+@CAFrequency.ca_discrepancy_mean_zero : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k B : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.ClassicalCAMaxMultiplicityBound B →
+          CAFrequency.CAThresholdScales a z γ →
+            0 < k →
+              0 < α →
+                α < 1 →
+                  Filter.Tendsto
+                      (CAFrequency.prefixMean
+                        (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
+                      Filter.atTop (nhds α) →
+                    Filter.Tendsto
+                      (CAFrequency.prefixMean fun j =>
+                        ↑(CAFrequency.caContactSpacing c j - CAFrequency.caPrimeJumpSize a c j))
+                      Filter.atTop (nhds 0)
+@CAFrequency.ca_first_moments_of_density : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k B : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.ClassicalCAMaxMultiplicityBound B →
+          CAFrequency.CAThresholdScales a z γ →
+            0 < k →
+              0 < α →
+                α < 1 →
+                  Filter.Tendsto
+                      (CAFrequency.prefixMean
+                        (CAFrequency.indicator fun i => FixedLevelFaithful.Contact k α (a (i + 1))))
+                      Filter.atTop (nhds α) →
+                    Filter.Tendsto (CAFrequency.prefixMean fun j => ↑(CAFrequency.caContactSpacing c j)) Filter.atTop
+                        (nhds (1 / α)) ∧
+                      Filter.Tendsto (CAFrequency.prefixMean fun j => ↑(CAFrequency.caPrimeJumpSize a c j)) Filter.atTop
+                        (nhds (1 / α))
+@CAFrequency.ca_prime_zero_skip_frequency_of_spacing : ∀ {a c : ℕ → ℕ} {β : ℝ},
+  CAFrequency.CATailEnumeration a →
+    StrictMono c →
+      Filter.Tendsto (CAFrequency.prefixMean fun j => ↑(CAFrequency.caFaceExceptionalCount a c j)) Filter.atTop
+          (nhds 0) →
+        Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator fun j => CAFrequency.caContactSpacing c j = 1))
+            Filter.atTop (nhds β) →
+          Filter.Tendsto
+            (CAFrequency.prefixMean
+              (CAFrequency.indicator fun j =>
+                CAFrequency.caContactSpacing c j = 1 ∧ Nat.Prime (a (c (j + 1)) / a (c j))))
+            Filter.atTop (nhds β)
+'CAFrequency.ca_face_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_cumulative_face_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_discrepancy_mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_first_moments_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_prime_zero_skip_frequency_of_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -56,12 +56,14 @@ This last frequency is weighted by transitions in completed faces. The separate 
 
 **Upper bound and large jumps.** Fix $M\ge2$ and use Mastrostefano at a sufficiently small fixed positive width $\lambda<\delta/4$. The number of spoiled integer starts from higher transitions and ties is $o(X)$. The surviving windows give $\gg X/\log X$ distinct clean prime blocks because at most $O(\log X)$ starts can name a single first prime. On a clean edge the limiting log-slope increment at normalized gaps $g$ is $\delta-g$. For these blocks the increments are strictly positive. Each internal vertex lies below the chord through its two neighbors and is excluded from global contact. Taking $M=2$ gives the strict upper density bound. For general $M$, all $M$ fresh primes of a block enter within a single face and divide its quotient. Mark its first edge. Counting distinct marked edges weights each qualifying face by at most its length. The face crossing the prefix cutoff costs $o(N)$ by Theorem 1's locality estimate, giving the completed-face inequality.
 
-**Face discrepancy.** If $E_j$ counts exceptional numerical edges inside face $j$, the whole critical levels between its bounding contacts account for at most $L_j$ prime events. Each of the $L_j-E_j$ ordinary edges contributes a different fresh prime. Therefore
+**Face discrepancy.** Let $E_j$ count the edges in face $j$ that are outside simple first-prime transitions. To bound $W_j$ from above, mark each prime in the exact quotient at the first state where its exponent exceeds the exponent at the left endpoint. If two primes first exceed their starting exponents at the same state, the exponent boundary rule lets us remove one of them while retaining a maximizer at the same parameter. The resulting integer is earlier and still has the increased exponent at the other prime. If it lay at or before the left endpoint, uniqueness at that contact would make it divide the left endpoint, contradicting the increased exponent. This contradicts the choice of the marked state, so $W_j\le L_j$. Each of the $L_j-E_j$ simple first-prime edges supplies a distinct fresh prime, and divisibility at the bounding contacts places all of them in the exact quotient. Therefore
 
 $$
 0\le L_j-W_j\le E_j,
 \qquad 0\le\sum_{j\le J}(L_j-W_j)=o(c_{J+1}).
 $$
+
+Lean checks both inequalities and their cumulative form for the complete numerical sequence. [Face discrepancy declarations](ca-contact-frequency/reports/face-discrepancy-declarations.log)
 
 ## Theorem 3. The global stochastic Borel law
 
