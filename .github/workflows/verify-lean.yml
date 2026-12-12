@@ -14,8 +14,6 @@ jobs:
     defaults:
       run:
         shell: bash
-    env:
-      MATHLIB_CACHE_DIR: ${{ runner.temp }}/mathlib-cache
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -54,6 +52,7 @@ jobs:
 
       - name: Fetch one shared Mathlib cache
         run: |
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache"
           cd borel-renewal
           lake exe cache get 2>&1 | tee ../reports/ci/mathlib-cache.log
 

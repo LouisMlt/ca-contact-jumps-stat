@@ -1,0 +1,13 @@
+import CAFrequency.CAGuardTransfer
+import CAFrequency.PrimePairSingularSeries
+
+#print CAFrequency.normalizedPrimeGap
+#print CAFrequency.PrimeGapProductHypothesis
+#print CAFrequency.PrimeRankAsymptotic
+#print CAFrequency.WeightedPrimePairSieve
+#print CAFrequency.FouvryGruppPrimePairInput
+#print axioms CAFrequency.normalizedPrimeGap
+#print axioms CAFrequency.PrimeGapProductHypothesis
+#print axioms CAFrequency.PrimeRankAsymptotic
+#print axioms CAFrequency.WeightedPrimePairSieve
+#print axioms CAFrequency.FouvryGruppPrimePairInput

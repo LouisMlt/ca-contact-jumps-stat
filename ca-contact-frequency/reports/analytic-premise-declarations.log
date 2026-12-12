@@ -1,0 +1,22 @@
+def CAFrequency.normalizedPrimeGap : ℕ → ℝ :=
+fun j => (↑(CAFrequency.primeAt (j + 1)) - ↑(CAFrequency.primeAt j)) / Real.log ↑(CAFrequency.primeAt j)
+def CAFrequency.PrimeGapProductHypothesis : Prop :=
+∀ (r : ℕ),
+  0 < r →
+    Filter.Tendsto (CAFrequency.empiricalProbability (CAFrequency.primeGapBlock r)) Filter.atTop
+      (nhds (CAFrequency.exponentialGapProduct r))
+def CAFrequency.PrimeRankAsymptotic : Prop :=
+Filter.Tendsto (fun j => ↑j / (↑(CAFrequency.primeAt j) / Real.log ↑(CAFrequency.primeAt j))) Filter.atTop (nhds 1)
+def CAFrequency.WeightedPrimePairSieve : ℝ → (ℕ → ℝ) → Prop :=
+fun B S =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ᶠ (X : ℕ) in Filter.atTop,
+        ∀ (h : ℕ), 0 < h → Even h → ↑h ≤ Real.log ↑X ^ 2 → CAFrequency.weightedPrimePairs X h ≤ (B + ε) * S h * ↑X
+def CAFrequency.FouvryGruppPrimePairInput : Prop :=
+CAFrequency.WeightedPrimePairSieve 3.454 CAFrequency.primePairSingularSeries
+'CAFrequency.normalizedPrimeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.PrimeGapProductHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.PrimeRankAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.WeightedPrimePairSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.FouvryGruppPrimePairInput' depends on axioms: [propext, Classical.choice, Quot.sound]

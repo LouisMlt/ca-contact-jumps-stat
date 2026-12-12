@@ -53,6 +53,7 @@ replay_library() {
 (
   cd ca-contact-frequency
   run_build
+  run_audit audit/AnalyticPremises.lean reports/analytic-premise-declarations.log
   run_audit audit/CAWindowAlignment.lean reports/ca-window-alignment-declarations.log
   run_audit audit/ClusterStatistics.lean reports/cluster-statistics-declarations.log
   run_audit audit/Conservation.lean reports/conservation-declarations.log
