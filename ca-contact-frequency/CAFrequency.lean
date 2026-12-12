@@ -23,3 +23,4 @@ import CAFrequency.PrimePairSingularSeries
 import CAFrequency.CAClusterStatistics
 import CAFrequency.CAReversal
 import CAFrequency.CAUnweightedSieve
+import CAFrequency.GuardMoments

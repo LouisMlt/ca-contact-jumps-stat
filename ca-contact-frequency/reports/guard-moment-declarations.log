@@ -1,0 +1,111 @@
+structure CAFrequency.GuardWeights (c K w H ε : ℝ) (W : ℕ → ℕ → ℝ) : Prop
+number of parameters: 6
+fields:
+  CAFrequency.GuardWeights.nonnegative : ∀ (X n : ℕ), 0 ≤ W X n
+  CAFrequency.GuardWeights.normalization : Filter.Tendsto (fun X => CAFrequency.dyadicMean (W X) X) Filter.atTop
+      (nhds 1)
+  CAFrequency.GuardWeights.secondBound : ∃ V,
+      0 < V ∧ ∀ᶠ (X : ℕ) in Filter.atTop, CAFrequency.dyadicMean (fun n => W X n ^ 2) X ≤ V
+  CAFrequency.GuardWeights.centreMean : Filter.Tendsto
+      (fun X => CAFrequency.dyadicWeightedMean W (fun n => ↑(CAFrequency.centrePrimes w X n).card) X) Filter.atTop
+      (nhds w)
+  CAFrequency.GuardWeights.centreFactorial : ∀ (ε' : ℝ),
+      0 < ε' →
+        ∀ᶠ (X : ℕ) in Filter.atTop,
+          CAFrequency.dyadicWeightedMean W
+              (fun n => ↑(CAFrequency.centrePrimes w X n).card * (↑(CAFrequency.centrePrimes w X n).card - 1)) X ≤
+            c ^ 2 * w ^ 2 + ε'
+  CAFrequency.GuardWeights.guardMean : ∀ (ε' : ℝ),
+      0 < ε' →
+        ∀ᶠ (X : ℕ) in Filter.atTop,
+          CAFrequency.dyadicWeightedMean W (fun n => ↑(CAFrequency.guardRemainder w H X n).card) X ≤ ε + ε'
+  CAFrequency.GuardWeights.exteriorMoment : ∀ (right : Bool) (u v : ℝ),
+      H ≤ u →
+        u < v →
+          ∃ M,
+            (∀ᶠ (X : ℕ) in Filter.atTop,
+                ∀ n ∈ Finset.Ioc X (2 * X), ↑(CAFrequency.exteriorPrimes right u v X n).card ≤ M X n) ∧
+              Filter.Tendsto (fun X => CAFrequency.dyadicWeightedMean W (fun n => (M X n - c * (v - u)) ^ 2) X)
+                Filter.atTop (nhds (K * (v - u)))
+constructor:
+  CAFrequency.GuardWeights.mk {c K w H ε : ℝ} {W : ℕ → ℕ → ℝ} (nonnegative : ∀ (X n : ℕ), 0 ≤ W X n)
+    (normalization : Filter.Tendsto (fun X => CAFrequency.dyadicMean (W X) X) Filter.atTop (nhds 1))
+    (secondBound : ∃ V, 0 < V ∧ ∀ᶠ (X : ℕ) in Filter.atTop, CAFrequency.dyadicMean (fun n => W X n ^ 2) X ≤ V)
+    (centreMean :
+      Filter.Tendsto (fun X => CAFrequency.dyadicWeightedMean W (fun n => ↑(CAFrequency.centrePrimes w X n).card) X)
+        Filter.atTop (nhds w))
+    (centreFactorial :
+      ∀ (ε' : ℝ),
+        0 < ε' →
+          ∀ᶠ (X : ℕ) in Filter.atTop,
+            CAFrequency.dyadicWeightedMean W
+                (fun n => ↑(CAFrequency.centrePrimes w X n).card * (↑(CAFrequency.centrePrimes w X n).card - 1)) X ≤
+              c ^ 2 * w ^ 2 + ε')
+    (guardMean :
+      ∀ (ε' : ℝ),
+        0 < ε' →
+          ∀ᶠ (X : ℕ) in Filter.atTop,
+            CAFrequency.dyadicWeightedMean W (fun n => ↑(CAFrequency.guardRemainder w H X n).card) X ≤ ε + ε')
+    (exteriorMoment :
+      ∀ (right : Bool) (u v : ℝ),
+        H ≤ u →
+          u < v →
+            ∃ M,
+              (∀ᶠ (X : ℕ) in Filter.atTop,
+                  ∀ n ∈ Finset.Ioc X (2 * X), ↑(CAFrequency.exteriorPrimes right u v X n).card ≤ M X n) ∧
+                Filter.Tendsto (fun X => CAFrequency.dyadicWeightedMean W (fun n => (M X n - c * (v - u)) ^ 2) X)
+                  Filter.atTop (nhds (K * (v - u)))) :
+    CAFrequency.GuardWeights c K w H ε W
+def CAFrequency.GuardMomentSieve : Prop :=
+∀ (c₀ : ℝ),
+  4 < c₀ →
+    ∃ c K, 0 < c ∧ c < c₀ ∧ 0 ≤ K ∧ ∀ (w H ε : ℝ), 0 < w → w < H → 0 < ε → ∃ W, CAFrequency.GuardWeights c K w H ε W
+def CAFrequency.UniformPrimeEnvelope : ℝ → Prop :=
+fun β =>
+  ∃ w H d,
+    0 < w ∧
+      w < H ∧
+        0 < d ∧
+          ∀ (T : ℝ),
+            ∀ᶠ (X : ℕ) in Filter.atTop, d ≤ CAFrequency.dyadicGoodFraction (CAFrequency.ProtectedPrimeStart β w H T X) X
+CAFrequency.GuardWeights : ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℕ → ℝ) → Prop
+CAFrequency.GuardMomentSieve : Prop
+CAFrequency.UniformPrimeEnvelope : ℝ → Prop
+@CAFrequency.isolation_weight_lower : ∀ {c K w H : ℝ} {W : ℕ → ℕ → ℝ},
+  0 < w →
+    c ^ 2 * w ^ 2 ≤ w / 8 →
+      CAFrequency.GuardWeights c K w H (w / 16) W →
+        ∀ᶠ (X : ℕ) in Filter.atTop,
+          5 * w / 8 ≤ CAFrequency.dyadicWeightedMean W (CAFrequency.indicator (CAFrequency.IsolatedCentre w H X)) X
+@CAFrequency.exterior_weight_upper_tail : ∀ {c K w H ε u v D : ℝ} {W : ℕ → ℕ → ℝ},
+  CAFrequency.GuardWeights c K w H ε W →
+    ∀ {right : Bool},
+      H ≤ u →
+        u < v →
+          0 < D →
+            ∀ {q : ℝ},
+              c * (v - u) + D ≤ q →
+                ∀ᶠ (X : ℕ) in Filter.atTop,
+                  CAFrequency.dyadicWeightedMean W
+                      (CAFrequency.indicator fun n => q ≤ ↑(CAFrequency.exteriorPrimes right u v X n).card) X ≤
+                    (K + 1) * (v - u) / D ^ 2
+CAFrequency.dyadicWeightedMean_cauchy : ∀ (W : ℕ → ℕ → ℝ) (p : ℕ → Prop) {X : ℕ},
+  0 < X →
+    CAFrequency.dyadicWeightedMean W (CAFrequency.indicator p) X ^ 2 ≤
+      CAFrequency.dyadicGoodFraction p X * CAFrequency.dyadicMean (fun n => W X n ^ 2) X
+@CAFrequency.dyadicGoodFraction_lower_of_weighted : ∀ {W : ℕ → ℕ → ℝ} {p : ℕ → ℕ → Prop} {d V : ℝ},
+  0 < d →
+    0 < V →
+      (∀ᶠ (X : ℕ) in Filter.atTop, d ≤ CAFrequency.dyadicWeightedMean W (CAFrequency.indicator (p X)) X) →
+        (∀ᶠ (X : ℕ) in Filter.atTop, CAFrequency.dyadicMean (fun n => W X n ^ 2) X ≤ V) →
+          ∀ᶠ (X : ℕ) in Filter.atTop, d ^ 2 / V ≤ CAFrequency.dyadicGoodFraction (p X) X
+@CAFrequency.uniformPrimeEnvelope_of_guardMomentSieve : ∀ {β : ℝ},
+  0 < β → β < 1 / 4 → CAFrequency.GuardMomentSieve → CAFrequency.UniformPrimeEnvelope β
+'CAFrequency.GuardWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.GuardMomentSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.UniformPrimeEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.isolation_weight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.exterior_weight_upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.dyadicWeightedMean_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.dyadicGoodFraction_lower_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.uniformPrimeEnvelope_of_guardMomentSieve' depends on axioms: [propext, Classical.choice, Quot.sound]

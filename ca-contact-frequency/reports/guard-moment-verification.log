@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [3020/3021] Built CAFrequency (1.9s)
+Build completed successfully (3021 jobs).
+warning: ca_all_ties_followup: repository has local changes:
+  /workspace/ca-paper-ii/ca-contact-frequency/.lake/packages/ca_all_ties_followup
+replaying CAFrequency.GuardMoments
