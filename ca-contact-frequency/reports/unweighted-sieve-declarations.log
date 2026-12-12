@@ -1,0 +1,91 @@
+CAFrequency.FourthMomentSieve : Prop
+def CAFrequency.FourthMomentSieve : Prop :=
+∀ (c₀ : ℝ), 4 < c₀ → ∃ c K, 0 < c ∧ c < c₀ ∧ 0 ≤ K ∧ CAFrequency.UnweightedMajorantMoment c K
+def CAFrequency.UnweightedMajorantMoment : ℝ → ℝ → Prop :=
+fun c K =>
+  ∀ (t : ℝ),
+    0 < t →
+      ∃ M,
+        (∀ᶠ (X : ℕ) in Filter.atTop, ∀ n ∈ Finset.Ioc X (2 * X), CAFrequency.shiftedPrimeCount t X n ≤ M X n) ∧
+          Filter.Tendsto (fun X => CAFrequency.dyadicMean (fun n => (M X n - c * t) ^ 2) X) Filter.atTop (nhds (K * t))
+CAFrequency.PrimeCountingAsymptotic : Prop
+CAFrequency.UnweightedMajorantMoment : ℝ → ℝ → Prop
+@CAFrequency.dyadic_crowded_prime_anchors_of_majorant : ∀ {η c K : ℝ},
+  0 < η →
+    0 < c →
+      c * η < 1 →
+        0 ≤ K →
+          CAFrequency.UnweightedMajorantMoment c K →
+            ∀ {e : ℝ},
+              0 < e →
+                ∃ ell,
+                  0 < ell ∧
+                    ∀ᶠ (X : ℕ) in Filter.atTop,
+                      ↑(CAFrequency.crowdedPrimeAnchors (Finset.Ioc X (2 * X)) η ell).card ≤ e * (↑X / Real.log ↑X)
+@CAFrequency.crowded_prime_prefix_of_dyadic : ∀ {η e : ℝ} {ell : ℕ},
+  0 < e →
+    CAFrequency.PrimeCountingAsymptotic →
+      (∀ᶠ (X : ℕ) in Filter.atTop,
+          ↑(CAFrequency.crowdedPrimeAnchors (Finset.Ioc X (2 * X)) η ell).card ≤ e * (↑X / Real.log ↑X)) →
+        ∀ᶠ (X : ℕ) in Filter.atTop,
+          ↑(CAFrequency.crowdedPrimeAnchors (Finset.range (X + 1)) η ell).card ≤ 5 * e * (↑X / Real.log ↑X)
+@CAFrequency.ca_crowdedWindowsRare_of_unweighted_majorant : ∀ {a : ℕ → ℕ} {z : ℕ → ℝ} {B : ℕ} {γ η c K : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.SharedThresholdCoordinates a z →
+      CAFrequency.CAThresholdScales a z γ →
+        CAFrequency.ClassicalCAMaxMultiplicityBound B →
+          CAFrequency.PrimeCountingAsymptotic →
+            0 < η →
+              0 < c →
+                c * η < 1 →
+                  0 ≤ K →
+                    CAFrequency.UnweightedMajorantMoment c K →
+                      CAFrequency.CrowdedWindowsRare (CAFrequency.thresholdGaps z) η
+@CAFrequency.ca_density_and_large_jumps_of_unweighted_majorant : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ} {k B : ℕ} {γ α C K : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          CAFrequency.ClassicalCAMaxMultiplicityBound B →
+            CAFrequency.PrimeCountingAsymptotic →
+              1 ≤ k →
+                0 < α →
+                  α < 1 →
+                    0 < C →
+                      C * (1 - α) < 1 →
+                        0 ≤ K →
+                          CAFrequency.UnweightedMajorantMoment C K →
+                            CAFrequency.MastrostefanoInput →
+                              (CAFrequency.PositiveLowerFrequency fun i => FixedLevelFaithful.Contact k α (a i)) ∧
+                                ∀ (M : ℕ),
+                                  CAFrequency.PositiveLowerFrequency fun j =>
+                                    M ≤ FixedLevelFaithful.omega (a (c (j + 1)) / a (c j))
+@CAFrequency.ca_density_and_large_jumps_above_three_quarters_of_fourthMomentSieve : ∀ {a c : ℕ → ℕ} {z : ℕ → ℝ}
+  {k B : ℕ} {α γ : ℝ},
+  CAFrequency.CATailEnumeration a →
+    CAFrequency.CAContactIndices k α a c →
+      CAFrequency.SharedThresholdCoordinates a z →
+        CAFrequency.CAThresholdScales a z γ →
+          CAFrequency.ClassicalCAMaxMultiplicityBound B →
+            CAFrequency.PrimeCountingAsymptotic →
+              1 ≤ k →
+                3 / 4 < α →
+                  α < 1 →
+                    CAFrequency.FourthMomentSieve →
+                      CAFrequency.MastrostefanoInput →
+                        (CAFrequency.PositiveLowerFrequency fun i => FixedLevelFaithful.Contact k α (a i)) ∧
+                          ∀ (M : ℕ),
+                            CAFrequency.PositiveLowerFrequency fun j =>
+                              M ≤ FixedLevelFaithful.omega (a (c (j + 1)) / a (c j))
+'CAFrequency.PrimeCountingAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.UnweightedMajorantMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.FourthMomentSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.dyadic_crowded_prime_anchors_of_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.crowded_prime_prefix_of_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_crowdedWindowsRare_of_unweighted_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CAFrequency.ca_density_and_large_jumps_of_unweighted_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CAFrequency.ca_density_and_large_jumps_above_three_quarters_of_fourthMomentSieve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

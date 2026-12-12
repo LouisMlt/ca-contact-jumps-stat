@@ -1,0 +1,21 @@
+import CAFrequency.CAUnweightedSieve
+#check @CAFrequency.FourthMomentSieve
+#print CAFrequency.FourthMomentSieve
+#print CAFrequency.UnweightedMajorantMoment
+
+#check @CAFrequency.PrimeCountingAsymptotic
+#check @CAFrequency.UnweightedMajorantMoment
+#check @CAFrequency.dyadic_crowded_prime_anchors_of_majorant
+#check @CAFrequency.crowded_prime_prefix_of_dyadic
+#check @CAFrequency.ca_crowdedWindowsRare_of_unweighted_majorant
+#check @CAFrequency.ca_density_and_large_jumps_of_unweighted_majorant
+#check @CAFrequency.ca_density_and_large_jumps_above_three_quarters_of_fourthMomentSieve
+
+#print axioms CAFrequency.PrimeCountingAsymptotic
+#print axioms CAFrequency.UnweightedMajorantMoment
+#print axioms CAFrequency.FourthMomentSieve
+#print axioms CAFrequency.dyadic_crowded_prime_anchors_of_majorant
+#print axioms CAFrequency.crowded_prime_prefix_of_dyadic
+#print axioms CAFrequency.ca_crowdedWindowsRare_of_unweighted_majorant
+#print axioms CAFrequency.ca_density_and_large_jumps_of_unweighted_majorant
+#print axioms CAFrequency.ca_density_and_large_jumps_above_three_quarters_of_fourthMomentSieve
