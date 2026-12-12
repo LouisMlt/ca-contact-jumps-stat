@@ -40,21 +40,14 @@ Partitioning by the next contact gives normalization. Comparing normalized Borel
 
 ## Reproduce the build
 
-Lean is pinned to `leanprover/lean4:v4.35.0` and Mathlib to `56a005855ea17e0b0958f73ec801ae140b0a1679`. The Lake manifest pins the transitive dependencies. The commands below fetch the targeted Mathlib cache.
+Use the repository-root commands for the same verification as GitHub Actions. They install the pinned Lean toolchain, fetch the exact commits from the Lake manifests, build both projects, compare the declaration audits with the committed reports and replay the proof modules. The stochastic project shares the pinned Mathlib checkout and cache with the arithmetic project. [Clean build instructions](../README.md#reproduce-the-ci-verification)
+
+To inspect the stochastic results after setup, run the following from this subdirectory.
 
 ```sh
-elan toolchain install leanprover/lean4:v4.35.0
-python3 scripts/bootstrap_review_dependencies.py
-lake exe cache get Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar \
-  Mathlib.Analysis.SpecialFunctions.Integrals.Basic \
-  Mathlib.Analysis.SpecialFunctions.ImproperIntegrals \
-  Mathlib.Analysis.Calculus.SmoothSeries Mathlib.Analysis.Calculus.Deriv.MeanValue \
-  Mathlib.Probability.Distributions.Exponential \
-  Mathlib.Probability.Independence.InfinitePi Mathlib.Probability.StrongLaw \
-  Mathlib.MeasureTheory.Integral.Layercake Mathlib.MeasureTheory.Integral.Pi \
-  Mathlib.MeasureTheory.Integral.Lebesgue.Countable Mathlib.Algebra.Order.Floor.Ring \
-  Mathlib.Logic.Equiv.Fin.Rotate Mathlib.Analysis.Convex.Slope Mathlib.Analysis.Convex.Function \
-  Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.GroupTheory.OrderOfElement Mathlib.Tactic.FunProp Mathlib.Tactic.Linarith \
-  Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
-bash scripts/check_submission.sh
+lake build
+lake env lean audit/Declarations.lean
+lake env lean audit/LocalMargins.lean
 ```
+
+GitHub Actions publishes the fresh build, audits and kernel replay logs on each run page. [Workflow runs](https://github.com/LouisMlt/ca-contact-jumps-stat/actions/workflows/verify-lean.yml)

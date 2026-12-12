@@ -6,31 +6,9 @@ The primary declarations are `ca_density_and_large_jumps_of_prime_window_inputs`
 
 ## Reproduce
 
-The toolchain file pins Lean 4.35.0. The Lake manifest pins Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and the public all-ties project `7e68dcda685b774c8b26d635eadc74e3e00c1a47`. With `elan`, Git, Python 3 and `rg` available, run from this directory.
+Use the repository-root commands for the same verification as GitHub Actions. They fetch the exact commits from both Lake manifests, build against the unmodified Paper I dependency at `7e68dcda685b774c8b26d635eadc74e3e00c1a47`, replay the arithmetic proof modules and check the arithmetic PG audit against the compiled stochastic project. The commands in the sections below let you inspect individual audits from this subdirectory after that setup. [Clean build instructions](../README.md#reproduce-the-ci-verification)
 
-```sh
-elan toolchain install leanprover/lean4:v4.35.0
-MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-python3 scripts/reduce_baseline_imports.py
-export MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache"
-lake exe cache get \
-  Mathlib.Analysis.SpecialFunctions.ImproperIntegrals \
-  Mathlib.NumberTheory.EulerProduct.Basic Mathlib.NumberTheory.Chebyshev \
-  Mathlib.NumberTheory.ArithmeticFunction.Misc Mathlib.NumberTheory.ArithmeticFunction.Moebius \
-  Mathlib.NumberTheory.Harmonic.Bounds Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics \
-  Mathlib.Analysis.SpecialFunctions.Pow.Integral Mathlib.Tactic.Linarith \
-  Mathlib.Tactic.NormNum.Prime Mathlib.Tactic.GCongr Mathlib.Tactic.Positivity \
-  Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Data.Nat.Nth \
-  Mathlib.Algebra.Order.Floor.Ring Mathlib.Topology.Order.IntermediateValue \
-  Mathlib.Analysis.Calculus.Deriv.MeanValue \
-  Mathlib.Analysis.Normed.Group.Tannery Mathlib.Analysis.SpecialFunctions.Log.Summable
-bash scripts/check_submission.sh
-bash scripts/replay_kernels.sh
-```
-
-The import overlay is optional with a full Mathlib cache. It narrows two `import Mathlib` lines in the pinned dependency checkout and checks the commit before editing. The project rebuilds the baseline proof texts with those imports. Lake reports the resulting local changes in that checkout. The checked source uses the older module format where it imports legacy CA modules, which accounts for the mixed module-format warnings. [Import overlay](scripts/reduce_baseline_imports.py)
-
-The declaration report records exact types and `#print axioms` output. The stated premises are ordinary theorem parameters. [Build log](reports/build.log) · [Kernel replay](reports/kernel-replay.log) · [Declarations and axioms](reports/declarations-and-axioms.log) · [External inputs](EXTERNAL_INPUTS.md) · [Stochastic project](../borel-renewal/README.md)
+The committed declaration reports record exact types and `#print axioms` output. The stated premises are ordinary theorem parameters. GitHub Actions publishes the fresh build, audits and replay logs on each run page. [Declarations and axioms](reports/declarations-and-axioms.log) · [External inputs](EXTERNAL_INPUTS.md) · [Stochastic project](../borel-renewal/README.md) · [Workflow runs](https://github.com/LouisMlt/ca-contact-jumps-stat/actions/workflows/verify-lean.yml)
 
 ## Supporting-margin conservation
 
