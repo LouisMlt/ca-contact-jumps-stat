@@ -23,7 +23,7 @@ Both projects pin Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1
 
 ## Paper III results
 
-The arithmetic project also builds the dedicated `PaperIII` library. Its status ledger gives the formal scope of Lemma 6, the verified parts of Theorem 6 and the remaining slope and sieve dependencies. [Status ledger](PAPER_III_LEAN_STATUS.md) · [Manuscript alignment audit](PAPER_III_ALIGNMENT_AUDIT.md)
+The arithmetic project also builds the dedicated `PaperIII` library. It verifies the general slope expansion, critical margin collapse and zero-density theorem from the classical analytic inputs. The density proof includes tied CA states and uses neither RH nor PG. [Status ledger](PAPER_III_LEAN_STATUS.md) · [Manuscript alignment audit](PAPER_III_ALIGNMENT_AUDIT.md)
 
 ## Reproduce the CI verification
 

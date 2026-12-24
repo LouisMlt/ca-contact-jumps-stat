@@ -217,3 +217,101 @@ PaperIII.ca_principal_families_sparse {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : 
             (PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a))))
         Filter.atTop (nhds 0)
 'PaperIII.ca_principal_families_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.contact_unique_of_concave_triple {a : ℕ → ℕ} {z : ℕ → ℝ} {k i : ℕ} {f : ℝ → ℝ} {T : ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z) (hk : 0 < k)
+  (hconc : ConcaveOn ℝ (Set.Ici T) f) (hi : T ≤ PaperIII.time a i)
+  (hcontact : CAFrequency.IsContact (PaperIII.abscissa f a) (CAFrequency.caY k a) (i + 1)) :
+  ∃ ε, FixedLevelFaithful.UniqueCAMax ε (a (i + 1))
+'PaperIII.contact_unique_of_concave_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.eventually_contact_unique {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {f : ℝ → ℝ} {T : ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z) (hk : 0 < k)
+  (hconc : ConcaveOn ℝ (Set.Ici T) f) :
+  ∀ᶠ (i : ℕ) in Filter.atTop,
+    PaperIII.contact (PaperIII.abscissa f a) (CAFrequency.caY k a) i → ∃ ε, FixedLevelFaithful.UniqueCAMax ε (a i)
+'PaperIII.eventually_contact_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.CompletedFaceLimits : (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun a c =>
+  Filter.Tendsto (fun J => (∑ j ∈ Finset.range J, ↑(CAFrequency.caContactSpacing c j)) / ↑(c J)) Filter.atTop (nhds 1) ∧
+    Filter.Tendsto (fun J => (∑ j ∈ Finset.range J, ↑(CAFrequency.caPrimeJumpSize a c j)) / ↑(c J)) Filter.atTop
+        (nhds 1) ∧
+      Filter.Tendsto (CAFrequency.prefixMean fun j => ↑(CAFrequency.caContactSpacing c j)) Filter.atTop Filter.atTop ∧
+        Filter.Tendsto (CAFrequency.prefixMean fun j => ↑(CAFrequency.caPrimeJumpSize a c j)) Filter.atTop
+            Filter.atTop ∧
+          ∀ (M : ℕ),
+            Filter.Tendsto
+              (fun J =>
+                (∑ j ∈ Finset.range J with M ≤ CAFrequency.caPrimeJumpSize a c j, ↑(CAFrequency.caContactSpacing c j)) /
+                  ∑ j ∈ Finset.range J, ↑(CAFrequency.caContactSpacing c j))
+              Filter.atTop (nhds 1)
+'PaperIII.CompletedFaceLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.completed_face_divergence {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {B : ℕ} {p : ℕ → Prop}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B) (hsc : CAFrequency.CAThresholdScales a z γ) (hc : StrictMono c)
+  (hp : ∀ (i : ℕ), p i ↔ ∃ j, c j = i) (hu : ∀ (j : ℕ), ∃ ε, FixedLevelFaithful.UniqueCAMax ε (a (c j)))
+  (hd : Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator p)) Filter.atTop (nhds 0)) :
+  PaperIII.CompletedFaceLimits a c
+'PaperIII.completed_face_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.LateCompletedFaceLimits : (ℕ → ℕ) → (ℕ → Prop) → Prop :=
+fun a p =>
+  ∃ N,
+    (∃ c, StrictMono c ∧ ∀ (i : ℕ), N ≤ i ∧ p i ↔ ∃ j, c j = i) ∧
+      ∀ (c : ℕ → ℕ),
+        StrictMono c →
+          (∀ (i : ℕ), N ≤ i ∧ p i ↔ ∃ j, c j = i) →
+            (∀ (j : ℕ), a (c j) ∣ a (c (j + 1))) ∧ PaperIII.CompletedFaceLimits a c
+'PaperIII.LateCompletedFaceLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.completed_faces_of_cofinal_contacts {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k B : ℕ} {f : ℝ → ℝ} {p : ℕ → Prop}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B) (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k)
+  (hf : PaperIII.Regular f) (hκ : 0 < κ) (hcurv : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ))
+  (hp : ∀ (i : ℕ), p i → PaperIII.contact (PaperIII.abscissa f a) (CAFrequency.caY k a) i)
+  (hcof : ∀ (N : ℕ), ∃ i > N, p i)
+  (hd : Filter.Tendsto (PaperIII.density (PaperIII.abscissa f a) (CAFrequency.caY k a)) Filter.atTop (nhds 0)) :
+  PaperIII.LateCompletedFaceLimits a p
+'PaperIII.completed_faces_of_cofinal_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_families_cofinal {a : ℕ → ℕ} {z : ℕ → ℝ} {γ b β η : ℝ} {k : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hb : 0 < b)
+  (hβ : 0 < β) (_hβ1 : β < 1) (hη : 1 < η) :
+  (∀ (N : ℕ), ∃ i > N, PaperIII.contact (PaperIII.abscissa (PaperIII.arithmeticPower b β) a) (CAFrequency.caY k a) i) ∧
+    ∀ (N : ℕ), ∃ i > N, PaperIII.contact (PaperIII.abscissa (PaperIII.arithmeticLogPower b η) a) (CAFrequency.caY k a) i
+'PaperIII.ca_arithmetic_families_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.StrictRobinOnTail : (ℕ → ℕ) → ℝ → Prop :=
+fun a γ => ∀ (i : ℕ), FixedLevelFaithful.rho (a i) < Real.exp γ * Real.log (PaperIII.time a i)
+'PaperIII.StrictRobinOnTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.CARobinDeficitLimit : (ℕ → ℕ) → ℝ → ℕ → Prop :=
+fun a γ k =>
+  Filter.Tendsto (fun i => Real.exp γ ^ k * PaperIII.abscissa (PaperIII.robinPower k) a i - CAFrequency.caY k a i)
+    Filter.atTop (nhds 0)
+'PaperIII.CARobinDeficitLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_max_preserving_cofinal {a : ℕ → ℕ} {γ : ℝ} {k : ℕ} (ha : CAFrequency.CATailEnumeration a) (hk : 0 < k)
+  (hRobin : PaperIII.StrictRobinOnTail a γ) (hdeficit : PaperIII.CARobinDeficitLimit a γ k) (N : ℕ) :
+  ∃ i > N, PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i
+'PaperIII.ca_max_preserving_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_families_completed_faces {a : ℕ → ℕ} {z : ℕ → ℝ} {γ b β η : ℝ} {k B : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B) (hsc : CAFrequency.CAThresholdScales a z γ)
+  (hpnt : CAFrequency.PrimeRankAsymptotic) (hk : 0 < k) (hb : 0 < b) (hβ : 0 < β) (hβ1 : β < 1) (hη : 1 < η)
+  (hsieve : PaperIII.SelbergTupleUpperBound) (hmajor : PaperIII.TupleSingularSeriesMajorant)
+  (hmean : PaperIII.TotientRatioPowerMean) :
+  PaperIII.LateCompletedFaceLimits a
+      (PaperIII.contact (PaperIII.abscissa (PaperIII.arithmeticPower b β) a) (CAFrequency.caY k a)) ∧
+    PaperIII.LateCompletedFaceLimits a
+      (PaperIII.contact (PaperIII.abscissa (PaperIII.arithmeticLogPower b η) a) (CAFrequency.caY k a))
+'PaperIII.ca_arithmetic_families_completed_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_max_preserving_completed_faces {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k B : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B) (hsc : CAFrequency.CAThresholdScales a z γ)
+  (hpnt : CAFrequency.PrimeRankAsymptotic) (hk : 0 < k) (hsieve : PaperIII.SelbergTupleUpperBound)
+  (hmajor : PaperIII.TupleSingularSeriesMajorant) (hmean : PaperIII.TotientRatioPowerMean)
+  (hRobin : PaperIII.StrictRobinOnTail a γ) (hdeficit : PaperIII.CARobinDeficitLimit a γ k) :
+  PaperIII.LateCompletedFaceLimits a
+    (PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a))
+'PaperIII.ca_max_preserving_completed_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.prime_gap_weak_limit_hyperplane_null (hslab : PaperIII.PrimeSlabAntiConcentration) {r : ℕ} (hr : 0 < r)
+  {v : Fin r → ℝ} (hv : v ≠ 0) {K c : ℝ} (hK : 0 < K) {u : ℕ → ℕ} (hu : Filter.Tendsto u Filter.atTop Filter.atTop)
+  {μ : MeasureTheory.ProbabilityMeasure (Fin r → ℝ)}
+  (hμ :
+    Filter.Tendsto (fun n => CAFrequency.empiricalProbability (CAFrequency.primeGapBlock r) (u n)) Filter.atTop
+      (nhds μ)) :
+  ↑μ {g | (∀ (j : Fin r), g j ≤ K) ∧ ∑ j, v j * g j = c} = 0
+'PaperIII.prime_gap_weak_limit_hyperplane_null' depends on axioms: [propext, Classical.choice, Quot.sound]

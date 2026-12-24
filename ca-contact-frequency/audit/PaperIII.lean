@@ -86,3 +86,30 @@ import PaperIII
 #print axioms PaperIII.maxPreservingContact_contact
 #check PaperIII.ca_principal_families_sparse
 #print axioms PaperIII.ca_principal_families_sparse
+
+#check PaperIII.contact_unique_of_concave_triple
+#print axioms PaperIII.contact_unique_of_concave_triple
+#check PaperIII.eventually_contact_unique
+#print axioms PaperIII.eventually_contact_unique
+#print PaperIII.CompletedFaceLimits
+#print axioms PaperIII.CompletedFaceLimits
+#check PaperIII.completed_face_divergence
+#print axioms PaperIII.completed_face_divergence
+#print PaperIII.LateCompletedFaceLimits
+#print axioms PaperIII.LateCompletedFaceLimits
+#check PaperIII.completed_faces_of_cofinal_contacts
+#print axioms PaperIII.completed_faces_of_cofinal_contacts
+#check PaperIII.ca_arithmetic_families_cofinal
+#print axioms PaperIII.ca_arithmetic_families_cofinal
+#print PaperIII.StrictRobinOnTail
+#print axioms PaperIII.StrictRobinOnTail
+#print PaperIII.CARobinDeficitLimit
+#print axioms PaperIII.CARobinDeficitLimit
+#check PaperIII.ca_max_preserving_cofinal
+#print axioms PaperIII.ca_max_preserving_cofinal
+#check PaperIII.ca_arithmetic_families_completed_faces
+#print axioms PaperIII.ca_arithmetic_families_completed_faces
+#check PaperIII.ca_max_preserving_completed_faces
+#print axioms PaperIII.ca_max_preserving_completed_faces
+#check PaperIII.prime_gap_weak_limit_hyperplane_null
+#print axioms PaperIII.prime_gap_weak_limit_hyperplane_null
