@@ -49,3 +49,40 @@ import PaperIII
 #print axioms PaperIII.affine_fiber_card_le
 #check PaperIII.affine_slab_fibers_card_le
 #print axioms PaperIII.affine_slab_fibers_card_le
+
+#check PaperIII.ca_clean_pair_expansion_uniform
+#print axioms PaperIII.ca_clean_pair_expansion_uniform
+#check PaperIII.tendsto_clean_width_ratio
+#print axioms PaperIII.tendsto_clean_width_ratio
+#check PaperIII.faceAffine_eq_gapProfile_means
+#print axioms PaperIII.faceAffine_eq_gapProfile_means
+#check PaperIII.ShortFaceExpansion
+#print axioms PaperIII.ShortFaceExpansion
+#check PaperIII.ca_shortFaceExpansion
+#print axioms PaperIII.ca_shortFaceExpansion
+#check PaperIII.PrimeSlabAntiConcentration
+#print axioms PaperIII.PrimeSlabAntiConcentration
+#check PaperIII.SelbergTupleUpperBound
+#print axioms PaperIII.SelbergTupleUpperBound
+#check PaperIII.TupleSingularSeriesMajorant
+#print axioms PaperIII.TupleSingularSeriesMajorant
+#check PaperIII.TotientRatioPowerMean
+#print axioms PaperIII.TotientRatioPowerMean
+#check PaperIII.tuple_singular_series_second_moment
+#print axioms PaperIII.tuple_singular_series_second_moment
+#check PaperIII.primeSlabAntiConcentration_of_selberg
+#print axioms PaperIII.primeSlabAntiConcentration_of_selberg
+#check PaperIII.ca_density_zero_of_margin_collapse
+#print axioms PaperIII.ca_density_zero_of_margin_collapse
+#check PaperIII.ca_critical_density_zero
+#print axioms PaperIII.ca_critical_density_zero
+#check PaperIII.curvature_arithmeticPower
+#print axioms PaperIII.curvature_arithmeticPower
+#check PaperIII.curvature_arithmeticLogPower
+#print axioms PaperIII.curvature_arithmeticLogPower
+#check PaperIII.curvature_robinPower
+#print axioms PaperIII.curvature_robinPower
+#check PaperIII.maxPreservingContact_contact
+#print axioms PaperIII.maxPreservingContact_contact
+#check PaperIII.ca_principal_families_sparse
+#print axioms PaperIII.ca_principal_families_sparse

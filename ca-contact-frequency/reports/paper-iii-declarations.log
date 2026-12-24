@@ -110,3 +110,110 @@ PaperIII.affine_slab_fibers_card_le.{u_1} {ι : Type u_1} (T : Finset ι) (F : �
   (hη : 0 ≤ η) {c : ι → ℝ} (hF : ∀ i ∈ T, ∀ j ∈ F i, |b * ↑j - c i| ≤ η) :
   ↑(T.sigma F).card ≤ ↑T.card * (2 * η / |b| + 1)
 'PaperIII.affine_slab_fibers_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_clean_pair_expansion_uniform {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ K : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) (hK : 0 < K) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (i : ℕ) in Filter.atTop,
+    CAFrequency.SimplePrimeRun a 2 i →
+      CAFrequency.thresholdGaps z i ≤ K →
+        |z i / Real.log (z i) *
+                Real.log
+                  (CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) (i + 1) /
+                    CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) i) -
+              (PaperIII.curvature f (z i) - CAFrequency.thresholdGaps z i)| ≤
+          ε
+'PaperIII.ca_clean_pair_expansion_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.tendsto_clean_width_ratio.{u_1} {ι : Type u_1} {l : Filter ι} {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) {u : ι → ℕ} (hu : Filter.Tendsto u l Filter.atTop)
+  (j j' : ℕ) (hclean : ∀ᶠ (i : ι) in l, ∃ p, CAFrequency.FreshPrimeEdge a (u i + j) p)
+  (hclean' : ∀ᶠ (i : ι) in l, ∃ p, CAFrequency.FreshPrimeEdge a (u i + j') p) :
+  Filter.Tendsto
+    (fun i =>
+      (PaperIII.abscissa f a (u i + j + 1) - PaperIII.abscissa f a (u i + j)) /
+        (PaperIII.abscissa f a (u i + j' + 1) - PaperIII.abscissa f a (u i + j')))
+    l (nhds 1)
+'PaperIII.tendsto_clean_width_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.faceAffine_eq_gapProfile_means {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (κ : ℝ) (g : Fin (m + n - 1) → ℝ) :
+  PaperIII.faceAffine m n κ g =
+    (∑ j ∈ Finset.range m, PaperIII.gapProfile κ g j) / ↑m -
+      (∑ j ∈ Finset.range n, PaperIII.gapProfile κ g (m + j)) / ↑n
+'PaperIII.faceAffine_eq_gapProfile_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ShortFaceExpansion (a : ℕ → ℕ) (z x y : ℕ → ℝ) (κ : ℝ) : Prop
+'PaperIII.ShortFaceExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_shortFaceExpansion {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) :
+  PaperIII.ShortFaceExpansion a z (PaperIII.abscissa f a) (CAFrequency.caY k a) κ
+'PaperIII.ca_shortFaceExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.PrimeSlabAntiConcentration : Prop
+'PaperIII.PrimeSlabAntiConcentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.SelbergTupleUpperBound : Prop
+'PaperIII.SelbergTupleUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.TupleSingularSeriesMajorant : Prop
+'PaperIII.TupleSingularSeriesMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.TotientRatioPowerMean : Prop
+'PaperIII.TotientRatioPowerMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.tuple_singular_series_second_moment (hmajor : PaperIII.TupleSingularSeriesMajorant)
+  (hmean : PaperIII.TotientRatioPowerMean) (r : ℕ) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (H : ℕ),
+        ∑ d ∈ PaperIII.orderedShiftBox (r + 1) H, (PaperIII.tupleSingularSeries fun j => ↑(d j)) ^ 2 ≤
+          C * ↑(H + 1) ^ (r + 1)
+'PaperIII.tuple_singular_series_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.primeSlabAntiConcentration_of_selberg (hpnt : CAFrequency.PrimeRankAsymptotic)
+  (hsieve : PaperIII.SelbergTupleUpperBound) (hmajor : PaperIII.TupleSingularSeriesMajorant)
+  (hmean : PaperIII.TotientRatioPowerMean) : PaperIII.PrimeSlabAntiConcentration
+'PaperIII.primeSlabAntiConcentration_of_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_density_zero_of_margin_collapse {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k B : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B) (hsc : CAFrequency.CAThresholdScales a z γ)
+  (hpnt : CAFrequency.PrimeRankAsymptotic) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ))
+  (hm :
+    Filter.Tendsto (CAFrequency.prefixMean (PaperIII.margin (PaperIII.abscissa f a) (CAFrequency.caY k a))) Filter.atTop
+      (nhds 0))
+  (hsieve : PaperIII.SelbergTupleUpperBound) (hmajor : PaperIII.TupleSingularSeriesMajorant)
+  (hmean : PaperIII.TotientRatioPowerMean) :
+  Filter.Tendsto (PaperIII.density (PaperIII.abscissa f a) (CAFrequency.caY k a)) Filter.atTop (nhds 0)
+'PaperIII.ca_density_zero_of_margin_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_critical_density_zero {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k B : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B) (hsc : CAFrequency.CAThresholdScales a z γ)
+  (hpnt : CAFrequency.PrimeRankAsymptotic) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds 1)) (hsieve : PaperIII.SelbergTupleUpperBound)
+  (hmajor : PaperIII.TupleSingularSeriesMajorant) (hmean : PaperIII.TotientRatioPowerMean) :
+  Filter.Tendsto (PaperIII.density (PaperIII.abscissa f a) (CAFrequency.caY k a)) Filter.atTop (nhds 0)
+'PaperIII.ca_critical_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.curvature_arithmeticPower {a β t : ℝ} (ha : 0 < a) (hβ : 0 < β) (ht : PaperIII.start < t) :
+  PaperIII.curvature (PaperIII.arithmeticPower a β) t = 1 - a * β * Real.log t ^ (β - 1) + (1 - β) / Real.log t
+'PaperIII.curvature_arithmeticPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.curvature_arithmeticLogPower {a η t : ℝ} (ha : 0 < a) (hη : 0 < η) (ht : PaperIII.start < t) :
+  PaperIII.curvature (PaperIII.arithmeticLogPower a η) t =
+    1 + (1 - a * η * Real.log (Real.log t) ^ (η - 1) - (η - 1) / Real.log (Real.log t)) / Real.log t
+'PaperIII.curvature_arithmeticLogPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.curvature_robinPower {k : ℕ} {t : ℝ} (hk : 0 < k) (ht : PaperIII.start < t) :
+  PaperIII.curvature (PaperIII.robinPower k) t = 1 - (↑k - 1) / Real.log t
+'PaperIII.curvature_robinPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.maxPreservingContact_contact {x y : ℕ → ℝ} {i : ℕ} (h : PaperIII.maxPreservingContact x y i) :
+  PaperIII.contact x y i
+'PaperIII.maxPreservingContact_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_principal_families_sparse {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k B : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeRankAsymptotic) (hk : 0 < k) {b β η : ℝ}
+  (hb : 0 < b) (hβ : 0 < β) (hβ1 : β < 1) (hη : 1 < η) (hsieve : PaperIII.SelbergTupleUpperBound)
+  (hmajor : PaperIII.TupleSingularSeriesMajorant) (hmean : PaperIII.TotientRatioPowerMean) :
+  Filter.Tendsto (PaperIII.density (PaperIII.abscissa (PaperIII.arithmeticPower b β) a) (CAFrequency.caY k a))
+      Filter.atTop (nhds 0) ∧
+    Filter.Tendsto (PaperIII.density (PaperIII.abscissa (PaperIII.arithmeticLogPower b η) a) (CAFrequency.caY k a))
+        Filter.atTop (nhds 0) ∧
+      Filter.Tendsto
+        (CAFrequency.prefixMean
+          (CAFrequency.indicator
+            (PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a))))
+        Filter.atTop (nhds 0)
+'PaperIII.ca_principal_families_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
