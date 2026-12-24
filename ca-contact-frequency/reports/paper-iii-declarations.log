@@ -1,0 +1,92 @@
+PaperIII.contact (x y : ℕ → ℝ) (i : ℕ) : Prop
+'PaperIII.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.density (x y : ℕ → ℝ) (N : ℕ) : ℝ
+'PaperIII.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.margin (x y : ℕ → ℝ) (i : ℕ) : ℝ
+'PaperIII.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.Regular (f : ℝ → ℝ) : Prop
+'PaperIII.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.curvature (f : ℝ → ℝ) (t : ℝ) : ℝ
+'PaperIII.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.logD_change {f : ℝ → ℝ} (hf : PaperIII.Regular f) {u v : ℝ} (hu : PaperIII.start < u) (huv : u < v) :
+  ∃ c ∈ Set.Ioo u v, Real.log (deriv f v) - Real.log (deriv f u) = -PaperIII.curvature f c * (Real.log v - Real.log u)
+'PaperIII.logD_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.log_slope_change {a : ℕ → ℕ} {k : ℕ} {f : ℝ → ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hf : PaperIII.Regular f) (hk : 0 < k) (i : ℕ) :
+  ∃ v ∈ Set.Ioo (PaperIII.time a i) (PaperIII.time a (i + 1)),
+    Real.log (CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) i) =
+      Real.log (CAFrequency.caSlope k 1 a i) - Real.log (deriv f v)
+'PaperIII.log_slope_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.pack_margins {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y) (s : Finset ℕ) (N : ℕ) (L U : ℝ)
+  (hlu : L ≤ U)
+  (hs :
+    ∀ i ∈ s,
+      0 < PaperIII.margin x y i →
+        i < N ∧ L ≤ Real.log (CAFrequency.rightSecantSup x y i) ∧ Real.log (CAFrequency.leftSecantInf x y i) ≤ U) :
+  ∑ i ∈ s, PaperIII.margin x y i ≤ ↑N * (U - L)
+'PaperIII.pack_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.mean_margin_zero {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
+  (hs : PaperIII.Slow fun i => Real.log (CAFrequency.edgeSlope x y i)) :
+  Filter.Tendsto (CAFrequency.prefixMean (PaperIII.margin x y)) Filter.atTop (nhds 0)
+'PaperIII.mean_margin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.critical_slow {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k : ℕ} {f : ℝ → ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (sc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k)
+  (hf : PaperIII.Regular f) (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds 1)) :
+  PaperIII.Slow fun i => Real.log (CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) i)
+'PaperIII.critical_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.critical_margin_collapse {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (sc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds 1)) :
+  Filter.Tendsto (CAFrequency.prefixMean (PaperIII.margin (PaperIII.abscissa f a) (CAFrequency.caY k a))) Filter.atTop
+    (nhds 0)
+'PaperIII.critical_margin_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.margin_eq_adjacent_chords {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y) {u i v : ℕ}
+  (hL : CAFrequency.AdjacentContacts x y u i) (hR : CAFrequency.AdjacentContacts x y i v) :
+  PaperIII.margin x y i = (↑i + 1) * (Real.log (CAFrequency.secant x y u i) - Real.log (CAFrequency.secant x y i v))
+'PaperIII.margin_eq_adjacent_chords' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.large_margin_density_zero {x y : ℕ → ℝ} {η : ℝ} (hη : 0 < η)
+  (hmean : Filter.Tendsto (CAFrequency.prefixMean (PaperIII.margin x y)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator fun i => η < PaperIII.margin x y i)) Filter.atTop
+    (nhds 0)
+'PaperIII.large_margin_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.density_zero_of_cofinal_case {x y : ℕ → ℝ}
+  (h : (∀ (N : ℕ), ∃ i ≥ N, PaperIII.contact x y i) → Filter.Tendsto (PaperIII.density x y) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (PaperIII.density x y) Filter.atTop (nhds 0)
+'PaperIII.density_zero_of_cofinal_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.shortSmall (x y : ℕ → ℝ) (M : ℕ) (η : ℝ) (i : ℕ) : Prop
+'PaperIII.shortSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.density_zero_of_short_faces {x y : ℕ → ℝ} (hx : StrictMono x)
+  (hm : Filter.Tendsto (CAFrequency.prefixMean (PaperIII.margin x y)) Filter.atTop (nhds 0))
+  (hshort :
+    ∀ (M : ℕ),
+      0 < M →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ η,
+              0 < η ∧
+                ∀ᶠ (N : ℕ) in Filter.atTop,
+                  CAFrequency.prefixMean (CAFrequency.indicator (PaperIII.shortSmall x y M η)) N < ε) :
+  Filter.Tendsto (PaperIII.density x y) Filter.atTop (nhds 0)
+'PaperIII.density_zero_of_short_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.faceWeight_centre {m n : ℕ} (hm : 0 < m) (hn : 0 < n) : PaperIII.faceWeight m n ⟨m - 1, ⋯⟩ = 1
+'PaperIII.faceWeight_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.faceWeight_ne_zero {m n : ℕ} (hm : 0 < m) (hn : 0 < n) : PaperIII.faceWeight m n ≠ 0
+'PaperIII.faceWeight_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.sum_slab_weights_le.{u_1} {ι : Type u_1} {S T : Finset ι} (hST : S ⊆ T) {w : ι → ℝ} {δ B C : ℝ} (hδ : 0 ≤ δ)
+  (hB : 0 ≤ B) (hC : 0 ≤ C) (hcard : ↑S.card ≤ δ * B) (hmoment : ∑ i ∈ T, w i ^ 2 ≤ C * B) : ∑ i ∈ S, w i ≤ √(δ * C) * B
+'PaperIII.sum_slab_weights_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.clean_prefix_count_le {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {r : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hsc : CAFrequency.CAThresholdScales a z γ)
+  (hpnt : CAFrequency.PrimeRankAsymptotic) {ε : ℝ} (hε : 0 < ε) (p : (Fin r → ℝ) → Prop) :
+  ∃ J,
+    ∀ (N : ℕ),
+      CAFrequency.prefixCount
+          (fun i => CAFrequency.SimplePrimeRun a (r + 1) i ∧ p (CAFrequency.thresholdGapBlock z r i)) N ≤
+        J + CAFrequency.prefixCount (fun j => p (CAFrequency.primeGapBlock r j)) ⌈(1 + ε) * ↑N⌉₊
+'PaperIII.clean_prefix_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.no_supercritical_contacts {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (sc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k)
+  (hf : PaperIII.Regular f) (hκ : 1 < κ) (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) (i : ℕ) :
+  ¬CAFrequency.IsContact (PaperIII.abscissa f a) (CAFrequency.caY k a) i
+'PaperIII.no_supercritical_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]

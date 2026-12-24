@@ -12,7 +12,7 @@ python3 scripts/verification_dependencies.py | tee "$log_dir/dependency-pins.log
 
 if rg -n '\b(sorry|admit|sorryAx|native_decide)\b|^[[:space:]]*((private|public|protected)[[:space:]]+)*(axiom|unsafe)[[:space:]]' \
     borel-renewal/BorelRenewal{,.lean} ca-contact-frequency/CAFrequency{,.lean} \
-    borel-renewal/audit ca-contact-frequency/audit; then
+    ca-contact-frequency/PaperIII{,.lean} borel-renewal/audit ca-contact-frequency/audit; then
   exit 1
 fi
 
@@ -67,6 +67,8 @@ replay_library() {
   run_audit audit/UnweightedSieve.lean reports/unweighted-sieve-declarations.log
   run_audit audit/WindowComparison.lean reports/window-comparison-declarations.log
   replay_library CAFrequency
+  run_audit audit/PaperIII.lean reports/paper-iii-declarations.log
+  replay_library PaperIII
   export LEAN_PATH="$project_root/borel-renewal/.lake/build/lib/lean${LEAN_PATH:+:$LEAN_PATH}"
   mkdir -p .lake/build/lib/lean/audit
   run_audit audit/FixedWindowPG.lean reports/fixed-window-pg-declarations.log \

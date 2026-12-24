@@ -21,6 +21,10 @@ Both projects pin Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1
 - [Conditional arithmetic Borel law under PG](ca-contact-frequency/reports/fixed-window-pg-declarations.log)
 - [Quantitative lower density from the weighted prime-pair sieve](ca-contact-frequency/reports/quantitative-density-declarations.log)
 
+## Paper III results
+
+The arithmetic project also builds the dedicated `PaperIII` library. Its status ledger gives the formal scope of Lemma 6, the verified parts of Theorem 6 and the remaining slope and sieve dependencies. [Status ledger](PAPER_III_LEAN_STATUS.md) · [Manuscript alignment audit](PAPER_III_ALIGNMENT_AUDIT.md)
+
 ## Reproduce the CI verification
 
 Run these commands from the repository root in a fresh checkout with Bash, Python 3, Git, ripgrep, elan and network access. The dependency script reads the committed Lake manifests and shares one pinned Mathlib checkout and cache across both projects.
