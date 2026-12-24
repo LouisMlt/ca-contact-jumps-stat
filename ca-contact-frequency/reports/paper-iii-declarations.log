@@ -90,3 +90,23 @@ PaperIII.no_supercritical_contacts {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : 
   (hf : PaperIII.Regular f) (hκ : 1 < κ) (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) (i : ℕ) :
   ¬CAFrequency.IsContact (PaperIII.abscissa f a) (CAFrequency.caY k a) i
 'PaperIII.no_supercritical_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.tendsto_margin_of_adjacent_log_edges.{u_1} {ι : Type u_1} {l : Filter ι} {x y : ℕ → ℝ} (hx : StrictMono x)
+  (hy : StrictMono y) {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (u : ι → ℕ) {w s h : ι → ℝ} {a : ℕ → ℝ}
+  (hw : ∀ᶠ (i : ι) in l, 0 < w i) (hs : ∀ᶠ (i : ι) in l, 0 < s i) (hh : Filter.Tendsto h l (nhds 0))
+  (hpos : ∀ᶠ (i : ι) in l, 0 < h i) (hscale : Filter.Tendsto (fun i => (↑(u i + m) + 1) * h i) l (nhds 1))
+  (hwidth : ∀ j < m + n, Filter.Tendsto (fun i => (x (u i + j + 1) - x (u i + j)) / w i) l (nhds 1))
+  (hlog :
+    ∀ j < m + n, Filter.Tendsto (fun i => Real.log (CAFrequency.edgeSlope x y (u i + j) / s i) / h i) l (nhds (a j)))
+  (hfaces :
+    ∀ᶠ (i : ι) in l,
+      CAFrequency.AdjacentContacts x y (u i) (u i + m) ∧ CAFrequency.AdjacentContacts x y (u i + m) (u i + m + n)) :
+  Filter.Tendsto (fun i => PaperIII.margin x y (u i + m)) l
+    (nhds ((∑ j ∈ Finset.range m, a j) / ↑m - (∑ j ∈ Finset.range n, a (m + j)) / ↑n))
+'PaperIII.tendsto_margin_of_adjacent_log_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.affine_fiber_card_le (F : Finset ℤ) {b c η : ℝ} (hb : b ≠ 0) (hη : 0 ≤ η) (hF : ∀ j ∈ F, |b * ↑j - c| ≤ η) :
+  ↑F.card ≤ 2 * η / |b| + 1
+'PaperIII.affine_fiber_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.affine_slab_fibers_card_le.{u_1} {ι : Type u_1} (T : Finset ι) (F : ι → Finset ℤ) {b η : ℝ} (hb : b ≠ 0)
+  (hη : 0 ≤ η) {c : ι → ℝ} (hF : ∀ i ∈ T, ∀ j ∈ F i, |b * ↑j - c i| ≤ η) :
+  ↑(T.sigma F).card ≤ ↑T.card * (2 * η / |b| + 1)
+'PaperIII.affine_slab_fibers_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]

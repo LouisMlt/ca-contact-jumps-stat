@@ -42,3 +42,10 @@ import PaperIII
 #print axioms PaperIII.clean_prefix_count_le
 #check PaperIII.no_supercritical_contacts
 #print axioms PaperIII.no_supercritical_contacts
+
+#check PaperIII.tendsto_margin_of_adjacent_log_edges
+#print axioms PaperIII.tendsto_margin_of_adjacent_log_edges
+#check PaperIII.affine_fiber_card_le
+#print axioms PaperIII.affine_fiber_card_le
+#check PaperIII.affine_slab_fibers_card_le
+#print axioms PaperIII.affine_slab_fibers_card_le
