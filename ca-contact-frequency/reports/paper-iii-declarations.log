@@ -872,3 +872,39 @@ PaperIII.ca_arithmeticLogPower_mean_margin {a : ℕ → ℕ} {z : ℕ → ℝ} {
         (PaperIII.margin (PaperIII.abscissa (PaperIII.arithmeticLogPower b η) a) (CAFrequency.caY k a)) N)
     fun N => PaperIII.arithmeticLogPowerLeadingDecay b η (Real.log (z (N - 2)))
 'PaperIII.ca_arithmeticLogPower_mean_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_arbitrary_cutoff_of_completed {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ c₀ : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hc₀ : 0 < c₀)
+  (hfamily :
+    (∃ b β, 0 < b ∧ 0 < β ∧ β < 1 ∧ f = PaperIII.arithmeticPower b β) ∨
+      ∃ b η, 0 < b ∧ 1 < η ∧ f = PaperIII.arithmeticLogPower b η)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ (PaperIII.unconditionalCAError c₀)) (hc : StrictMono c)
+  (hface : ∀ (j : ℕ), CAFrequency.AdjacentContacts (PaperIII.abscissa f a) (CAFrequency.caY k a) (c j) (c (j + 1)))
+  (hcomp : PaperIII.CompletedFaceLimits a c) : PaperIII.ArbitraryCutoffFaceLimits a c hc
+'PaperIII.ca_arithmetic_arbitrary_cutoff_of_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_families_cutoff_faces {a : ℕ → ℕ} {z : ℕ → ℝ} {γ c₀ b β η : ℝ} {k B : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B) (hsc : CAFrequency.CAThresholdScales a z γ)
+  (hpnt : CAFrequency.PrimeRankAsymptotic) (hk : 0 < k) (hb : 0 < b) (hβ : 0 < β) (hβ1 : β < 1) (hη : 1 < η)
+  (hsieve : PaperIII.SelbergTupleUpperBound) (hmajor : PaperIII.TupleSingularSeriesMajorant)
+  (hmean : PaperIII.TotientRatioPowerMean) (hc₀ : 0 < c₀)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ (PaperIII.unconditionalCAError c₀)) (f : ℝ → ℝ) :
+  f ∈ {PaperIII.arithmeticPower b β, PaperIII.arithmeticLogPower b η} →
+    PaperIII.LateArbitraryCutoffFaceLimits a (PaperIII.contact (PaperIII.abscissa f a) (CAFrequency.caY k a))
+'PaperIII.ca_arithmetic_families_cutoff_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_RH_contact_count_lower_at_incoming_threshold {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k B : ℕ}
+  {f : ℝ → ℝ} (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hpnt : CAFrequency.PrimeCountingAsymptotic) (hk : 0 < k)
+  (hfamily :
+    (∃ b β, 0 < b ∧ 0 < β ∧ β < 1 ∧ f = PaperIII.arithmeticPower b β) ∨
+      ∃ b η, 0 < b ∧ 1 < η ∧ f = PaperIII.arithmeticLogPower b η)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ PaperIII.rhCAError) (hcount : PaperIII.RHPrimeCountingError) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        c * (√(z (N - 2)) * PaperIII.slopeEnvelopeDecay f k (Real.log (z (N - 2))) / Real.log (z (N - 2)) ^ 2) ≤
+          ↑(PaperIII.fullContactCount (PaperIII.abscissa f a) (CAFrequency.caY k a) N)
+'PaperIII.ca_arithmetic_RH_contact_count_lower_at_incoming_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

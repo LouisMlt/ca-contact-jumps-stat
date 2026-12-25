@@ -258,3 +258,9 @@ import PaperIII
 #print axioms PaperIII.ca_arithmeticPower_mean_margin
 #check PaperIII.ca_arithmeticLogPower_mean_margin
 #print axioms PaperIII.ca_arithmeticLogPower_mean_margin
+#check PaperIII.ca_arithmetic_arbitrary_cutoff_of_completed
+#print axioms PaperIII.ca_arithmetic_arbitrary_cutoff_of_completed
+#check PaperIII.ca_arithmetic_families_cutoff_faces
+#print axioms PaperIII.ca_arithmetic_families_cutoff_faces
+#check PaperIII.ca_arithmetic_RH_contact_count_lower_at_incoming_threshold
+#print axioms PaperIII.ca_arithmetic_RH_contact_count_lower_at_incoming_threshold
