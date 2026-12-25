@@ -131,6 +131,27 @@ theorem ca_window_contact_frequency_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {�
   rw [frontier_Ici]
   exact window_model_margin_atomless κ R 0
 
+/-- The window-majorant inequality applies to every prefix and every
+radius. Incomplete initial windows use the available left indices. -/
+theorem density_le_window {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
+    (R n : ℕ) {p : ℕ → Prop} (hp : ∀ i, p i → contact x y i) :
+    prefixMean (CAFrequency.indicator p) n ≤
+      prefixMean (CAFrequency.indicator (fun i => 0 ≤ windowSignedMargin x y R i)) n := by
+  apply prefixMean_mono
+  intro i
+  classical
+  unfold CAFrequency.indicator
+  split
+  next hi =>
+    obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (hp i hi).1)
+    have h := localSignedSupportingMargin_nonneg_of_contact hx hy R j (hp _ hi).2
+    unfold localSignedSupportingMargin at h
+    have hcast : 0 < ((j+1 : ℕ) : ℝ) := by positivity
+    have hj : 0 ≤ windowSignedMargin x y R (j+1) :=
+      mul_nonneg (by positivity) (nonneg_of_mul_nonneg_right h hcast)
+    simp only [hj,ite_true,le_refl]
+  next _ => split <;> norm_num
+
 /-- Local contact frequencies give global upper bounds. The limit in the
 window radius is taken after the prefix limit at each fixed radius. -/
 theorem density_zero_of_window_limits {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
@@ -145,26 +166,10 @@ theorem density_zero_of_window_limits {x y : ℕ → ℝ} (hx : StrictMono x) (h
       classical
       unfold CAFrequency.indicator
       split <;> norm_num)
-  have hpoint (R n : ℕ) : prefixMean (CAFrequency.indicator p) n ≤
-      prefixMean (CAFrequency.indicator (fun i => 0 ≤ windowSignedMargin x y R i)) n := by
-    apply prefixMean_mono
-    intro i
-    classical
-    unfold CAFrequency.indicator
-    split
-    next hi =>
-      obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (hp i hi).1)
-      have h := localSignedSupportingMargin_nonneg_of_contact hx hy R j (hp _ hi).2
-      unfold localSignedSupportingMargin at h
-      have hcast : 0 < ((j+1 : ℕ) : ℝ) := by positivity
-      have hj : 0 ≤ windowSignedMargin x y R (j+1) :=
-        mul_nonneg (by positivity) (nonneg_of_mul_nonneg_right h hcast)
-      simp only [hj,ite_true,le_refl]
-    next _ => split <;> norm_num
   refine Metric.tendsto_nhds.mpr fun ε hε => ?_
   obtain ⟨R,hR⟩ := (hd.eventually (Iio_mem_nhds (show (0 : ℝ) < ε from hε))).exists
   filter_upwards [(hlocal R).eventually (Iio_mem_nhds hR)] with n hn
-  simpa only [Real.dist_eq, sub_zero, abs_of_nonneg (hlo n)] using (hpoint R n).trans_lt hn
+  simpa only [Real.dist_eq, sub_zero, abs_of_nonneg (hlo n)] using (density_le_window hx hy R n hp).trans_lt hn
 
 end
 end PaperIII

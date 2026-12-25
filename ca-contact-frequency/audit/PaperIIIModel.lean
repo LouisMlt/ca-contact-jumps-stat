@@ -1,4 +1,5 @@
 import PaperIII.WindowModel
+import PaperIII.FamilyFaces
 import audit.FixedWindowPG
 import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 
@@ -162,6 +163,16 @@ theorem ca_density_zero_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} 
     (fun R => ca_window_contact_frequency_of_PG R ha hz hsc hB hpnt hPG hk hf hc)
     (window_model_contact_extinction hκ) hp
 
+theorem ca_completed_faces_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k B : ℕ}
+    {f : ℝ → ℝ} {p : ℕ → Prop} (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z)
+    (hsc : CAThresholdScales a z γ) (hB : ClassicalCAMaxMultiplicityBound B)
+    (hpnt : PrimeRankAsymptotic) (hPG : PrimeGapProductHypothesis) (hk : 0 < k)
+    (hf : Regular f) (hc : Tendsto (curvature f) atTop (𝓝 κ)) (hκ : 1 ≤ κ)
+    (hp : ∀ i, p i → contact (abscissa f a) (caY k a) i) (hcof : ∀ N, ∃ i > N, p i) :
+    LateCompletedFaceLimits a p :=
+  completed_faces_of_cofinal_contacts ha hz hB hsc hk hf (zero_lt_one.trans_le hκ) hc hp hcof
+    (ca_density_zero_of_PG ha hz hsc hB hpnt hPG hk hf hc hκ (fun _ h => h))
+
 end
 end PaperIII
 
@@ -181,3 +192,5 @@ end PaperIII
 #print axioms PaperIII.window_model_contact_extinction
 #check PaperIII.ca_density_zero_of_PG
 #print axioms PaperIII.ca_density_zero_of_PG
+#check PaperIII.ca_completed_faces_of_PG
+#print axioms PaperIII.ca_completed_faces_of_PG

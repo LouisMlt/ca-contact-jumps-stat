@@ -140,6 +140,8 @@ import PaperIII
 #print axioms PaperIII.xa_iff_ca_tail_record
 #check PaperIII.ca_record_of_positive_intercept_parameter
 #print axioms PaperIII.ca_record_of_positive_intercept_parameter
+#check PaperIII.ca_record_iff_earliest_of_zero_intercept
+#print axioms PaperIII.ca_record_iff_earliest_of_zero_intercept
 #check PaperIII.eventually_max_preserving_XA
 #print axioms PaperIII.eventually_max_preserving_XA
 #check PaperIII.ca_max_preserving_XA_limits
@@ -171,3 +173,30 @@ import PaperIII
 #print axioms PaperIII.ca_log_slope_quantitative_unconditional
 #check PaperIII.ca_log_slope_quantitative_of_rh_inputs
 #print axioms PaperIII.ca_log_slope_quantitative_of_rh_inputs
+
+#check PaperIII.ca_unique_endpoints_face_discrepancy
+#print axioms PaperIII.ca_unique_endpoints_face_discrepancy
+#check PaperIII.ca_cumulative_exceptional_faces_small
+#print axioms PaperIII.ca_cumulative_exceptional_faces_small
+#check PaperIII.density_le_window
+#print axioms PaperIII.density_le_window
+#check PaperIII.margin_eq_fitted_logSlope_drop
+#print axioms PaperIII.margin_eq_fitted_logSlope_drop
+#check PaperIII.sum_margin_eq_fitted_logSlope
+#print axioms PaperIII.sum_margin_eq_fitted_logSlope
+#check PaperIII.slopeEnvelopeDecay_arithmeticPower
+#print axioms PaperIII.slopeEnvelopeDecay_arithmeticPower
+#check PaperIII.slopeEnvelopeDecay_arithmeticLogPower
+#print axioms PaperIII.slopeEnvelopeDecay_arithmeticLogPower
+#check PaperIII.ca_arithmetic_face_locality
+#print axioms PaperIII.ca_arithmetic_face_locality
+#check PaperIII.robin_deficit_ge_chord_of_adjacent_contacts
+#print axioms PaperIII.robin_deficit_ge_chord_of_adjacent_contacts
+#check PaperIII.robin_support_deficit_slope_bounds
+#print axioms PaperIII.robin_support_deficit_slope_bounds
+#check PaperIII.robin_gap_bound_of_normalized_midpoints
+#print axioms PaperIII.robin_gap_bound_of_normalized_midpoints
+#check PaperIII.higherCriticalPairs_sharp_card_bound
+#print axioms PaperIII.higherCriticalPairs_sharp_card_bound
+#check PaperIII.ca_exceptional_edges_sharp_bound
+#print axioms PaperIII.ca_exceptional_edges_sharp_bound

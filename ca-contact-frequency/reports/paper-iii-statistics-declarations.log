@@ -1,0 +1,49 @@
+PaperIII.borelReal_eq_stirling {δ : ℝ} (hδ : 0 < δ) (n : ℕ) :
+  borelReal δ n =
+    Real.exp (-↑(n + 1) * PaperIII.borelRate δ) / (δ * ↑(n + 1) * √(2 * ↑(n + 1)) * Stirling.stirlingSeq (n + 1))
+'PaperIII.borelReal_eq_stirling' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.borel_stirling_equivalent {δ : ℝ} (hδ : 0 < δ) : borelReal δ ~[atTop] PaperIII.borelStirlingProfile δ
+'PaperIII.borel_stirling_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.borelReal_near_critical_bound {δ : ℝ} (hδ : 1 / 2 ≤ δ) (n : ℕ) :
+  borelReal δ n ≤ 2 / √(2 * Real.pi) * ↑(n + 1) ^ (-(3 / 2))
+'PaperIII.borelReal_near_critical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.borel_contact_rooted_converges {g : ℕ → ℝ} {M : ℝ} (hM : 0 ≤ M) (hg : ∀ (n : ℕ), |g n| ≤ M) :
+  Tendsto (fun δ => ∑' (n : ℕ), g (n + 1) * borelReal δ n) (𝓝[<] 1) (𝓝 (∑' (n : ℕ), g (n + 1) * borelReal 1 n))
+'PaperIII.borel_contact_rooted_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.borelRate_near_critical {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1) :
+  0 ≤ PaperIII.borelRate (1 - ε) - ε ^ 2 / 2 ∧ PaperIII.borelRate (1 - ε) - ε ^ 2 / 2 ≤ ε ^ 3 / (1 - ε)
+'PaperIII.borelRate_near_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.critical_borel_normalized : ∑' (n : ℕ), borelReal 1 n = 1
+'PaperIII.critical_borel_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.transitionBorelReal : ℝ → ℕ → ℝ :=
+fun ε n => ε * (borelReal (1 - ε) n * ↑(n + 1))
+'PaperIII.transitionBorelReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.transitionBorelReal_normalized {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1) :
+  ∑' (n : ℕ), PaperIII.transitionBorelReal ε n = 1
+'PaperIII.transitionBorelReal_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.contact_rooted_scaled_tail {ε a : ℝ} (hε : 0 < ε) (hε' : ε < 1) (ha : 0 < a) :
+  (∑' (n : ℕ), if a ≤ ε ^ 2 * ↑(n + 1) then borelMass (1 - ε) n else 0) ≤ ENNReal.ofReal (ε / a)
+'PaperIII.contact_rooted_scaled_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.transition_borel_local_limit.{u_1} {ι : Type u_1} {l : Filter ι} {ε : ι → ℝ} {n : ι → ℕ}
+  (hε : Tendsto ε l (𝓝[>] 0)) (hn : Tendsto n l atTop) {x : ℝ} (hx : 0 < x)
+  (hxlim : Tendsto (fun j => ε j ^ 2 * ↑(n j + 1)) l (𝓝 x)) :
+  Tendsto (fun j => PaperIII.transitionBorelReal (ε j) (n j) / ε j ^ 2) l (𝓝 (Real.exp (-x / 2) / √(2 * Real.pi * x)))
+'PaperIII.transition_borel_local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.critical_density_window_bound {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y) (Q N : ℕ) {Δ : ℝ}
+  (hΔ :
+    |prefixMean (CAFrequency.indicator fun i => 0 ≤ PaperIII.windowSignedMargin x y Q i) N -
+          PaperIII.windowModelContactFrequency 1 Q| ≤
+      Δ) :
+  PaperIII.density x y N ≤ PaperIII.windowModelContactFrequency 1 Q + Δ
+'PaperIII.critical_density_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.critical_density_window_rate {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
+  (h : PaperIII.VysotskyCriticalPersistence) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ᶠ (Q : ℕ) in atTop,
+        ∀ (N : ℕ) {Δ : ℝ},
+          |prefixMean (CAFrequency.indicator fun i => 0 ≤ PaperIII.windowSignedMargin x y Q i) N -
+                  PaperIII.windowModelContactFrequency 1 Q| ≤
+              Δ →
+            PaperIII.density x y N ≤ C * ↑(Q + 1) ^ (-(1 / 2)) + Δ
+'PaperIII.critical_density_window_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

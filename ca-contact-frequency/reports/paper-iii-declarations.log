@@ -392,6 +392,12 @@ PaperIII.ca_record_of_positive_intercept_parameter {a : ℕ → ℕ} {k i : ℕ}
   (hle : ∀ (j : ℕ), CAFrequency.caY k a j ≤ A * PaperIII.abscissa (PaperIII.robinPower k) a j - B)
   (he : CAFrequency.caY k a i = A * PaperIII.abscissa (PaperIII.robinPower k) a i - B) : PaperIII.StrictCATailRecord a i
 'PaperIII.ca_record_of_positive_intercept_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_record_iff_earliest_of_zero_intercept {a : ℕ → ℕ} {k i : ℕ} {A : ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hk : 0 < k) (hle : ∀ (j : ℕ), CAFrequency.caY k a j ≤ A * PaperIII.abscissa (PaperIII.robinPower k) a j)
+  (he : CAFrequency.caY k a i = A * PaperIII.abscissa (PaperIII.robinPower k) a i) :
+  (∀ (j : ℕ), PaperIII.robinRatio (a j) ≤ PaperIII.robinRatio (a i)) ∧
+    (PaperIII.StrictCATailRecord a i ↔ ∀ (j : ℕ), PaperIII.robinRatio (a j) = PaperIII.robinRatio (a i) → i ≤ j)
+'PaperIII.ca_record_iff_earliest_of_zero_intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
 PaperIII.eventually_max_preserving_XA {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k : ℕ} (ha : CAFrequency.CATailEnumeration a)
   (hz : CAFrequency.SharedThresholdCoordinates a z) (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k)
   (hRobin : PaperIII.StrictRobinOnTail a γ) (hdeficit : PaperIII.CARobinDeficitLimit a γ k)
@@ -521,3 +527,91 @@ PaperIII.ca_log_slope_quantitative_of_rh_inputs {a : ℕ → ℕ} {z : ℕ → �
               PaperIII.logSlopeEnvelope f k γ (Real.log (z i))| ≤
           C * PaperIII.rhCAError (Real.log (z i))
 'PaperIII.ca_log_slope_quantitative_of_rh_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_unique_endpoints_face_discrepancy {a c : ℕ → ℕ} {z : ℕ → ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hc : StrictMono c)
+  (hu : ∀ (j : ℕ), ∃ ε, FixedLevelFaithful.UniqueCAMax ε (a (c j))) (j : ℕ) :
+  CAFrequency.caPrimeJumpSize a c j ≤ CAFrequency.caContactSpacing c j ∧
+    CAFrequency.caContactSpacing c j - CAFrequency.caPrimeJumpSize a c j ≤ CAFrequency.caFaceExceptionalCount a c j
+'PaperIII.ca_unique_endpoints_face_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_cumulative_exceptional_faces_small {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {B : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B) (hsc : CAFrequency.CAThresholdScales a z γ) (hc : StrictMono c) :
+  Filter.Tendsto (fun J => (∑ j ∈ Finset.range J, ↑(CAFrequency.caFaceExceptionalCount a c j)) / ↑(c J)) Filter.atTop
+    (nhds 0)
+'PaperIII.ca_cumulative_exceptional_faces_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.density_le_window {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y) (R n : ℕ) {p : ℕ → Prop}
+  (hp : ∀ (i : ℕ), p i → PaperIII.contact x y i) :
+  CAFrequency.prefixMean (CAFrequency.indicator p) n ≤
+    CAFrequency.prefixMean (CAFrequency.indicator fun i => 0 ≤ PaperIII.windowSignedMargin x y R i) n
+'PaperIII.density_le_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.margin_eq_fitted_logSlope_drop {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y) {c : ℕ → ℕ}
+  (hc : StrictMono c) (h0 : c 0 = 0) (hface : ∀ (j : ℕ), CAFrequency.AdjacentContacts x y (c j) (c (j + 1))) (i : ℕ) :
+  PaperIII.margin x y (i + 1) =
+    (↑i + 2) *
+      (Real.log (CAFrequency.fittedSlope x y c hc h0 i) - Real.log (CAFrequency.fittedSlope x y c hc h0 (i + 1)))
+'PaperIII.margin_eq_fitted_logSlope_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.sum_margin_eq_fitted_logSlope {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y) {c : ℕ → ℕ}
+  (hc : StrictMono c) (h0 : c 0 = 0) (hface : ∀ (j : ℕ), CAFrequency.AdjacentContacts x y (c j) (c (j + 1))) (N : ℕ) :
+  have b := fun i => Real.log (CAFrequency.fittedSlope x y c hc h0 i);
+  ∑ i ∈ Finset.range (N + 1), PaperIII.margin x y i = ∑ i ∈ Finset.range N, b i + b 0 - (↑N + 1) * b N
+'PaperIII.sum_margin_eq_fitted_logSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.slopeEnvelopeDecay_arithmeticPower {a β u : ℝ} (ha : 0 < a) (hβ : 0 < β) (k : ℕ)
+  (ht : PaperIII.start < Real.exp u) :
+  PaperIII.slopeEnvelopeDecay (PaperIII.arithmeticPower a β) k u = a * β * u ^ (β - 1) + (β - ↑k) / u
+'PaperIII.slopeEnvelopeDecay_arithmeticPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.slopeEnvelopeDecay_arithmeticLogPower {a η u : ℝ} (ha : 0 < a) (hη : 0 < η) (k : ℕ)
+  (ht : PaperIII.start < Real.exp u) :
+  PaperIII.slopeEnvelopeDecay (PaperIII.arithmeticLogPower a η) k u =
+    (a * η * Real.log u ^ (η - 1) + (η - 1) / Real.log u - ↑k) / u
+'PaperIII.slopeEnvelopeDecay_arithmeticLogPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_face_locality {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k : ℕ} {f E : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k)
+  (hfamily :
+    (∃ b β, 0 < b ∧ 0 < β ∧ β < 1 ∧ f = PaperIII.arithmeticPower b β) ∨
+      ∃ b η, 0 < b ∧ 1 < η ∧ f = PaperIII.arithmeticLogPower b η)
+  (hrate : (∃ c, 0 < c ∧ E = PaperIII.unconditionalCAError c) ∨ E = PaperIII.rhCAError)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ E) :
+  (∃ C,
+      0 ≤ C ∧
+        ∀ᶠ (l : ℕ) in Filter.atTop,
+          ∀ (v : ℕ),
+            CAFrequency.AdjacentContacts (PaperIII.abscissa f a) (CAFrequency.caY k a) l v →
+              Real.log (z (v - 1)) - Real.log (z l) ≤
+                C * E (Real.log (z l)) / PaperIII.slopeEnvelopeDecay f k (Real.log (z l))) ∧
+    ∀ ε > 0,
+      ∀ᶠ (l : ℕ) in Filter.atTop,
+        ∀ (v : ℕ),
+          CAFrequency.AdjacentContacts (PaperIII.abscissa f a) (CAFrequency.caY k a) l v → z (v - 1) / z l ≤ 1 + ε
+'PaperIII.ca_arithmetic_face_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.robin_deficit_ge_chord_of_adjacent_contacts {a : ℕ → ℕ} (ha : CAFrequency.CATailEnumeration a) {k : ℕ}
+  (hk : 0 < k) (γ : ℝ) {l r : ℕ}
+  (hface : CAFrequency.AdjacentContacts (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) l r)
+  (m : ℕ) :
+  have x := PaperIII.abscissa (PaperIII.robinPower k) a;
+  have θ := (x m - x l) / (x r - x l);
+  (1 - θ) * PaperIII.robinDeficit k γ a l + θ * PaperIII.robinDeficit k γ a r ≤ PaperIII.robinDeficit k γ a m
+'PaperIII.robin_deficit_ge_chord_of_adjacent_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.robin_support_deficit_slope_bounds {a : ℕ → ℕ} (ha : CAFrequency.CATailEnumeration a) {k : ℕ} (hk : 0 < k)
+  (γ : ℝ) {s : ℝ} {l m r : ℕ} (hl : l < m) (hr : m < r)
+  (hs : CAFrequency.Supports (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) m s) :
+  have x := PaperIII.abscissa (PaperIII.robinPower k) a;
+  (PaperIII.robinDeficit k γ a m - PaperIII.robinDeficit k γ a r) / (x r - x m) ≤ s - Real.exp γ ^ k ∧
+    s - Real.exp γ ^ k ≤ (PaperIII.robinDeficit k γ a l - PaperIII.robinDeficit k γ a m) / (x m - x l)
+'PaperIII.robin_support_deficit_slope_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.robin_gap_bound_of_normalized_midpoints.{u_1} {ι : Type u_1} {l : Filter ι} [l.NeBot] {r θ M e : ι → ℝ}
+  {R c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : c₁ ≤ c₂) (hR : 0 ≤ R) (hr : Filter.Tendsto r l (nhds R))
+  (hθ : Filter.Tendsto θ l (nhds (1 / 2))) (hM : Filter.Tendsto M l (nhds (R / 2))) (he : Filter.Tendsto e l (nhds 0))
+  (h :
+    ∀ᶠ (i : ι) in l,
+      (1 - θ i) * (c₁ - e i) + θ i * ((c₁ - e i) * Real.exp (-r i / 2)) ≤ (c₂ + e i) * Real.exp (-M i / 2)) :
+  R ≤ 4 * Real.arcosh (c₂ / c₁)
+'PaperIII.robin_gap_bound_of_normalized_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.higherCriticalPairs_sharp_card_bound (hpnt : CAFrequency.PrimeCountingAsymptotic) :
+  ∀ᶠ (x : ℝ) in Filter.atTop, ↑(FixedLevelFaithful.higherCriticalPairs x).card ≤ 12 * √x / Real.log x
+'PaperIII.higherCriticalPairs_sharp_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_exceptional_edges_sharp_bound {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {B : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeCountingAsymptotic) :
+  ∀ᶠ (N : ℕ) in Filter.atTop, ↑(CAFrequency.exceptionalCAEdges a N).card ≤ 12 * ↑B * √(z N) / Real.log (z N)
+'PaperIII.ca_exceptional_edges_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

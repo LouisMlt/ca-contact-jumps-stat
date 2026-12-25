@@ -13,3 +13,6 @@ import PaperIII.XARecords
 import PaperIII.ShortJumps
 import PaperIII.WindowModel
 import PaperIII.QuantitativeEnvelope
+import PaperIII.QuantitativeFaces
+import PaperIII.RobinQuantitative
+import PaperIII.SharpThresholdCount

@@ -77,6 +77,9 @@ replay_library() {
   run_audit audit/PaperIIIModel.lean reports/paper-iii-model-declarations.log \
     -o .lake/build/lib/lean/audit/PaperIIIModel.olean
   lake env "$toolchain_bin/leanchecker" -v audit.PaperIIIModel 2>&1 | tee "$log_dir/paper-iii-model-kernel-replay.log"
+  run_audit audit/PaperIIIStatistics.lean reports/paper-iii-statistics-declarations.log \
+    -o .lake/build/lib/lean/audit/PaperIIIStatistics.olean
+  lake env "$toolchain_bin/leanchecker" -v audit.PaperIIIStatistics 2>&1 | tee "$log_dir/paper-iii-statistics-kernel-replay.log"
 )
 python3 scripts/verification_dependencies.py | tee "$log_dir/final-dependency-pins.log"
 git diff --exit-code HEAD -- '*.lean' '**/lean-toolchain' '**/lake-manifest.json' '**/lakefile.toml'

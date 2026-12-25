@@ -212,7 +212,7 @@ private theorem tendsto_div_log_atTop : Tendsto (fun x : ℝ => x/Real.log x) at
   refine H.inv_tendsto_nhdsGT_zero.congr (fun _ => ?_)
   exact inv_div _ _
 
-private theorem real_prime_counting_asymptotic (hpnt : PrimeCountingAsymptotic) :
+theorem real_prime_counting_asymptotic (hpnt : PrimeCountingAsymptotic) :
     Tendsto (fun x : ℝ => ((primesAtMost ⌊x⌋₊).card : ℝ)/(x/Real.log x)) atTop (𝓝 1) := by
   have hfloor : Tendsto (fun x : ℝ => (⌊x⌋₊ : ℝ)/x) atTop (𝓝 1) := tendsto_nat_floor_div_atTop
   have hlog := (Real.continuousAt_log one_ne_zero).tendsto.comp hfloor
@@ -343,6 +343,28 @@ theorem ca_late_bounded_jump_spacing {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : �
     unfold omega Nat.primeFactors
     exact List.toFinset_card_of_nodup hsq.nodup_primeFactorsList
   exact ⟨hsq,he.symm ▸ hlen⟩
+
+theorem ca_unique_endpoints_face_discrepancy {a c : ℕ → ℕ} {z : ℕ → ℝ}
+    (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z)
+    (hc : StrictMono c) (hu : ∀ j, ∃ ε, UniqueCAMax ε (a (c j))) (j : ℕ) :
+    caPrimeJumpSize a c j ≤ caContactSpacing c j ∧
+      caContactSpacing c j-caPrimeJumpSize a c j ≤ caFaceExceptionalCount a c j := by
+  have hj := hc (Nat.lt_succ_self j)
+  have h₁ := ca_omega_quotient_le_spacing ha hz hj (hu j) (hu (j+1))
+  have h₂ := ca_spacing_sub_exceptional_le_omega_quotient ha hz hj (hu j) (hu (j+1))
+  change caPrimeJumpSize a c j ≤ caContactSpacing c j at h₁
+  change caContactSpacing c j-caFaceExceptionalCount a c j ≤ caPrimeJumpSize a c j at h₂
+  exact ⟨h₁,by omega⟩
+
+theorem ca_cumulative_exceptional_faces_small {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {B : ℕ}
+    (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z)
+    (hB : ClassicalCAMaxMultiplicityBound B) (hsc : CAThresholdScales a z γ) (hc : StrictMono c) :
+    Tendsto (fun J : ℕ => (∑ j ∈ Finset.range J, (caFaceExceptionalCount a c j : ℝ))/(c J : ℝ))
+      atTop (𝓝 0) := by
+  refine (tendsto_const_nhds (x := (0 : ℝ))).squeeze
+    ((exceptionalCAEdges_density_zero ha hz hB hsc).comp hc.tendsto_atTop) (fun J => ?_)
+    (fun J => div_le_div_of_nonneg_right (ca_cumulative_face_exceptional_count hc J) (Nat.cast_nonneg _))
+  positivity
 
 end
 end PaperIII

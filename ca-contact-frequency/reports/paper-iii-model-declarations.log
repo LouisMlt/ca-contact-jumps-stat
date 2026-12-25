@@ -26,3 +26,10 @@ PaperIII.ca_density_zero_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ}
   (hp : ∀ (i : ℕ), p i → PaperIII.contact (PaperIII.abscissa f a) (caY k a) i) :
   Tendsto (prefixMean (CAFrequency.indicator p)) atTop (𝓝 0)
 'PaperIII.ca_density_zero_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_completed_faces_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k B : ℕ} {f : ℝ → ℝ} {p : ℕ → Prop}
+  (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z) (hsc : CAThresholdScales a z γ)
+  (hB : ClassicalCAMaxMultiplicityBound B) (hpnt : PrimeRankAsymptotic) (hPG : PrimeGapProductHypothesis) (hk : 0 < k)
+  (hf : PaperIII.Regular f) (hc : Tendsto (PaperIII.curvature f) atTop (𝓝 κ)) (hκ : 1 ≤ κ)
+  (hp : ∀ (i : ℕ), p i → PaperIII.contact (PaperIII.abscissa f a) (caY k a) i) (hcof : ∀ (N : ℕ), ∃ i > N, p i) :
+  PaperIII.LateCompletedFaceLimits a p
+'PaperIII.ca_completed_faces_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]

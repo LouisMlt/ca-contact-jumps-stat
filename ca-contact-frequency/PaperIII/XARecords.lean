@@ -145,6 +145,36 @@ theorem ca_record_of_positive_intercept_parameter {a : ℕ → ℕ} {k i : ℕ} 
   have hmin : 10080 ≤ a i := (by decide : 10080 ≤ 55440).trans (tail_state_allowed ha i).2
   exact H.not_ge (pow_le_pow_left₀ (robinRatio_pos hmin).le h k)
 
+/-- A zero-intercept support makes the point a global CA-tail maximizer.
+It is a strict tail record exactly when it is the first such maximizer. -/
+theorem ca_record_iff_earliest_of_zero_intercept {a : ℕ → ℕ} {k i : ℕ} {A : ℝ}
+    (ha : CATailEnumeration a) (hk : 0 < k)
+    (hle : ∀ j, caY k a j ≤ A*abscissa (robinPower k) a j)
+    (he : caY k a i = A*abscissa (robinPower k) a i) :
+    (∀ j, robinRatio (a j) ≤ robinRatio (a i)) ∧
+      (StrictCATailRecord a i ↔ ∀ j, robinRatio (a j) = robinRatio (a i) → i ≤ j) := by
+  let x := abscissa (robinPower k) a
+  let y := caY k a
+  have hx (j : ℕ) : 0 < x j := pow_pos (zero_lt_one.trans (log_gt_one_on_tail (time_ge ha j))) _
+  have hp (j : ℕ) : 0 < robinRatio (a j) :=
+    robinRatio_pos ((by decide : 10080 ≤ 55440).trans (tail_state_allowed ha j).2)
+  have hratio (j : ℕ) : robinRatio (a j)^k = y j/x j := by
+    unfold robinRatio x y caY Y abscissa robinPower time
+    rw [div_pow]
+  have hmax (j : ℕ) : robinRatio (a j) ≤ robinRatio (a i) := by
+    have H := (div_le_iff₀ (hx j)).mpr (hle j)
+    have HI := (div_eq_iff (hx i).ne').mpr he
+    by_contra! h
+    have hh := pow_lt_pow_left₀ h (hp i).le hk.ne'
+    rw [hratio,hratio,HI] at hh
+    exact hh.not_ge H
+  refine ⟨hmax,?_⟩
+  constructor
+  · intro h j hj
+    exact le_of_not_gt (fun hji => (h j hji).ne hj)
+  · intro h j hj
+    exact (hmax j).lt_of_ne (fun he' => hj.not_ge (h j he'))
+
 theorem ca_robin_ratio_tendsto {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
     (ha : CATailEnumeration a) (hsc : CAThresholdScales a z γ) :
     Tendsto (fun i => robinRatio (a i)) atTop (𝓝 (Real.exp γ)) := by
