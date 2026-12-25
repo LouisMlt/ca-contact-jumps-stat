@@ -25,7 +25,7 @@ theorem margin_eq_fitted_logSlope_drop {x y : ℕ → ℝ} (hx : StrictMono x) (
   push_cast
   ring
 
-private theorem sum_weighted_successive_drops (b : ℕ → ℝ) (N : ℕ) :
+theorem sum_weighted_successive_drops (b : ℕ → ℝ) (N : ℕ) :
     (∑ i ∈ Finset.range N, ((i : ℝ)+2)*(b i-b (i+1))) =
       (∑ i ∈ Finset.range N, b i)+b 0-((N : ℝ)+1)*b N := by
   induction N with

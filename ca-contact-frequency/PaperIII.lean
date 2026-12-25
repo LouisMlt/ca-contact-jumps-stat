@@ -19,3 +19,5 @@ import PaperIII.SharpThresholdCount
 import PaperIII.RHFaceLengths
 import PaperIII.FaceCounts
 import PaperIII.RobinDeficitScales
+import PaperIII.RobinTheoremFive
+import PaperIII.MarginEquivalent

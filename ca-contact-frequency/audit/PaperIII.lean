@@ -226,3 +226,27 @@ import PaperIII
 #print axioms PaperIII.ramanujanOrderCoefficient_tendsto_one
 #check PaperIII.robinDeficit_eq_order_one_mul
 #print axioms PaperIII.robinDeficit_eq_order_one_mul
+#print PaperIII.CARamanujanUniqueStateBounds
+#print axioms PaperIII.CARamanujanUniqueStateBounds
+#print PaperIII.ramanujanLowerConstant
+#print axioms PaperIII.ramanujanLowerConstant
+#print PaperIII.ramanujanUpperConstant
+#print axioms PaperIII.ramanujanUpperConstant
+#check PaperIII.ca_ramanujan_bounds_through_ties
+#print axioms PaperIII.ca_ramanujan_bounds_through_ties
+#check PaperIII.ca_robin_support_excess_bounds
+#print axioms PaperIII.ca_robin_support_excess_bounds
+#check PaperIII.ca_robin_adjacent_gap_bounded
+#print axioms PaperIII.ca_robin_adjacent_gap_bounded
+#check PaperIII.ca_max_preserving_gap_ramanujan
+#print axioms PaperIII.ca_max_preserving_gap_ramanujan
+#check PaperIII.ca_max_preserving_fitted_slope_ramanujan
+#print axioms PaperIII.ca_max_preserving_fitted_slope_ramanujan
+#check PaperIII.ca_max_preserving_mean_margin_ramanujan
+#print axioms PaperIII.ca_max_preserving_mean_margin_ramanujan
+#check PaperIII.ca_max_preserving_count_log_lower
+#print axioms PaperIII.ca_max_preserving_count_log_lower
+#check PaperIII.sum_margin_equivalent_of_sampled_profile
+#print axioms PaperIII.sum_margin_equivalent_of_sampled_profile
+#check PaperIII.fitted_envelope_relative_error
+#print axioms PaperIII.fitted_envelope_relative_error
