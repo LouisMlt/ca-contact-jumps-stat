@@ -250,3 +250,11 @@ import PaperIII
 #print axioms PaperIII.sum_margin_equivalent_of_sampled_profile
 #check PaperIII.fitted_envelope_relative_error
 #print axioms PaperIII.fitted_envelope_relative_error
+#check PaperIII.ca_mean_margin_equivalent_of_envelope
+#print axioms PaperIII.ca_mean_margin_equivalent_of_envelope
+#check PaperIII.ca_arithmetic_mean_margin_equivalent
+#print axioms PaperIII.ca_arithmetic_mean_margin_equivalent
+#check PaperIII.ca_arithmeticPower_mean_margin
+#print axioms PaperIII.ca_arithmeticPower_mean_margin
+#check PaperIII.ca_arithmeticLogPower_mean_margin
+#print axioms PaperIII.ca_arithmeticLogPower_mean_margin

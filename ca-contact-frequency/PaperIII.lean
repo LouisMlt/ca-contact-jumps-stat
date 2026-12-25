@@ -21,3 +21,4 @@ import PaperIII.FaceCounts
 import PaperIII.RobinDeficitScales
 import PaperIII.RobinTheoremFive
 import PaperIII.MarginEquivalent
+import PaperIII.SmoothMarginProfile

@@ -166,7 +166,7 @@ private theorem eventually_decay_summary {G d : ℝ → ℝ} (hG : MonotoneOn G 
     have hq : (0 : ℝ) ≤ G u/u := (div_pos hGu hu0).le
     linarith only [H,hq,(hb u hu).2,(hb v (hu.trans hv.1)).1]
 
-private theorem arithmeticPower_decay_ratio {a β : ℝ} (ha : 0 < a) (hβ : 0 < β) (k : ℕ) :
+theorem arithmeticPower_decay_ratio {a β : ℝ} (ha : 0 < a) (hβ : 0 < β) (k : ℕ) :
     Tendsto (fun u => slopeEnvelopeDecay (arithmeticPower a β) k u/((a*β*u^β)/u)) atTop (𝓝 1) := by
   have H := ((tendsto_rpow_atTop hβ).const_mul_atTop (mul_pos ha hβ)).const_div_atTop (β-(k : ℝ))
   have H := H.const_add (1 : ℝ)
@@ -178,7 +178,7 @@ private theorem arithmeticPower_decay_ratio {a β : ℝ} (ha : 0 < a) (hβ : 0 <
   rw [slopeEnvelopeDecay_arithmeticPower ha hβ k ht,Real.rpow_sub_one hu.ne']
   field_simp [hu.ne',ha.ne',hβ.ne',(Real.rpow_pos_of_pos hu β).ne']
 
-private theorem arithmeticLogPower_decay_ratio {a η : ℝ} (ha : 0 < a) (hη : 1 < η) (k : ℕ) :
+theorem arithmeticLogPower_decay_ratio {a η : ℝ} (ha : 0 < a) (hη : 1 < η) (k : ℕ) :
     Tendsto (fun u => slopeEnvelopeDecay (arithmeticLogPower a η) k u/
       ((a*η*(Real.log u)^(η-1))/u)) atTop (𝓝 1) := by
   have hη0 := zero_lt_one.trans hη

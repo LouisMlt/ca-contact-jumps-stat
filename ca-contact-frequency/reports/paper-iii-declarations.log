@@ -829,3 +829,46 @@ PaperIII.fitted_envelope_relative_error {x y U : ℕ → ℝ} {L d E : ℝ → �
   (hlocal : ∀ᶠ (l : ℕ) in Filter.atTop, ∀ (v : ℕ), CAFrequency.AdjacentContacts x y l v → U (v - 1) ≤ U l + 1) :
   (fun i => Real.log (CAFrequency.fittedSlope x y c hc h0 i) - L (U i)) =o[Filter.atTop] fun i => d (U i)
 'PaperIII.fitted_envelope_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_mean_margin_equivalent_of_envelope {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {x y : ℕ → ℝ} (hx : StrictMono x)
+  (hy : StrictMono y) (hsc : CAFrequency.CAThresholdScales a z γ) {c : ℕ → ℕ} (hc : StrictMono c) (h0 : c 0 = 0)
+  (hface : ∀ (j : ℕ), CAFrequency.AdjacentContacts x y (c j) (c (j + 1))) {L d G g : ℝ → ℝ} {T b : ℝ} (hb : 0 < b)
+  (hLower : ∀ u ≥ T, b / u ≤ G u) (hL : ∀ u ≥ T, HasDerivAt L (-d u) u) (hG : ∀ u > 1, 0 < G u)
+  (hD : ∀ u > 1, HasDerivAt (fun v => Real.log (G v)) (g u) u) (hg : Filter.Tendsto g Filter.atTop (nhds 0))
+  (hr : Filter.Tendsto (fun u => d u / G u) Filter.atTop (nhds 1))
+  (hfit :
+    (fun i => Real.log (CAFrequency.fittedSlope x y c hc h0 i) - L (Real.log (z i))) =o[Filter.atTop] fun i =>
+      d (Real.log (z i))) :
+  Asymptotics.IsEquivalent Filter.atTop (fun N => CAFrequency.prefixMean (PaperIII.margin x y) (N + 1)) fun N =>
+    d (Real.log (z (N - 1)))
+'PaperIII.ca_mean_margin_equivalent_of_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_mean_margin_equivalent {a : ℕ → ℕ} {z : ℕ → ℝ} {γ c₀ : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hc₀ : 0 < c₀)
+  (hfamily :
+    (∃ b β, 0 < b ∧ 0 < β ∧ β < 1 ∧ f = PaperIII.arithmeticPower b β) ∨
+      ∃ b η, 0 < b ∧ 1 < η ∧ f = PaperIII.arithmeticLogPower b η)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ (PaperIII.unconditionalCAError c₀)) :
+  Asymptotics.IsEquivalent Filter.atTop
+    (fun N => CAFrequency.prefixMean (PaperIII.margin (PaperIII.abscissa f a) (CAFrequency.caY k a)) N) fun N =>
+    PaperIII.slopeEnvelopeDecay f k (Real.log (z (N - 2)))
+'PaperIII.ca_arithmetic_mean_margin_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmeticPower_mean_margin {a : ℕ → ℕ} {z : ℕ → ℝ} {γ c₀ b β : ℝ} {k : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hc₀ : 0 < c₀) (hb : 0 < b) (hβ : 0 < β) (hβ' : β < 1)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ (PaperIII.unconditionalCAError c₀)) :
+  Asymptotics.IsEquivalent Filter.atTop
+    (fun N =>
+      CAFrequency.prefixMean
+        (PaperIII.margin (PaperIII.abscissa (PaperIII.arithmeticPower b β) a) (CAFrequency.caY k a)) N)
+    fun N => PaperIII.arithmeticPowerLeadingDecay b β (Real.log (z (N - 2)))
+'PaperIII.ca_arithmeticPower_mean_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmeticLogPower_mean_margin {a : ℕ → ℕ} {z : ℕ → ℝ} {γ c₀ b η : ℝ} {k : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hc₀ : 0 < c₀) (hb : 0 < b) (hη : 1 < η)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ (PaperIII.unconditionalCAError c₀)) :
+  Asymptotics.IsEquivalent Filter.atTop
+    (fun N =>
+      CAFrequency.prefixMean
+        (PaperIII.margin (PaperIII.abscissa (PaperIII.arithmeticLogPower b η) a) (CAFrequency.caY k a)) N)
+    fun N => PaperIII.arithmeticLogPowerLeadingDecay b η (Real.log (z (N - 2)))
+'PaperIII.ca_arithmeticLogPower_mean_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
