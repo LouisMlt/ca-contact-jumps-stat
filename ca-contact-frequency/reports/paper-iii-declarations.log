@@ -908,3 +908,31 @@ PaperIII.ca_arithmetic_RH_contact_count_lower_at_incoming_threshold {a : ℕ →
 'PaperIII.ca_arithmetic_RH_contact_count_lower_at_incoming_threshold' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PaperIII.logMertensProduct (x : ℝ) : ℝ
+'PaperIII.logMertensProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.QuantitativePrimeEndpoints (γ : ℝ) (error : ℝ → ℝ) : Prop
+'PaperIII.QuantitativePrimeEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_log_mertens_correction {n : ℕ} {x : ℝ} (hx : 4 ≤ x)
+  (hn : FixedLevelFaithful.GlobalCAMax (FixedLevelFaithful.firstCritical x) n) :
+  |Real.log (FixedLevelFaithful.rho n) - PaperIII.logMertensProduct x| ≤ 16 / √x
+'PaperIII.ca_log_mertens_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_quantitative_log_scales_of_prime_endpoints {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {error : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeCountingAsymptotic)
+  (hprime : PaperIII.QuantitativePrimeEndpoints γ error)
+  (herror : ∀ᶠ (x : ℝ) in Filter.atTop, (√x)⁻¹ ≤ error (Real.log x)) : PaperIII.CAQuantitativeLogScales a z γ error
+'PaperIII.ca_quantitative_log_scales_of_prime_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_unconditional_quantitative_log_scales_of_prime_endpoints {a : ℕ → ℕ} {z : ℕ → ℝ} {γ c : ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeCountingAsymptotic)
+  (hprime : PaperIII.QuantitativePrimeEndpoints γ (PaperIII.unconditionalCAError c)) :
+  PaperIII.CAQuantitativeLogScales a z γ (PaperIII.unconditionalCAError c)
+'PaperIII.ca_unconditional_quantitative_log_scales_of_prime_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PaperIII.ca_rh_quantitative_log_scales_of_prime_endpoints {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeCountingAsymptotic)
+  (hprime : PaperIII.QuantitativePrimeEndpoints γ PaperIII.rhCAError) :
+  PaperIII.CAQuantitativeLogScales a z γ PaperIII.rhCAError
+'PaperIII.ca_rh_quantitative_log_scales_of_prime_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]

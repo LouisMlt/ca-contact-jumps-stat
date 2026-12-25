@@ -18,21 +18,21 @@ private theorem prime_le_coordinate {n p : ℕ} {x : ℝ} (hx : 1 < x)
   rw [← firstCritical_nat] at h'
   exact le_of_not_gt (fun hl => (firstCritical_strictAnti hx hl).not_ge h')
 
-private theorem coordinate_le_missing_prime {n p : ℕ} {x : ℝ}
+theorem coordinate_le_missing_prime {n p : ℕ} {x : ℝ}
     (hn : GlobalCAMax (firstCritical x) n) (hp : p.Prime) (hd : ¬ p ∣ n) :
     x ≤ (p : ℝ) := by
   have h := ((globalCAMax_iff_exponent_boundaries hn.1 hn.2.1).mp hn p hp).1
   rw [Nat.factorization_eq_zero_of_not_dvd hd,zero_add,← firstCritical_nat] at h
   exact le_of_not_gt (fun hl => (firstCritical_strictAnti (by exact_mod_cast hp.one_lt) hl).not_ge h)
 
-private theorem primeFactors_subset_primesLE {n : ℕ} {x : ℝ} (hx : 1 < x)
+theorem primeFactors_subset_primesLE {n : ℕ} {x : ℝ} (hx : 1 < x)
     (hn : GlobalCAMax (firstCritical x) n) : n.primeFactors ⊆ Nat.primesLE ⌊x⌋₊ := by
   intro p hp
   obtain ⟨hp',hd,_⟩ := Nat.mem_primeFactors.mp hp
   exact Nat.mem_primesLE.mpr
     ⟨(Nat.le_floor_iff (by linarith)).mpr (prime_le_coordinate hx hn hp' hd),hp'⟩
 
-private theorem missing_primes_card_le_one {n : ℕ} {x : ℝ} (hx : 1 < x)
+theorem missing_primes_card_le_one {n : ℕ} {x : ℝ} (hx : 1 < x)
     (hn : GlobalCAMax (firstCritical x) n) :
     (Nat.primesLE ⌊x⌋₊ \ n.primeFactors).card ≤ 1 := by
   have H (p : ℕ) (hp : p ∈ Nat.primesLE ⌊x⌋₊ \ n.primeFactors) : (p : ℝ) = x := by

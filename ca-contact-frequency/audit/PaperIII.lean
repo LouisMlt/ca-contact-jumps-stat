@@ -264,3 +264,15 @@ import PaperIII
 #print axioms PaperIII.ca_arithmetic_families_cutoff_faces
 #check PaperIII.ca_arithmetic_RH_contact_count_lower_at_incoming_threshold
 #print axioms PaperIII.ca_arithmetic_RH_contact_count_lower_at_incoming_threshold
+#check PaperIII.logMertensProduct
+#print axioms PaperIII.logMertensProduct
+#check PaperIII.QuantitativePrimeEndpoints
+#print axioms PaperIII.QuantitativePrimeEndpoints
+#check PaperIII.ca_log_mertens_correction
+#print axioms PaperIII.ca_log_mertens_correction
+#check PaperIII.ca_quantitative_log_scales_of_prime_endpoints
+#print axioms PaperIII.ca_quantitative_log_scales_of_prime_endpoints
+#check PaperIII.ca_unconditional_quantitative_log_scales_of_prime_endpoints
+#print axioms PaperIII.ca_unconditional_quantitative_log_scales_of_prime_endpoints
+#check PaperIII.ca_rh_quantitative_log_scales_of_prime_endpoints
+#print axioms PaperIII.ca_rh_quantitative_log_scales_of_prime_endpoints
