@@ -1,0 +1,9 @@
+PaperIII.transitionBorelLaw_apply {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1) {G : Set ℝ} (hG : MeasurableSet G) :
+  ↑(PaperIII.transitionBorelLaw ε) G =
+    ∑' (n : ℕ), if ε ^ 2 * ↑(n + 1) ∈ G then ENNReal.ofReal (PaperIII.transitionBorelReal ε n) else 0
+'PaperIII.transitionBorelLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.chiSquaredOneLaw : ProbabilityMeasure ℝ :=
+⟨gammaMeasure (1 / 2) (1 / 2), PaperIII.chiSquaredOneLaw._proof_2⟩
+'PaperIII.chiSquaredOneLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.transition_borel_chiSquaredOne : Tendsto PaperIII.transitionBorelLaw (𝓝[>] 0) (𝓝 PaperIII.chiSquaredOneLaw)
+'PaperIII.transition_borel_chiSquaredOne' depends on axioms: [propext, Classical.choice, Quot.sound]

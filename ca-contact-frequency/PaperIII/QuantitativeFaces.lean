@@ -387,5 +387,59 @@ theorem ca_arithmetic_face_locality {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : �
   rw [Real.log_div (hp _).ne' (hp _).ne']
   exact hh.le
 
+
+private theorem eventually_decay_upper_compare {G d : ℝ → ℝ} {M : ℝ}
+    (hM : 0 < M) (hG : ∀ u ≥ 2, 0 < G u)
+    (hlim : Tendsto (fun u => d u/(G u/u)) atTop (𝓝 1))
+    (hdouble : ∀ u ≥ 2, ∀ v, u ≤ v → v ≤ 2*u → G v ≤ M*G u) :
+    ∀ᶠ u : ℝ in atTop, ∀ v, u ≤ v → v ≤ 2*u → d v ≤ 4*M*d u := by
+  obtain ⟨T,hT⟩ := eventually_atTop.mp (hlim.eventually (Ioo_mem_nhds
+    (by norm_num : (1/2 : ℝ) < 1) (by norm_num : (1 : ℝ) < 2)))
+  filter_upwards [eventually_ge_atTop T,eventually_ge_atTop (2 : ℝ)] with u hTu hu
+  intro v huv hv
+  have hp : 0 < u := by linarith
+  have hq := hp.trans_le huv
+  have hu' := hT u hTu
+  have hv' := hT v (hTu.trans huv)
+  have hlo := (lt_div_iff₀ (div_pos (hG u hu) hp)).mp hu'.1
+  have hhi := (div_lt_iff₀ (div_pos (hG v (hu.trans huv)) hq)).mp hv'.2
+  have hscale : G v/v ≤ M*(G u/u) := by
+    rw [← mul_div_assoc]
+    exact (div_le_div_of_nonneg_right (hdouble u hu v huv hv) hq.le).trans
+      (div_le_div_of_nonneg_left (mul_nonneg hM.le (hG u hu).le) hp huv)
+  have H := mul_le_mul_of_nonneg_left hscale (by norm_num : (0 : ℝ) ≤ 2)
+  have H' := mul_le_mul_of_nonneg_left hlo.le (show 0 ≤ 4*M by positivity)
+  linarith only [hhi,H,H']
+
+theorem arithmetic_envelope_decay_upper_compare {f : ℝ → ℝ} (k : ℕ)
+    (hfamily : (∃ b β : ℝ, 0 < b ∧ 0 < β ∧ β < 1 ∧ f = arithmeticPower b β) ∨
+      ∃ b η : ℝ, 0 < b ∧ 1 < η ∧ f = arithmeticLogPower b η) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ u : ℝ in atTop, ∀ v, u ≤ v → v ≤ 2*u →
+      slopeEnvelopeDecay f k v ≤ C*slopeEnvelopeDecay f k u := by
+  rcases hfamily with ⟨b,β,hb,hβ,_,rfl⟩ | ⟨b,η,hb,hη,rfl⟩
+  · have hM : 0 < (2 : ℝ)^β := Real.rpow_pos_of_pos (by norm_num) _
+    refine ⟨4*(2 : ℝ)^β,by positivity,eventually_decay_upper_compare hM (G := fun u => b*β*u^β)
+      (fun u hu => mul_pos (mul_pos hb hβ) (Real.rpow_pos_of_pos (by linarith) _))
+      (arithmeticPower_decay_ratio hb hβ k) ?_⟩
+    intro u hu v huv hv
+    have hu0 : 0 ≤ u := by linarith
+    have h := Real.rpow_le_rpow (hu0.trans huv) hv hβ.le
+    rw [Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) hu0] at h
+    linarith only [mul_le_mul_of_nonneg_left h (mul_pos hb hβ).le]
+  · have hη0 := zero_lt_one.trans hη
+    have hM : 0 < (2 : ℝ)^(η-1) := Real.rpow_pos_of_pos (by norm_num) _
+    refine ⟨4*(2 : ℝ)^(η-1),by positivity,eventually_decay_upper_compare hM
+      (G := fun u => b*η*(Real.log u)^(η-1))
+      (fun u hu => mul_pos (mul_pos hb hη0) (Real.rpow_pos_of_pos (Real.log_pos (by linarith)) _))
+      (arithmeticLogPower_decay_ratio hb hη k) ?_⟩
+    intro u hu v huv hv
+    have hL : Real.log v ≤ 2*Real.log u := by
+      have h := Real.log_le_log (by linarith) hv
+      rw [Real.log_mul (by norm_num) (by linarith)] at h
+      linarith only [h,Real.log_le_log (by norm_num : (0 : ℝ) < 2) hu]
+    have h := Real.rpow_le_rpow (Real.log_nonneg (by linarith)) hL (sub_nonneg.mpr hη.le)
+    rw [Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) (Real.log_nonneg (by linarith))] at h
+    linarith only [mul_le_mul_of_nonneg_left h (mul_pos hb hη0).le]
+
 end
 end PaperIII

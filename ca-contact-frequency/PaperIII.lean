@@ -16,3 +16,6 @@ import PaperIII.QuantitativeEnvelope
 import PaperIII.QuantitativeFaces
 import PaperIII.RobinQuantitative
 import PaperIII.SharpThresholdCount
+import PaperIII.RHFaceLengths
+import PaperIII.FaceCounts
+import PaperIII.RobinDeficitScales

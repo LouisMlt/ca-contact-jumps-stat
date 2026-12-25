@@ -615,3 +615,87 @@ PaperIII.ca_exceptional_edges_sharp_bound {a : ℕ → ℕ} {z : ℕ → ℝ} {�
   (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeCountingAsymptotic) :
   ∀ᶠ (N : ℕ) in Filter.atTop, ↑(CAFrequency.exceptionalCAEdges a N).card ≤ 12 * ↑B * √(z N) / Real.log (z N)
 'PaperIII.ca_exceptional_edges_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_index_count_comparison {a : ℕ → ℕ} {z : ℕ → ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (N : ℕ) :
+  N ≤ ⌊z N⌋₊.primeCounting + (CAFrequency.exceptionalCAEdges a N).card ∧
+    ⌊z N⌋₊.primeCounting ≤ N + (a 0).primeFactors.card + 1
+'PaperIII.ca_index_count_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_index_prime_count_sharp_error {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {B : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeCountingAsymptotic) :
+  ∀ᶠ (i : ℕ) in Filter.atTop,
+    |↑(i + 1) - ↑⌊z i⌋₊.primeCounting| ≤ 12 * ↑B * √(z i) / Real.log (z i) + ↑(a 0).primeFactors.card + 1
+'PaperIII.ca_index_prime_count_sharp_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_time_chebyshev_compare {n : ℕ} {x : ℝ} (hx : 2 ≤ x)
+  (hn : FixedLevelFaithful.GlobalCAMax (FixedLevelFaithful.firstCritical x) n) :
+  |Real.log ↑n - Chebyshev.theta x| ≤ ↑((FixedLevelFaithful.higherCriticalPairs x).card + 1) * Real.log x
+'PaperIII.ca_time_chebyshev_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_time_chebyshev_sharp_error {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeCountingAsymptotic) :
+  ∀ᶠ (i : ℕ) in Filter.atTop, |PaperIII.time a i - Chebyshev.theta (z i)| ≤ 13 * √(z i)
+'PaperIII.ca_time_chebyshev_sharp_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.RHPrimeCountingError : Prop :=
+∃ C,
+  0 ≤ C ∧ ∀ᶠ (x : ℝ) in Filter.atTop, |↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, (Real.log t)⁻¹| ≤ C * (√x * Real.log x)
+'PaperIII.RHPrimeCountingError' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_RH_face_length {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k B : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hpnt : CAFrequency.PrimeCountingAsymptotic) (hk : 0 < k)
+  (hfamily :
+    (∃ b β, 0 < b ∧ 0 < β ∧ β < 1 ∧ f = PaperIII.arithmeticPower b β) ∨
+      ∃ b η, 0 < b ∧ 1 < η ∧ f = PaperIII.arithmeticLogPower b η)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ PaperIII.rhCAError) (hcount : PaperIII.RHPrimeCountingError) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ᶠ (l : ℕ) in Filter.atTop,
+        ∀ (v : ℕ),
+          CAFrequency.AdjacentContacts (PaperIII.abscissa f a) (CAFrequency.caY k a) l v →
+            ↑(v - l) ≤ C * (√(z l) * Real.log (z l)) / PaperIII.slopeEnvelopeDecay f k (Real.log (z l))
+'PaperIII.ca_arithmetic_RH_face_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.exists_complete_face_enumeration {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y)
+  (hcof : ∀ (N : ℕ), ∃ i > N, PaperIII.contact x y i) :
+  ∃ c,
+    StrictMono c ∧
+      c 0 = 0 ∧
+        (∀ (j : ℕ), CAFrequency.AdjacentContacts x y (c j) (c (j + 1))) ∧
+          ∀ (i : ℕ), CAFrequency.IsContact x y i ↔ ∃ j, c j = i
+'PaperIII.exists_complete_face_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.fullContactCount : (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℕ :=
+fun x y N => (Finset.filter (PaperIII.contact x y) (Finset.range N)).card
+'PaperIII.fullContactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_arithmetic_RH_contact_count_lower {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k B : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hpnt : CAFrequency.PrimeCountingAsymptotic) (hk : 0 < k)
+  (hfamily :
+    (∃ b β, 0 < b ∧ 0 < β ∧ β < 1 ∧ f = PaperIII.arithmeticPower b β) ∨
+      ∃ b η, 0 < b ∧ 1 < η ∧ f = PaperIII.arithmeticLogPower b η)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ PaperIII.rhCAError) (hcount : PaperIII.RHPrimeCountingError) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        c * (√(z N) * PaperIII.slopeEnvelopeDecay f k (Real.log (z N)) / Real.log (z N) ^ 2) ≤
+          ↑(PaperIII.fullContactCount (PaperIII.abscissa f a) (CAFrequency.caY k a) N)
+'PaperIII.ca_arithmetic_RH_contact_count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.robinLogTime_step_tendsto_zero {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hsc : CAFrequency.CAThresholdScales a z γ) :
+  Filter.Tendsto (fun i => PaperIII.robinLogTime a (i + 1) - PaperIII.robinLogTime a i) Filter.atTop (nhds 0)
+'PaperIII.robinLogTime_step_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_robin_mesh_sampling {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hsc : CAFrequency.CAThresholdScales a z γ) :
+  ∃ j,
+    Filter.Tendsto j Filter.atTop Filter.atTop ∧
+      Filter.Tendsto (fun x => PaperIII.robinLogTime a (j x) - x) Filter.atTop (nhds 0)
+'PaperIII.ca_robin_mesh_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ramanujanOrderCoefficient_tendsto_one {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) :
+  Filter.Tendsto (PaperIII.ramanujanOrderCoefficient a γ k) Filter.atTop (nhds 1)
+'PaperIII.ramanujanOrderCoefficient_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.robinDeficit_eq_order_one_mul {a : ℕ → ℕ} (ha : CAFrequency.CATailEnumeration a) (γ : ℝ) {k : ℕ} (hk : 0 < k)
+  (i : ℕ) :
+  PaperIII.robinDeficit k γ a i =
+    (Real.exp γ * PaperIII.robinLogTime a i - FixedLevelFaithful.rho (a i)) *
+        (↑k * Real.exp γ ^ (k - 1) * PaperIII.robinLogTime a i ^ (k - 1)) *
+      PaperIII.ramanujanOrderCoefficient a γ k i
+'PaperIII.robinDeficit_eq_order_one_mul' depends on axioms: [propext, Classical.choice, Quot.sound]

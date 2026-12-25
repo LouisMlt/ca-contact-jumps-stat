@@ -200,3 +200,29 @@ import PaperIII
 #print axioms PaperIII.higherCriticalPairs_sharp_card_bound
 #check PaperIII.ca_exceptional_edges_sharp_bound
 #print axioms PaperIII.ca_exceptional_edges_sharp_bound
+#check PaperIII.ca_index_count_comparison
+#print axioms PaperIII.ca_index_count_comparison
+#check PaperIII.ca_index_prime_count_sharp_error
+#print axioms PaperIII.ca_index_prime_count_sharp_error
+#check PaperIII.ca_time_chebyshev_compare
+#print axioms PaperIII.ca_time_chebyshev_compare
+#check PaperIII.ca_time_chebyshev_sharp_error
+#print axioms PaperIII.ca_time_chebyshev_sharp_error
+#print PaperIII.RHPrimeCountingError
+#print axioms PaperIII.RHPrimeCountingError
+#check PaperIII.ca_arithmetic_RH_face_length
+#print axioms PaperIII.ca_arithmetic_RH_face_length
+#check PaperIII.exists_complete_face_enumeration
+#print axioms PaperIII.exists_complete_face_enumeration
+#print PaperIII.fullContactCount
+#print axioms PaperIII.fullContactCount
+#check PaperIII.ca_arithmetic_RH_contact_count_lower
+#print axioms PaperIII.ca_arithmetic_RH_contact_count_lower
+#check PaperIII.robinLogTime_step_tendsto_zero
+#print axioms PaperIII.robinLogTime_step_tendsto_zero
+#check PaperIII.ca_robin_mesh_sampling
+#print axioms PaperIII.ca_robin_mesh_sampling
+#check PaperIII.ramanujanOrderCoefficient_tendsto_one
+#print axioms PaperIII.ramanujanOrderCoefficient_tendsto_one
+#check PaperIII.robinDeficit_eq_order_one_mul
+#print axioms PaperIII.robinDeficit_eq_order_one_mul
