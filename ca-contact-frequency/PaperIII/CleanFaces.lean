@@ -89,7 +89,7 @@ theorem tendsto_clean_width_ratio {ι : Type*} {l : Filter ι}
   filter_upwards [((time_top ha).comp hu).eventually_gt_atTop start] with i hi
   exact div_div_div_cancel_right₀ (mul_pos (hf.pos _ hi) (Real.log_pos (hz.2.1 _))).ne' _ _
 
-private theorem tendsto_scale {ι : Type*} {l : Filter ι} {u : ι → ℕ}
+theorem tendsto_scaled_vertex_weight {ι : Type*} {l : Filter ι} {u : ι → ℕ}
     {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} (hz : SharedThresholdCoordinates a z)
     (hsc : CAThresholdScales a z γ) (hu : Tendsto u l atTop) (m : ℕ) :
     Tendsto (fun i => ((u i+m : ℕ) + 1 : ℝ) * (Real.log (z (u i)) / z (u i))) l (𝓝 1) := by
@@ -181,7 +181,7 @@ theorem tendsto_clean_face_margin {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ K :
   rw [faceAffine_eq_gapProfile_means hm hn]
   exact tendsto_margin_of_adjacent_log_edges hx hy hm hn u hw
     (Eventually.of_forall fun _ => hS _) hh (Eventually.of_forall hpos)
-    (tendsto_scale hz hsc hu m)
+    (tendsto_scaled_vertex_weight hz hsc hu m)
     (fun j hj => tendsto_clean_width_normalized ha hz hsc hf hc hu j
       (Eventually.of_forall fun i => by
         obtain ⟨p,hp⟩ := hclean i j hj

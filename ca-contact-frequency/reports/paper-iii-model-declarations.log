@@ -1,0 +1,28 @@
+def PaperIII.integratedSurvivalArea : {Q : ℕ} → ℝ → ℝ → Chart Q → ℕ → ℝ :=
+fun {Q} δ e u t => ↑t * (e - δ) - finitePath δ u t
+'PaperIII.integratedSurvivalArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.survivalProbability : ℝ → ℕ → ℝ :=
+fun δ Q => (((expMeasure 1).prod (iidExp Q)) (PaperIII.survivalEvent δ Q)).toReal
+'PaperIII.survivalProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.window_contact_eq_exp_mul_survival_sq (δ : ℝ) (hδ : 0 ≤ δ) (Q : ℕ) :
+  PaperIII.windowModelContactFrequency δ Q = Real.exp δ * PaperIII.survivalProbability δ Q ^ 2
+'PaperIII.window_contact_eq_exp_mul_survival_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.VysotskyCriticalPersistence : Prop :=
+∃ C, 0 < C ∧ PaperIII.survivalProbability 1 ~[atTop] fun Q => C * ↑(Q + 1) ^ (-(1 / 4))
+'PaperIII.VysotskyCriticalPersistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.critical_window_contact_equivalent (h : PaperIII.VysotskyCriticalPersistence) :
+  ∃ C, 0 < C ∧ PaperIII.windowModelContactFrequency 1 ~[atTop] fun Q => Real.exp 1 * C ^ 2 * ↑(Q + 1) ^ (-(1 / 2))
+'PaperIII.critical_window_contact_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.windowModelContactFrequency_antitone {δ η : ℝ} (hδ : 0 ≤ δ) (h : δ ≤ η) (Q : ℕ) :
+  PaperIII.windowModelContactFrequency η Q ≤ PaperIII.windowModelContactFrequency δ Q
+'PaperIII.windowModelContactFrequency_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.window_model_contact_extinction {κ : ℝ} (hκ : 1 ≤ κ) :
+  Tendsto (PaperIII.windowModelContactFrequency κ) atTop (𝓝 0)
+'PaperIII.window_model_contact_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_density_zero_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k B : ℕ} {f : ℝ → ℝ} (ha : CATailEnumeration a)
+  (hz : SharedThresholdCoordinates a z) (hsc : CAThresholdScales a z γ) (hB : ClassicalCAMaxMultiplicityBound B)
+  (hpnt : PrimeRankAsymptotic) (hPG : PrimeGapProductHypothesis) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Tendsto (PaperIII.curvature f) atTop (𝓝 κ)) (hκ : 1 ≤ κ) {p : ℕ → Prop}
+  (hp : ∀ (i : ℕ), p i → PaperIII.contact (PaperIII.abscissa f a) (caY k a) i) :
+  Tendsto (prefixMean (CAFrequency.indicator p)) atTop (𝓝 0)
+'PaperIII.ca_density_zero_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]

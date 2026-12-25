@@ -144,3 +144,30 @@ import PaperIII
 #print axioms PaperIII.eventually_max_preserving_XA
 #check PaperIII.ca_max_preserving_XA_limits
 #print axioms PaperIII.ca_max_preserving_XA_limits
+
+#check PaperIII.criticalValue_succ_le_three_quarters
+#print axioms PaperIII.criticalValue_succ_le_three_quarters
+#check PaperIII.ca_late_bounded_jump_spacing
+#print axioms PaperIII.ca_late_bounded_jump_spacing
+#print PaperIII.windowSignedMargin
+#print axioms PaperIII.windowSignedMargin
+#check PaperIII.ca_window_margin_uniform
+#print axioms PaperIII.ca_window_margin_uniform
+#check PaperIII.ca_window_margin_weak_of_PG
+#print axioms PaperIII.ca_window_margin_weak_of_PG
+#check PaperIII.window_model_margin_atomless
+#print axioms PaperIII.window_model_margin_atomless
+#check PaperIII.ca_window_contact_frequency_of_PG
+#print axioms PaperIII.ca_window_contact_frequency_of_PG
+#check PaperIII.density_zero_of_window_limits
+#print axioms PaperIII.density_zero_of_window_limits
+#print PaperIII.CAQuantitativeLogScales
+#print axioms PaperIII.CAQuantitativeLogScales
+#check PaperIII.ca_general_slope_mean_value
+#print axioms PaperIII.ca_general_slope_mean_value
+#check PaperIII.logSlopeEnvelope_eq_log
+#print axioms PaperIII.logSlopeEnvelope_eq_log
+#check PaperIII.ca_log_slope_quantitative_unconditional
+#print axioms PaperIII.ca_log_slope_quantitative_unconditional
+#check PaperIII.ca_log_slope_quantitative_of_rh_inputs
+#print axioms PaperIII.ca_log_slope_quantitative_of_rh_inputs

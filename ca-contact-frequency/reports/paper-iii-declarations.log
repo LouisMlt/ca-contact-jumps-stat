@@ -413,3 +413,111 @@ PaperIII.ca_max_preserving_XA_limits {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : �
   Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator q)) Filter.atTop (nhds 0) ∧
     PaperIII.LateCompletedFaceLimits a q
 'PaperIII.ca_max_preserving_XA_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.criticalValue_succ_le_three_quarters {p b : ℕ} (hp : Nat.Prime p) (hb : 1 ≤ b) :
+  FixedLevelFaithful.criticalValue p (b + 1) ≤ 3 / 4 * FixedLevelFaithful.criticalValue p b
+'PaperIII.criticalValue_succ_le_three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_late_bounded_jump_spacing {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hsc : CAFrequency.CAThresholdScales a z γ)
+  (hB : CAFrequency.ClassicalCAMaxMultiplicityBound 4) (hpnt : CAFrequency.PrimeCountingAsymptotic) (M : ℕ) :
+  ∀ᶠ (u : ℕ) in Filter.atTop,
+    ∀ v > u,
+      (∃ ε, FixedLevelFaithful.UniqueCAMax ε (a u)) →
+        (∃ ε, FixedLevelFaithful.UniqueCAMax ε (a v)) →
+          FixedLevelFaithful.omega (a v / a u) ≤ M →
+            Squarefree (a v / a u) ∧ 2 * (v - u) ≤ 3 * FixedLevelFaithful.omega (a v / a u)
+'PaperIII.ca_late_bounded_jump_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.windowSignedMargin : (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun x y R i =>
+  (↑i + 1) * (Real.log (CAFrequency.localLeftSecantInf x y R i) - Real.log (CAFrequency.localRightSecantSup x y R i))
+'PaperIII.windowSignedMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_window_margin_uniform {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ K : ℝ} {k : ℕ} {f : ℝ → ℝ} (R : ℕ)
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (i : ℕ) in Filter.atTop,
+    CAFrequency.SimplePrimeRun a (2 * (R + 1)) i →
+      (∀ (j : Fin (CAFrequency.localGapCount R)),
+          CAFrequency.thresholdGapBlock z (CAFrequency.localGapCount R) i j ≤ K) →
+        |PaperIII.windowSignedMargin (PaperIII.abscissa f a) (CAFrequency.caY k a) R (i + (R + 1)) -
+              CAFrequency.unitWidthWindowMargin κ R (CAFrequency.thresholdGapBlock z (CAFrequency.localGapCount R) i)| ≤
+          ε
+'PaperIII.ca_window_margin_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_window_margin_weak_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k B : ℕ} {f : ℝ → ℝ} (R : ℕ)
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hpnt : CAFrequency.PrimeRankAsymptotic) (hPG : CAFrequency.PrimeGapProductHypothesis) (hk : 0 < k)
+  (hf : PaperIII.Regular f) (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) :
+  Filter.Tendsto
+    (CAFrequency.empiricalProbability (PaperIII.windowSignedMargin (PaperIII.abscissa f a) (CAFrequency.caY k a) R))
+    Filter.atTop
+    (nhds
+      ((CAFrequency.exponentialGapProduct (CAFrequency.localGapCount R)).map (CAFrequency.unitWidthWindowMargin κ R)))
+'PaperIII.ca_window_margin_weak_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.window_model_margin_atomless (κ : ℝ) (R : ℕ) (t : ℝ) : ↑(PaperIII.windowModelMarginLaw κ R) {t} = 0
+'PaperIII.window_model_margin_atomless' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_window_contact_frequency_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k B : ℕ} {f : ℝ → ℝ} (R : ℕ)
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hpnt : CAFrequency.PrimeRankAsymptotic) (hPG : CAFrequency.PrimeGapProductHypothesis) (hk : 0 < k)
+  (hf : PaperIII.Regular f) (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) :
+  Filter.Tendsto
+    (CAFrequency.prefixMean
+      (CAFrequency.indicator fun i =>
+        0 ≤ PaperIII.windowSignedMargin (PaperIII.abscissa f a) (CAFrequency.caY k a) R i))
+    Filter.atTop (nhds (PaperIII.windowModelContactFrequency κ R))
+'PaperIII.ca_window_contact_frequency_of_PG' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.density_zero_of_window_limits {x y : ℕ → ℝ} (hx : StrictMono x) (hy : StrictMono y) {d : ℕ → ℝ}
+  (hlocal :
+    ∀ (R : ℕ),
+      Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator fun i => 0 ≤ PaperIII.windowSignedMargin x y R i))
+        Filter.atTop (nhds (d R)))
+  (hd : Filter.Tendsto d Filter.atTop (nhds 0)) {p : ℕ → Prop} (hp : ∀ (i : ℕ), p i → PaperIII.contact x y i) :
+  Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator p)) Filter.atTop (nhds 0)
+'PaperIII.density_zero_of_window_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.CAQuantitativeLogScales : (ℕ → ℕ) → (ℕ → ℝ) → ℝ → (ℝ → ℝ) → Prop :=
+fun a z γ error =>
+  ∃ C,
+    0 ≤ C ∧
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        |Real.log (PaperIII.time a i) - Real.log (z i)| ≤ C * error (Real.log (z i)) ∧
+          |Real.log (FixedLevelFaithful.rho (a i)) - (γ + Real.log (Real.log (z i)))| ≤ C * error (Real.log (z i))
+'PaperIII.CAQuantitativeLogScales' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_general_slope_mean_value {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {f : ℝ → ℝ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hf : PaperIII.Regular f) (i : ℕ) :
+  ∃ v ∈ Set.Ioo (PaperIII.time a i) (PaperIII.time a (i + 1)),
+    CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) i =
+      ↑k * FixedLevelFaithful.firstCritical (z i) *
+          Real.exp
+            (↑k *
+              (Real.log (FixedLevelFaithful.rho (a i)) +
+                FixedLevelFaithful.firstCritical (z i) * (v - PaperIII.time a i))) /
+        deriv f v
+'PaperIII.ca_general_slope_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.logSlopeEnvelope_eq_log {f : ℝ → ℝ} {k : ℕ} {u : ℝ} (γ : ℝ) (hk : 0 < k) (hu : 0 < u) (hf : PaperIII.Regular f)
+  (ht : PaperIII.start < Real.exp u) :
+  PaperIII.logSlopeEnvelope f k γ u = Real.log (↑k * Real.exp γ ^ k * u ^ (k - 1) / deriv (fun v => f (Real.exp v)) u)
+'PaperIII.logSlopeEnvelope_eq_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_log_slope_quantitative_unconditional {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ c : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) (hc' : 0 < c)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ (PaperIII.unconditionalCAError c)) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        |Real.log (CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) i) -
+              PaperIII.logSlopeEnvelope f k γ (Real.log (z i))| ≤
+          C * PaperIII.unconditionalCAError c (Real.log (z i))
+'PaperIII.ca_log_slope_quantitative_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_log_slope_quantitative_of_rh_inputs {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hf : PaperIII.Regular f)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ))
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ PaperIII.rhCAError) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        |Real.log (CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) i) -
+              PaperIII.logSlopeEnvelope f k γ (Real.log (z i))| ≤
+          C * PaperIII.rhCAError (Real.log (z i))
+'PaperIII.ca_log_slope_quantitative_of_rh_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]

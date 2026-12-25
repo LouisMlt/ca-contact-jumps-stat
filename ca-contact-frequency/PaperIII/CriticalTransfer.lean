@@ -93,7 +93,7 @@ private theorem prefixMean_shift {g : ℕ → ℝ} {L : ℝ}
   field_simp [hN0, hNj]
   ring
 
-private theorem gap_window_tail_le {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
+theorem gap_window_tail_le {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ}
     (hz : SharedThresholdCoordinates a z) (hsc : CAThresholdScales a z γ) (r : ℕ)
     {K δ : ℝ} (hK : 0 < K) (hδ : 0 < δ) :
     ∀ᶠ N in atTop, prefixMean (indicator (fun u => ∃ j, K < thresholdGapBlock z r u j)) N ≤

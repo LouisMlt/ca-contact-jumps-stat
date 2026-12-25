@@ -10,3 +10,6 @@ import PaperIII.SlabWeakLimits
 import PaperIII.PositiveCurvature
 import PaperIII.ShiftSymmetry
 import PaperIII.XARecords
+import PaperIII.ShortJumps
+import PaperIII.WindowModel
+import PaperIII.QuantitativeEnvelope

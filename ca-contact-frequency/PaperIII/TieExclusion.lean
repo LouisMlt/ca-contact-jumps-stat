@@ -8,7 +8,7 @@ open scoped Topology
 namespace PaperIII
 noncomputable section
 
-private theorem unique_between_levels {a : ℕ → ℕ} {z : ℕ → ℝ}
+theorem unique_at_strict_threshold_increase {a : ℕ → ℕ} {z : ℕ → ℝ}
     (hz : SharedThresholdCoordinates a z) {i : ℕ}
     (h : z i < z (i+1)) : ∃ ε, UniqueCAMax ε (a (i+1)) := by
   let l := firstCritical (z i)
@@ -87,7 +87,7 @@ theorem contact_unique_of_concave_triple {a : ℕ → ℕ} {z : ℕ → ℝ} {k 
     change B * caY k a (i+2) ≤ B * (caY k a (i+1) + (f (t (i+2))-f (t (i+1)))*s) at hR
     nlinarith only [hbelow,hL,hR,h,congrArg (fun c => c*caY k a (i+1)) hAB,
       congrArg (fun c => c*f (t (i+1))*s) hAB]
-  · exact unique_between_levels hz hlt
+  · exact unique_at_strict_threshold_increase hz hlt
 
 theorem eventually_contact_unique {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} {f : ℝ → ℝ} {T : ℝ}
     (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z) (hk : 0 < k)
@@ -141,7 +141,7 @@ theorem unique_of_strictConcave_log_bound {a : ℕ → ℕ} {z : ℕ → ℝ} {i
         _ = R (i+1) := heq.symm
         _ = A*R i+B*R (i+2) := hRc.symm
         _ ≤ _ := add_le_add hL hU)) hJ
-  · exact unique_between_levels hz hlt
+  · exact unique_at_strict_threshold_increase hz hlt
 
 theorem ConcaveOn_ca_tail_of_curvature_pos {f : ℝ → ℝ} {κ : ℝ}
     (hf : Regular f) (hκ : 0 < κ) (hc : Tendsto (curvature f) atTop (𝓝 κ)) :

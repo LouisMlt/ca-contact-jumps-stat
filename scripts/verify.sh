@@ -74,6 +74,9 @@ replay_library() {
   run_audit audit/FixedWindowPG.lean reports/fixed-window-pg-declarations.log \
     -o .lake/build/lib/lean/audit/FixedWindowPG.olean
   lake env "$toolchain_bin/leanchecker" -v audit.FixedWindowPG 2>&1 | tee "$log_dir/cross-project-kernel-replay.log"
+  run_audit audit/PaperIIIModel.lean reports/paper-iii-model-declarations.log \
+    -o .lake/build/lib/lean/audit/PaperIIIModel.olean
+  lake env "$toolchain_bin/leanchecker" -v audit.PaperIIIModel 2>&1 | tee "$log_dir/paper-iii-model-kernel-replay.log"
 )
 python3 scripts/verification_dependencies.py | tee "$log_dir/final-dependency-pins.log"
 git diff --exit-code HEAD -- '*.lean' '**/lean-toolchain' '**/lake-manifest.json' '**/lakefile.toml'
