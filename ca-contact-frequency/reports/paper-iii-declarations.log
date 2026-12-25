@@ -936,3 +936,16 @@ PaperIII.ca_rh_quantitative_log_scales_of_prime_endpoints {a : ℕ → ℕ} {z :
   (hprime : PaperIII.QuantitativePrimeEndpoints γ PaperIII.rhCAError) :
   PaperIII.CAQuantitativeLogScales a z γ PaperIII.rhCAError
 'PaperIII.ca_rh_quantitative_log_scales_of_prime_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_robin_deficit_of_unconditional_log_scales {a : ℕ → ℕ} {z : ℕ → ℝ} {γ c : ℝ} {k : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hsc : CAFrequency.CAThresholdScales a z γ) (hc : 0 < c)
+  (hquant : PaperIII.CAQuantitativeLogScales a z γ (PaperIII.unconditionalCAError c)) :
+  PaperIII.CARobinDeficitLimit a γ k
+'PaperIII.ca_robin_deficit_of_unconditional_log_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_robin_hulls_bounded_of_violation {a : ℕ → ℕ} {γ : ℝ} {k m : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hk : 0 < k) (hdeficit : PaperIII.CARobinDeficitLimit a γ k)
+  (hbad : Real.exp γ * Real.log (PaperIII.time a m) < FixedLevelFaithful.rho (a m)) :
+  ∃ N,
+    ∀ i ≥ N,
+      ¬PaperIII.contact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i ∧
+        ¬PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i
+'PaperIII.ca_robin_hulls_bounded_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
