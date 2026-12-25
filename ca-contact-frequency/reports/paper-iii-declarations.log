@@ -315,3 +315,101 @@ PaperIII.prime_gap_weak_limit_hyperplane_null (hslab : PaperIII.PrimeSlabAntiCon
       (nhds μ)) :
   ↑μ {g | (∀ (j : Fin r), g j ≤ K) ∧ ∑ j, v j * g j = c} = 0
 'PaperIII.prime_gap_weak_limit_hyperplane_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_positive_rising_blocks {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k m : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hm : 0 < m) (hf : PaperIII.Regular f) (hκ : 0 < κ)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) (hwin : CAFrequency.MastrostefanoInput) :
+  ∃ w,
+    0 < w ∧
+      ∀ (P : ℕ),
+        CAFrequency.PositiveLowerFrequency fun i =>
+          CAFrequency.NarrowCleanBlock a m P w i ∧
+            ∀ (j : ℕ),
+              i ≤ j →
+                j + 1 < i + m →
+                  CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) j <
+                    CAFrequency.edgeSlope (PaperIII.abscissa f a) (CAFrequency.caY k a) (j + 1)
+'PaperIII.ca_positive_rising_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_positive_curvature_unbounded_jumps {a c : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hf : PaperIII.Regular f) (hκ : 0 < κ)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) (hwin : CAFrequency.MastrostefanoInput)
+  (hmono : StrictMono c) (hcontact : ∀ (j : ℕ), PaperIII.contact (PaperIII.abscissa f a) (CAFrequency.caY k a) (c j)) :
+  (∀ᶠ (j : ℕ) in Filter.atTop, a (c j) ∣ a (c (j + 1))) ∧
+    ∀ (J M : ℕ), ∃ j ≥ J, M ≤ FixedLevelFaithful.omega (a (c (j + 1)) / a (c j))
+'PaperIII.ca_positive_curvature_unbounded_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_positive_curvature_density_upper_strict {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ : ℝ} {k : ℕ} {f : ℝ → ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hz : CAFrequency.SharedThresholdCoordinates a z)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k) (hf : PaperIII.Regular f) (hκ : 0 < κ)
+  (hc : Filter.Tendsto (PaperIII.curvature f) Filter.atTop (nhds κ)) (hwin : CAFrequency.MastrostefanoInput) :
+  ∃ d, 0 < d ∧ Filter.limsup (PaperIII.density (PaperIII.abscissa f a) (CAFrequency.caY k a)) Filter.atTop ≤ 1 - d
+'PaperIII.ca_positive_curvature_density_upper_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.distinctShiftBox : (r H : ℕ) → Finset (Fin r → Fin (H + 1)) :=
+fun r H => {d | Function.Injective d ∧ ∀ (j : Fin r), 0 < ↑(d j)}
+'PaperIII.distinctShiftBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.tuple_singular_series_second_moment_all_orderings (hmajor : PaperIII.TupleSingularSeriesMajorant)
+  (hmean : PaperIII.TotientRatioPowerMean) {r : ℕ} (hr : 0 < r) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (H : ℕ), ∑ d ∈ PaperIII.distinctShiftBox r H, (PaperIII.tupleSingularSeries fun j => ↑(d j)) ^ 2 ≤ C * ↑H ^ r
+'PaperIII.tuple_singular_series_second_moment_all_orderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_max_preserving_unique {a : ℕ → ℕ} {z : ℕ → ℝ} {k i : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hk : 0 < k)
+  (hi : PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i) :
+  ∃ ε, FixedLevelFaithful.UniqueCAMax ε (a i)
+'PaperIII.ca_max_preserving_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_max_preserving_divisibility {a : ℕ → ℕ} {z : ℕ → ℝ} {k i j : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hk : 0 < k) (hij : i ≤ j)
+  (hi : PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i)
+  (hj : PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) j) : a i ∣ a j
+'PaperIII.ca_max_preserving_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_robin_support_positive_intercept_parameter {a : ℕ → ℕ} {γ s : ℝ} {k i : ℕ}
+  (ha : CAFrequency.CATailEnumeration a) (hk : 0 < k) (hRobin : PaperIII.StrictRobinOnTail a γ)
+  (hdeficit : PaperIII.CARobinDeficitLimit a γ k)
+  (hs : CAFrequency.Supports (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i s) :
+  Real.exp γ ^ k ≤ s ∧ 0 < s * PaperIII.abscissa (PaperIII.robinPower k) a i - CAFrequency.caY k a i
+'PaperIII.ca_robin_support_positive_intercept_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_robin_hulls_eq {a : ℕ → ℕ} {γ : ℝ} {k i : ℕ} (ha : CAFrequency.CATailEnumeration a) (hk : 0 < k)
+  (hRobin : PaperIII.StrictRobinOnTail a γ) (hdeficit : PaperIII.CARobinDeficitLimit a γ k) :
+  PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i ↔
+    PaperIII.contact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i
+'PaperIII.ca_robin_hulls_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIII.IsXA : ℕ → Prop :=
+fun n => 10080 ≤ n ∧ ∀ (m : ℕ), 10080 ≤ m → m < n → PaperIII.robinRatio m < PaperIII.robinRatio n
+'PaperIII.IsXA' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.robinRatio_lt_max_between_ca {a : ℕ → ℕ} {z : ℕ → ℝ} {j n : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (h₁ : a j < n) (h₂ : n < a (j + 1)) :
+  PaperIII.robinRatio n < max (PaperIII.robinRatio (a j)) (PaperIII.robinRatio (a (j + 1)))
+'PaperIII.robinRatio_lt_max_between_ca' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.xa_iff_ca_tail_record {a : ℕ → ℕ} {z : ℕ → ℝ} {i : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (_hi : 0 < i) :
+  PaperIII.IsXA (a i) ↔
+    (∀ (n : ℕ), 10080 ≤ n → n < 55440 → PaperIII.robinRatio n < PaperIII.robinRatio (a i)) ∧
+      PaperIII.StrictCATailRecord a i
+'PaperIII.xa_iff_ca_tail_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_record_of_positive_intercept_parameter {a : ℕ → ℕ} {k i : ℕ} {A B : ℝ}
+  (ha : CAFrequency.CATailEnumeration a) (hk : 0 < k) (hB : 0 < B)
+  (hle : ∀ (j : ℕ), CAFrequency.caY k a j ≤ A * PaperIII.abscissa (PaperIII.robinPower k) a j - B)
+  (he : CAFrequency.caY k a i = A * PaperIII.abscissa (PaperIII.robinPower k) a i - B) : PaperIII.StrictCATailRecord a i
+'PaperIII.ca_record_of_positive_intercept_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.eventually_max_preserving_XA {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hsc : CAFrequency.CAThresholdScales a z γ) (hk : 0 < k)
+  (hRobin : PaperIII.StrictRobinOnTail a γ) (hdeficit : PaperIII.CARobinDeficitLimit a γ k)
+  (hinitial : ∀ (n : ℕ), 10080 ≤ n → n < 55440 → PaperIII.robinRatio n < Real.exp γ) :
+  ∀ᶠ (i : ℕ) in Filter.atTop,
+    PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i →
+      PaperIII.IsXA (a i)
+'PaperIII.eventually_max_preserving_XA' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperIII.ca_max_preserving_XA_limits {a : ℕ → ℕ} {z : ℕ → ℝ} {γ : ℝ} {k B : ℕ} (ha : CAFrequency.CATailEnumeration a)
+  (hz : CAFrequency.SharedThresholdCoordinates a z) (hB : CAFrequency.ClassicalCAMaxMultiplicityBound B)
+  (hsc : CAFrequency.CAThresholdScales a z γ) (hpnt : CAFrequency.PrimeRankAsymptotic) (hk : 0 < k)
+  (hsieve : PaperIII.SelbergTupleUpperBound) (hmajor : PaperIII.TupleSingularSeriesMajorant)
+  (hmean : PaperIII.TotientRatioPowerMean) (hRobin : PaperIII.StrictRobinOnTail a γ)
+  (hdeficit : PaperIII.CARobinDeficitLimit a γ k)
+  (hinitial : ∀ (n : ℕ), 10080 ≤ n → n < 55440 → PaperIII.robinRatio n < Real.exp γ) :
+  have q := fun i =>
+    PaperIII.maxPreservingContact (PaperIII.abscissa (PaperIII.robinPower k) a) (CAFrequency.caY k a) i ∧
+      PaperIII.IsXA (a i);
+  Filter.Tendsto (CAFrequency.prefixMean (CAFrequency.indicator q)) Filter.atTop (nhds 0) ∧
+    PaperIII.LateCompletedFaceLimits a q
+'PaperIII.ca_max_preserving_XA_limits' depends on axioms: [propext, Classical.choice, Quot.sound]

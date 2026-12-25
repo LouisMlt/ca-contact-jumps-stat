@@ -113,3 +113,34 @@ import PaperIII
 #print axioms PaperIII.ca_max_preserving_completed_faces
 #check PaperIII.prime_gap_weak_limit_hyperplane_null
 #print axioms PaperIII.prime_gap_weak_limit_hyperplane_null
+
+#check PaperIII.ca_positive_rising_blocks
+#print axioms PaperIII.ca_positive_rising_blocks
+#check PaperIII.ca_positive_curvature_unbounded_jumps
+#print axioms PaperIII.ca_positive_curvature_unbounded_jumps
+#check PaperIII.ca_positive_curvature_density_upper_strict
+#print axioms PaperIII.ca_positive_curvature_density_upper_strict
+#print PaperIII.distinctShiftBox
+#print axioms PaperIII.distinctShiftBox
+#check PaperIII.tuple_singular_series_second_moment_all_orderings
+#print axioms PaperIII.tuple_singular_series_second_moment_all_orderings
+#check PaperIII.ca_max_preserving_unique
+#print axioms PaperIII.ca_max_preserving_unique
+#check PaperIII.ca_max_preserving_divisibility
+#print axioms PaperIII.ca_max_preserving_divisibility
+#check PaperIII.ca_robin_support_positive_intercept_parameter
+#print axioms PaperIII.ca_robin_support_positive_intercept_parameter
+#check PaperIII.ca_robin_hulls_eq
+#print axioms PaperIII.ca_robin_hulls_eq
+#print PaperIII.IsXA
+#print axioms PaperIII.IsXA
+#check PaperIII.robinRatio_lt_max_between_ca
+#print axioms PaperIII.robinRatio_lt_max_between_ca
+#check PaperIII.xa_iff_ca_tail_record
+#print axioms PaperIII.xa_iff_ca_tail_record
+#check PaperIII.ca_record_of_positive_intercept_parameter
+#print axioms PaperIII.ca_record_of_positive_intercept_parameter
+#check PaperIII.eventually_max_preserving_XA
+#print axioms PaperIII.eventually_max_preserving_XA
+#check PaperIII.ca_max_preserving_XA_limits
+#print axioms PaperIII.ca_max_preserving_XA_limits

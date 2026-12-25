@@ -98,6 +98,51 @@ theorem eventually_contact_unique {a : ℕ → ℕ} {z : ℕ → ℝ} {k : ℕ} 
   obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero h.1.ne'
   exact contact_unique_of_concave_triple ha hz hk hconc (hN j (by omega)) h.2
 
+/-- A strictly concave upper bound on the log ordinate cannot be attained
+at an interior state of a tied level. -/
+theorem unique_of_strictConcave_log_bound {a : ℕ → ℕ} {z : ℕ → ℝ} {i : ℕ} {g : ℝ → ℝ}
+    (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z)
+    (hg : StrictConcaveOn ℝ (Ici start) g)
+    (hbound : ∀ j, Real.log (rho (a j)) ≤ g (time a j))
+    (heq : Real.log (rho (a (i+1))) = g (time a (i+1))) :
+    ∃ ε, UniqueCAMax ε (a (i+1)) := by
+  rcases (hz.1 (Nat.le_succ i)).eq_or_lt with he | hlt
+  · exfalso
+    let t := time a
+    let R (j : ℕ) := Real.log (rho (a j))
+    let e := firstCritical (z i)
+    have ht₁ := time_strict ha (Nat.lt_succ_self i)
+    have ht₂ := time_strict ha (Nat.lt_succ_self (i+1))
+    have ht := ht₁.trans ht₂
+    have hr₁ : R (i+1) - R i = e * (t (i+1) - t i) := ca_threshold_log_increment hz i
+    have hr₂ : R (i+2) - R (i+1) = e * (t (i+2) - t (i+1)) := by
+      have h := ca_threshold_log_increment hz (i+1)
+      rw [← he] at h
+      exact h
+    let B := (t (i+1) - t i)/(t (i+2) - t i)
+    let A := 1-B
+    have hB : 0 < B := div_pos (sub_pos.mpr ht₁) (sub_pos.mpr ht)
+    have hA : 0 < A := sub_pos.mpr ((div_lt_one (sub_pos.mpr ht)).mpr
+      (sub_lt_sub_right ht₂ _))
+    have hAB : A+B = 1 := sub_add_cancel 1 B
+    have hb : B*(t (i+2)-t i) = t (i+1)-t i := div_mul_cancel₀ _ (sub_pos.mpr ht).ne'
+    have htc : A*t i+B*t (i+2) = t (i+1) := by dsimp only [A]; linarith only [hb]
+    have hRc : A*R i+B*R (i+2) = R (i+1) := by
+      have h₂ : R (i+2) = R i + e * (t (i+2) - t i) := by linarith only [hr₁,hr₂]
+      calc
+        _ = R i+e*(A*t i+B*t (i+2)-t i) := by rw [h₂]; dsimp only [A]; ring
+        _ = _ := by rw [htc]; linarith only [hr₁]
+    have hJ := hg.2 (time_ge ha i) (time_ge ha (i+2)) ht.ne hA hB hAB
+    simp only [smul_eq_mul, ← show t = time a from rfl, htc] at hJ
+    have hL := mul_le_mul_of_nonneg_left (hbound i) hA.le
+    have hU := mul_le_mul_of_nonneg_left (hbound (i+2)) hB.le
+    exact (not_lt_of_ge (show g (t (i+1)) ≤ A*g (t i)+B*g (t (i+2)) from
+      calc
+        _ = R (i+1) := heq.symm
+        _ = A*R i+B*R (i+2) := hRc.symm
+        _ ≤ _ := add_le_add hL hU)) hJ
+  · exact unique_between_levels hz hlt
+
 theorem ConcaveOn_ca_tail_of_curvature_pos {f : ℝ → ℝ} {κ : ℝ}
     (hf : Regular f) (hκ : 0 < κ) (hc : Tendsto (curvature f) atTop (𝓝 κ)) :
     ∃ T : ℝ, ConcaveOn ℝ (Ici T) f := by

@@ -73,14 +73,14 @@ private theorem pair_linearPart {ι : Type*} {l : Filter ι} {k : ℕ} (hk : 0 <
   rw [he]
   ring
 
-/-- The uniform two-edge expansion of Theorem 1 in filter form. The two
-successive simple first-prime edges are retained in the full enumeration. -/
-theorem tendsto_clean_pair_expansion {ι : Type*} {l : Filter ι}
+/-- The two-edge estimate only uses the two literal fresh-prime steps. -/
+theorem tendsto_fresh_pair_expansion {ι : Type*} {l : Filter ι}
     {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ K : ℝ} {k : ℕ} {f : ℝ → ℝ}
     (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z) (hsc : CAThresholdScales a z γ)
     (hk : 0 < k) (hf : Regular f) (hc : Tendsto (curvature f) atTop (𝓝 κ))
     (hK : 0 ≤ K) {u : ι → ℕ} (hu : Tendsto u l atTop)
-    (hclean : ∀ᶠ i in l, SimplePrimeRun a 2 (u i))
+    (hclean : ∀ᶠ i in l, (∃ P, FreshPrimeEdge a (u i) P) ∧
+      ∃ Q, FreshPrimeEdge a (u i+1) Q)
     (hgap : ∀ᶠ i in l, thresholdGaps z (u i) ≤ K) :
     Tendsto (fun i => (z (u i) / Real.log (z (u i))) *
       Real.log (edgeSlope (abscissa f a) (caY k a) (u i+1) /
@@ -124,15 +124,13 @@ theorem tendsto_clean_pair_expansion {ι : Type*} {l : Filter ι}
   rw [zero_add, sub_self] at H
   refine H.congr' ?_
   filter_upwards [hclean] with i hi
-  obtain ⟨P,hP⟩ := hi 0 (by omega)
-  obtain ⟨Q,hQ⟩ := hi 1 (by omega)
-  rw [Nat.add_zero] at hP
-  have hP' : p i = P := threshold_eq_prime_of_freshPrimeEdge ha hz hP.1
-  have hQ' : q i = Q := threshold_eq_prime_of_freshPrimeEdge ha hz hQ.1
-  have hpw := freshPrimeEdge_log_width ha hz hP.1
-  have hqw := freshPrimeEdge_log_width ha hz hQ.1
-  have hlinear := ca_clean_pair_log_slope_change ha hk zero_lt_one hP.1.1 hQ.1.1
-    hP.1.2.1 hQ.1.2.1 hP.1.2.2 hQ.1.2.2
+  obtain ⟨⟨P,hP⟩,⟨Q,hQ⟩⟩ := hi
+  have hP' : p i = P := threshold_eq_prime_of_freshPrimeEdge ha hz hP
+  have hQ' : q i = Q := threshold_eq_prime_of_freshPrimeEdge ha hz hQ
+  have hpw := freshPrimeEdge_log_width ha hz hP
+  have hqw := freshPrimeEdge_log_width ha hz hQ
+  have hlinear := ca_clean_pair_log_slope_change ha hk zero_lt_one hP.1 hQ.1
+    hP.2.1 hQ.2.1 hP.2.2 hQ.2.2
   have hratio : Real.log (caSlope k 1 a (u i+1) / caSlope k 1 a (u i)) =
       cleanPairLogSlopeChange k 1 (t i) (p i) (q i) := by
     rw [hP', hQ']
@@ -163,12 +161,30 @@ theorem tendsto_clean_pair_expansion {ι : Type*} {l : Filter ι}
   ring
 
 
-/-- The uniform statement in (1), with the manuscript's curvature term Kf(p). -/
-theorem ca_clean_pair_expansion_uniform {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ K : ℝ}
+/-- Theorem 1 in filter form on consecutive simple first-prime events. -/
+theorem tendsto_clean_pair_expansion {ι : Type*} {l : Filter ι}
+    {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ K : ℝ} {k : ℕ} {f : ℝ → ℝ}
+    (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z) (hsc : CAThresholdScales a z γ)
+    (hk : 0 < k) (hf : Regular f) (hc : Tendsto (curvature f) atTop (𝓝 κ))
+    (hK : 0 ≤ K) {u : ι → ℕ} (hu : Tendsto u l atTop)
+    (hclean : ∀ᶠ i in l, SimplePrimeRun a 2 (u i))
+    (hgap : ∀ᶠ i in l, thresholdGaps z (u i) ≤ K) :
+    Tendsto (fun i => (z (u i) / Real.log (z (u i))) *
+      Real.log (edgeSlope (abscissa f a) (caY k a) (u i+1) /
+        edgeSlope (abscissa f a) (caY k a) (u i)) -
+      (curvature f (z (u i)) - thresholdGaps z (u i))) l (𝓝 0) :=
+  tendsto_fresh_pair_expansion ha hz hsc hk hf hc hK hu
+    (hclean.mono fun _ hi => ⟨by
+      obtain ⟨p,hp⟩ := hi 0 (by omega)
+      exact ⟨p, by simpa only [Nat.add_zero] using hp.1⟩,
+      by obtain ⟨q,hq⟩ := hi 1 (by omega); exact ⟨q,hq.1⟩⟩) hgap
+
+theorem ca_fresh_pair_expansion_uniform {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ K : ℝ}
     {k : ℕ} {f : ℝ → ℝ} (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z)
     (hsc : CAThresholdScales a z γ) (hk : 0 < k) (hf : Regular f)
     (hc : Tendsto (curvature f) atTop (𝓝 κ)) (hK : 0 < K) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ i in atTop, SimplePrimeRun a 2 i → thresholdGaps z i ≤ K →
+    ∀ᶠ i in atTop, ((∃ P, FreshPrimeEdge a i P) ∧ ∃ Q, FreshPrimeEdge a (i+1) Q) →
+      thresholdGaps z i ≤ K →
       |(z i / Real.log (z i)) * Real.log (edgeSlope (abscissa f a) (caY k a) (i+1) /
         edgeSlope (abscissa f a) (caY k a) i) -
       (curvature f (z i) - thresholdGaps z i)| ≤ ε := by
@@ -178,11 +194,25 @@ theorem ca_clean_pair_expansion_uniform {a : ℕ → ℕ} {z : ℕ → ℝ} {γ 
   push Not at h
   choose u hu hrun hgap herr using h
   have hu' : Tendsto u atTop atTop := tendsto_atTop_mono hu tendsto_id
-  have H := tendsto_clean_pair_expansion ha hz hsc hk hf hc hK.le hu'
+  have H := tendsto_fresh_pair_expansion ha hz hsc hk hf hc hK.le hu'
     (Eventually.of_forall hrun) (Eventually.of_forall hgap)
   have he := H.eventually (Metric.ball_mem_nhds _ hε)
   obtain ⟨i,hi⟩ := he.exists
   exact (herr i).not_gt (by simpa only [Metric.mem_ball, Real.dist_eq, sub_zero] using hi)
+
+/-- The uniform statement in (1), with the manuscript's curvature term Kf(p). -/
+theorem ca_clean_pair_expansion_uniform {a : ℕ → ℕ} {z : ℕ → ℝ} {γ κ K : ℝ}
+    {k : ℕ} {f : ℝ → ℝ} (ha : CATailEnumeration a) (hz : SharedThresholdCoordinates a z)
+    (hsc : CAThresholdScales a z γ) (hk : 0 < k) (hf : Regular f)
+    (hc : Tendsto (curvature f) atTop (𝓝 κ)) (hK : 0 < K) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ i in atTop, SimplePrimeRun a 2 i → thresholdGaps z i ≤ K →
+      |(z i / Real.log (z i)) * Real.log (edgeSlope (abscissa f a) (caY k a) (i+1) /
+        edgeSlope (abscissa f a) (caY k a) i) -
+        (curvature f (z i) - thresholdGaps z i)| ≤ ε := by
+  filter_upwards [ca_fresh_pair_expansion_uniform ha hz hsc hk hf hc hK hε] with i hi hrun
+  obtain ⟨p,hp⟩ := hrun 0 (by omega)
+  obtain ⟨q,hq⟩ := hrun 1 (by omega)
+  exact hi ⟨⟨p, by simpa only [Nat.add_zero] using hp.1⟩,⟨q,hq.1⟩⟩
 
 end
 end PaperIII

@@ -7,3 +7,6 @@ import PaperIII.PrimeTransfer
 import PaperIII.Supercritical
 import PaperIII.FamilyFaces
 import PaperIII.SlabWeakLimits
+import PaperIII.PositiveCurvature
+import PaperIII.ShiftSymmetry
+import PaperIII.XARecords
