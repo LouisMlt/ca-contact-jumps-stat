@@ -66,7 +66,7 @@ where $D_N$ is the relative contact density on the classical CA tail, the main t
 \section{Introduction and main results}\label{sec:intro}
 Musin's higher-order colossally abundant numbers \cite{musin1,musin2} are defined by supporting lines in transformed coordinates. The arithmetic hierarchies preserve Robin's criterion, while the maximum-preserving hierarchies also retain global maxima of the Robin quotient. Musin's v1 question in \S3.7 concerns successive contacts at fixed order. For power abscissas $f(t)=t^\alpha$, $\alpha\in]0,1[$, \cite{paper1} proves unbounded prime-factor jumps; \cite{paper2} obtains margin conservation and, under PG, contact density $\alpha$ and Borel$(1-\alpha)$ face statistics.
 
-The present work concerns the critical boundary of that model, not the endpoint $\alpha=1$. In the notation of \S\ref{sec:notations}, $f$ is increasing and twice continuously differentiable on a tail, $f'>0$, and $K_f(t)=-tf''(t)/f'(t)$. For powers $K_f=1-\alpha$; the principal families below have $K_f(t)\to1$. We fix $k\in\N^*$; $D_N$ is the nonreference contact fraction, and $L_j,W_j$ are the index and distinct prime-factor jumps.
+The present work concerns the critical boundary of that model, not the endpoint $\alpha=1$. In the notation of \S\ref{sec:notations}, $f$ is strictly increasing on the comparison domain and is $C^2$ with $f'>0$ on a sufficiently late tail, where $K_f(t)=-tf''(t)/f'(t)$. For powers $K_f=1-\alpha$; the principal families below have $K_f(t)\to1$. We fix $k\in\N^*$; $D_N$ is the nonreference contact fraction, and $L_j,W_j$ are the index and distinct prime-factor jumps.
 
 The principal result (Theorem~\ref{thm:main}) is $K_f(t)\to1\Rightarrow D_N\to0$, without RH, PG or cofinality. For cofinal critical contacts, Corollary~\ref{cor:faces} gives diverging mean lengths and jumps and asymptotic concentration of transition-weighted completed-face mass on $\{W_j\ge M\}$ for every fixed $M$; Corollary~\ref{cor:families} applies these conclusions to the principal families; RH is used there only for cofinality of $P_k$ (Musin's Proposition 4.2).
 
@@ -103,10 +103,11 @@ A classical CA number maximizes $\rho(n)n^{-\varepsilon}$ for some $\varepsilon>
 \[
 n_*=55440,\qquad D=\{n\in\CA\mid n\ge n_*\},\qquad a_1=n_*<a_2<\cdots,
 \]
-and put $t_i=t(a_i)$, $R_i=\log\rho(a_i)$. For fixed $k\in\N^*$ and $f\in C^2$, $f'>0$, write
+and put $t_i=t(a_i)$, $R_i=\log\rho(a_i)$. For fixed $k\in\N^*$ and $f$ strictly increasing on the comparison domain, write
 \[
-X(n)=f(t(n)),\qquad Y(n)=\rho(n)^k,\qquad K_f(t)=-\frac{tf''(t)}{f'(t)}.
+X(n)=f(t(n)),\qquad Y(n)=\rho(n)^k.
 \]
+On a sufficiently late tail, assume $f\in C^2$ and $f'>0$, and put $K_f(t)=-tf''(t)/f'(t)$. Strict increase throughout the comparison domain makes $X(a_i)$ strictly increasing and all secant denominators positive.
 Let $C_{k,f}$ be the nonreference points of $D$ maximizing $Y-\lambda X$ for some $\lambda\ge0$. The reference is retained for comparisons. For $f(t)=t^\alpha$ this is the contact set $C_{k,\alpha}$ in Papers I and II, with the same upper-support convention. Define $I_i$ and $D_N$ for every contact set; for a cofinal set write $b_j=a_{c_j}$ and define $L_j$ and (once divisibility is established) $W_j$ by
 \[
 \begin{gathered}
@@ -125,7 +126,7 @@ H_i=i(\log\ell_i-\log r_i)_+,\qquad H_1=0,\\
 Z_{i,R}=i(\log\ell_{i,R}-\log r_{i,R}),\qquad H_{i,R}=(Z_{i,R})_+.
 \end{gathered}
 \]
-If using a restricted contact set, $H_i$ always refers to the unrestricted hull; for $P_k$ equality of these hulls under RH is proved below.
+In Lemma~\ref{lem:sieve} and Theorem~\ref{thm:main}, $\eta$ denotes a small positive tolerance, unrelated to the exponent $\eta>1$ in the family $Q_k(a,\eta)$. If using a restricted contact set, $H_i$ always refers to the unrestricted hull; for $P_k$ equality of these hulls under RH is proved below.
 
 \begin{lemma}[Full-sequence estimates]\label{lem:full}
 Define
@@ -155,7 +156,7 @@ The Euler product and Mertens' theorem yield the estimate for $\rho$: the numera
 
 \section{Curvature and local slopes}\label{sec:curvature}
 \begin{theorem}[General clean-prime expansion]\label{thm:expansion}
-Let $k\in\N^*$ and let $f$ be increasing and twice continuously differentiable on a tail, with $f'>0$. Suppose $K_f(t)\longrightarrow\kappa\in\R$ and fix $C>0$. If $p<q$ are consecutive untied first-prime events with no intervening exceptional edge, and $q-p\le C\log p$, then uniformly on these pairs,
+Let $k\in\N^*$ and let $f$ be strictly increasing on the comparison domain and twice continuously differentiable with $f'>0$ on a sufficiently late tail. Suppose $K_f(t)\longrightarrow\kappa\in\R$ and fix $C>0$. If $p<q$ are consecutive untied first-prime events with no intervening exceptional edge, and $q-p\le C\log p$, then uniformly on these pairs,
 \begin{equation}\label{eq:expansion}
 \frac p{\log p}\log\frac{s_q}{s_p}=K_f(p)-\frac{q-p}{\log p}+o(1).
 \end{equation}
@@ -250,7 +251,7 @@ Cauchy--Schwarz bounds the sum of $\mathfrak S$ on the slab by $O_{r,K,v}((\eta+
 
 
 \begin{lemma}[General critical margin collapse]\label{lem:collapse}
-Let $k\in\N^*$ and let $f$ be increasing and twice continuously differentiable on a tail, with $f'>0$. If $K_f(t)\to1$, then unconditionally
+Let $k\in\N^*$ and let $f$ be strictly increasing on the comparison domain and twice continuously differentiable with $f'>0$ on a sufficiently late tail. If $K_f(t)\to1$, then unconditionally
 \begin{equation}\label{eq:collapsemean}
 \frac1N\sum_{i\le N} H_i\longrightarrow 0.
 \end{equation}
@@ -276,7 +277,7 @@ Thus the half-prefix sum is at most $\epsilon N$ eventually for every fixed $\ep
 
 \begin{mdframed}[linewidth=0.8pt,innerleftmargin=8pt,innerrightmargin=8pt,innertopmargin=6pt,innerbottommargin=6pt,skipabove=8pt,skipbelow=8pt,nobreak=true]
 \begin{theorem}[Unconditional critical sparsity]\label{thm:main}
-Let $k\in\N^*$ and let $f$ be increasing and twice continuously differentiable on a tail of $[1,+\infty[$, with $f'(t)>0$. Suppose
+Let $k\in\N^*$ and let $f$ be strictly increasing on the comparison domain and twice continuously differentiable with $f'(t)>0$ on a sufficiently late tail. Suppose
 \[
 K_f(t)\longrightarrow\kappa\in\R.
 \]
@@ -321,7 +322,7 @@ If $K_f(t)\to1$, apply Lemma~\ref{lem:collapse} when the contact set is infinite
 \section{Cofinal contacts, jumps and completed faces}\label{sec:cofinal}
 
 \begin{lemma}[Tie exclusion]\label{lem:tie}
-If $f$ is eventually concave, all sufficiently late upper contacts are unique classical maximizers at a noncritical parameter; hence they divide one another in chronological order. If $f$ is concave on the full comparison range, this holds for all contacts.
+If $f$ is eventually concave, every sufficiently late upper contact is, for some noncritical parameter, the unique classical maximizer; hence these contacts divide one another in chronological order. If $f$ is concave on the full comparison range, this holds for all contacts.
 \end{lemma}
 \begin{proof}
 On a tied level $R=c+\varepsilon t$. The ordinate $e^{kR}$ is strictly convex in $t$. If $f$ is concave, its relative abscissa at an interior tied vertex is at least the relative $t$-coordinate. Since the endpoint ordinates increase, the vertex is strictly below their transformed chord. It cannot support.
@@ -433,7 +434,7 @@ Lemma~\ref{lem:full} gives the same estimate for $t_i$ after decreasing $c_0$. P
 \rho(a_i)=e^{\gamma}\log z_i(1+O(e^{-c_2\sqrt{\log z_i}})).
 \]
 
-For the RH version, use the sharper estimates of Musin v2, equations (52), (55), (57), and the divisor-function estimates of Akatsuka \cite{akatsuka}, with $b=1/2$:
+For the RH version, use the sharper estimates of Musin v2, equations (52), (55), (57) \cite{musin2}, with $b=1/2$:
 \[
 t_i=z_i+O(\sqrt{z_i}(\log z_i)^2),\qquad
 \rho(a_i)=e^{\gamma}u(a_i)+O(u(a_i)^2e^{-u(a_i)/2}).
@@ -465,7 +466,7 @@ C_N\gg\frac{\sqrt{z_N}\,\Lambda(\log z_N)}{(\log z_N)^2}.
 None of these conclusions requires PG.
 \end{theorem}
 \begin{proof}
-Include the reference geometrically; since $Y/X\to0$, it admits a support of large positive slope. Chords between consecutive global contacts form the concave majorant (collinear contacts retained); let $\mu_i$ be the fitted slope on edge $i$. For a face with first edge $l$ and last edge $r$, $s_l\le\mu_i\le s_r$, so $s_l\le s_r$. Put $B(u)=e^{-c\sqrt u}$ unconditionally and $B(u)=u^2e^{-u/2}$ under RH. Lemma~\ref{lem:envelope} and eventual decrease of $B$ give
+Include the reference geometrically; since $Y/X\to0$, it admits a support of large positive slope. Chords between consecutive global contacts form the concave majorant (collinear contacts retained); let $\mu_i$ be the fitted slope on edge $i$. For a face with first edge $l$ and last edge $r$, $s_l\le\mu_i\le s_r$, so $s_l\le s_r$. Put $B(u)=e^{-c\sqrt u}$ unconditionally and $B(u)=u^2e^{-u/2}$ under RH. Since $\Lambda=-(\log h)'$, the integral below is $\log h(U_l)-\log h(U_r)$. The face inequality $s_l\le s_r$ and Lemma~\ref{lem:envelope} bound this difference by $O(B(U_l)+B(U_r))$; eventual decrease of $B$ and $U_l\le U_r$ absorb $B(U_r)$ into $B(U_l)$. Thus
 \begin{equation}\label{eq:locality}
 0\le \log h(U_l)-\log h(U_r)=\int_{U_l}^{U_r}\Lambda(v)\,dv\ll B(U_l).
 \end{equation}
@@ -488,12 +489,12 @@ The margin asymptotic is not a contact-density asymptotic. It is a mean of a non
 Recall from \S\ref{subsec:families} the family $P_k$, and write $U_k^{\mathrm{hull}}=C_{k,f}$ with $f(t)=(\log t)^k$ for the unrestricted nonreference upper contacts in $(u^k,\rho^k)$ (not to be confused with $U_i=\log z_i$). We relate the restricted supports to this hull.
 
 \begin{proposition}[Unrestricted supports and divisibility]\label{prop:hull}
-Assuming RH, $P_k=U_k^{\mathrm{hull}}$, and every supporting line at these contacts has $B>0$. Without assuming RH, every member of $P_k$ is a unique classical maximizer at some noncritical parameter; consecutive members form a divisibility chain.
+Assuming RH, $P_k=U_k^{\mathrm{hull}}$, and every supporting line at these contacts has $B>0$. Without assuming RH, for every member of $P_k$ there exists a noncritical parameter at which it is the unique classical maximizer; consecutive members form a divisibility chain.
 \end{proposition}
 \begin{proof}
 For an unrestricted line $Y\le AX+C$ with contact $n$, $Y/X=G^k\to e^{k\gamma}$ along the CA tail gives $A\ge e^{k\gamma}$. Robin's inequality under RH \cite{robin} gives $G(n)<e^{\gamma}$, so $C=u(n)^k(G(n)^k-A)<0$. Put $B=-C>0$. The reverse inclusion is by definition.
 
-For uniqueness, any restricted support gives $\log\rho(m)\le g(t(m))$, where $g(t)=k^{-1}\log(Ae^{h_0(t)}-B)$ and $h_0(t)=k\log\log t$. The argument is positive throughout $t\ge t(n_*)$ since the inequality holds at $n_*$ and the right side increases. The function $h_0$ is strictly concave and increasing; $s\mapsto\log(Ae^s-B)$ is increasing and concave because its second derivative is $-ABe^s/(Ae^s-B)^2\le0$. Thus $g$ is strictly concave, also when $B=0$. On a tied level $R$ is affine in $t$; its endpoint values are at most $g$, so at interior tied states $R<g$ strictly. Equality at a contact is impossible there. Apply the exponent rule as in Lemma~\ref{lem:tie}.
+For uniqueness, any restricted support gives $\log\rho(m)\le g(t(m))$, where $g(t)=k^{-1}\log(Ae^{h_*(t)}-B)$ and $h_*(t)=k\log\log t$. The argument is positive throughout $t\ge t(n_*)$ since the inequality holds at $n_*$ and the right side increases. The function $h_*$ is strictly concave and increasing; $s\mapsto\log(Ae^s-B)$ is increasing and concave because its second derivative is $-ABe^s/(Ae^s-B)^2\le0$. Thus $g$ is strictly concave, also when $B=0$. On a tied level $R$ is affine in $t$; its endpoint values are at most $g$, so at interior tied states $R<g$ strictly. Equality at a contact is impossible there. Apply the exponent rule as in Lemma~\ref{lem:tie}.
 \end{proof}
 
 Under the RH certification, Musin's Proposition 4.2 gives cofinality, and Theorem~\ref{thm:cofinal} gives unbounded fixed-level jumps. Theorem~\ref{thm:main} gives zero relative density without PG. Infinitude under RH is not new. For completeness, without RH the unrestricted hull is finite if RH fails: the quantitative unconditional estimates in the proof of Lemma~\ref{lem:envelope} imply $\rho^k-e^{k\gamma}u^k\to0$; Robin's counterexamples on CA give a positive value at some $m\in D$. Every supporting slope is at least $e^{k\gamma}$, so every sufficiently late point is dominated by $m$ for all such slopes. This is an elementary observation, not a proposed central theorem.
@@ -503,7 +504,7 @@ For fixed $k\in\N^*$ the consecutive $P_k$ contacts satisfy
 \[
 u(b_{j+1})-u(b_j)=O_k(1).
 \]
-More precisely, with the Ramanujan constants $c_1,c_2$ in Musin v2, equation (43),
+More precisely, with the Ramanujan constants $c_1,c_2$ in Musin v2, equation (43) \cite{musin2},
 \begin{equation}\label{eq:pkgap}
 \limsup_{j\to+\infty}\bigl(u(b_{j+1})-u(b_j)\bigr)\le4\arcosh(c_2/c_1).
 \end{equation}
@@ -517,7 +518,7 @@ If $\mu_i$ are the fitted slopes of the unrestricted upper hull in $(u^k,\rho^k)
 \end{equation}
 \end{theorem}
 \begin{proof}
-Ramanujan's two-sided CA estimates under RH \cite{ramanujan,musin2020}, as recalled in Musin v2 \S5.2 and Nazardonyavi--Yakubovich \cite{nazar}, give positive constants bounding $(e^{\gamma}u-\rho)\sqrt t$ above and below for all sufficiently late CA numbers. If formulated only for endpoint classical maximizers, they extend to intermediate tied states: the edge widths in $t$ are $O(\log z)$ and $\Delta R=O(1/z)$, so the change in $e^{\gamma}u-\rho$ is $O(\log z/z)=o(z^{-1/2})$. Raising to fixed $k$ gives
+Musin v2, equation (43) \cite{musin2}, recording Ramanujan's two-sided CA estimates \cite{ramanujan} under RH and their CA-tail formulation by Nazardonyavi--Yakubovich \cite{nazar}, gives positive constants bounding $(e^{\gamma}u-\rho)\sqrt t$ above and below for all sufficiently late CA numbers. If formulated only for endpoint classical maximizers, they extend to intermediate tied states: the edge widths in $t$ are $O(\log z)$ and $\Delta R=O(1/z)$, so the change in $e^{\gamma}u-\rho$ is $O(\log z/z)=o(z^{-1/2})$. Raising to fixed $k$ gives
 \[
 D_k(n):=e^{k\gamma}u(n)^k-\rho(n)^k\asymp_k u(n)^{k-1}e^{-u(n)/2}.
 \]
@@ -837,6 +838,7 @@ Theorem~\ref{thm:pg} was the first route to critical sparsity in the critical re
 
 
 \subsection{Near-critical model statistics and scales}\label{subsec:nearcritical-appendix}
+The Borel and Stirling calculations in the first part of this subsection are unconditional stochastic-model results. The quantitative bridge at the end is a separate arithmetic statement conditional on PG.
 For $\alpha=1-\delta\in]0,1[$ the contact-rooted Borel mass is $p_m(\delta)=e^{-m\delta}(m\delta)^{m-1}/m!$. Stirling's formula gives
 \[
 p_m(\delta)\sim\frac{m^{-3/2}}{\delta\sqrt{2\pi}}e^{-m(\delta-1-\log\delta)},\qquad
@@ -854,7 +856,7 @@ The contact-rooted $L_\alpha$ converges in law to Borel$(1)$ by pointwise conver
 
 The shrinking arithmetic drift $1-K_f(t)$ suggests transition-rooted scales of order its inverse square. This suggestion is not proved: the first-order slope error must be smaller than the shrinking drift, a growing-window prime law is required, and global stabilization must be established separately. The deterministic envelope estimate in Theorem~\ref{thm:margins} now gives face locality for $A_k,Q_k$; it does not provide microscopic stabilization on that smaller conjectural scale.
 
-At limiting curvature one, an explicit quantitative bridge can be formulated without asserting a rate under PG. If all available left indices are used for the initial windows and $\Delta_{N,R}$ bounds the absolute difference between the empirical fraction of local nonnegative signed margins and $d_R(1)$, then
+Conditional arithmetic transfer. Assume PG for the following bridge, which is separate from the unconditional model calculations above. At limiting curvature one, an explicit quantitative bridge can be formulated without asserting a rate under PG. If all available left indices are used for the initial windows and $\Delta_{N,R}$ bounds the absolute difference between the empirical fraction of local nonnegative signed margins and $d_R(1)$, then
 \[
 D_N\le d_R(1)+\Delta_{N,R}\ll R^{-1/2}+\Delta_{N,R}.
 \]
@@ -863,7 +865,7 @@ Dropping the finitely many initial windows lacking a full left radius would inst
 
 
 
-\begin{thebibliography}{23}
+\begin{thebibliography}{21}
 \footnotesize
 \setlength{\itemsep}{1pt}
 \setlength{\parsep}{0pt}
@@ -882,13 +884,11 @@ Dropping the finitely many initial windows lacking a full left radius would inst
 \bibitem{leung} S.-K. Leung, Pseudorandomness of primes at large scales, \emph{Quart. J. Math.} 76 (2025), 251--263.
 \bibitem{nazar} S. Nazardonyavi and S. Yakubovich, Extremely Abundant Numbers and the Riemann Hypothesis, \emph{J. Integer Seq.} 17 (2014), Article 14.2.8. \url{https://cs.uwaterloo.ca/journals/JIS/VOL17/Nazar/nazar4.html}.
 \bibitem{wu} X. Wu, Subsets of colossally abundant numbers, arXiv:1903.03490 (2019). \url{https://arxiv.org/abs/1903.03490}.
-\bibitem{akatsuka} H. Akatsuka, Maximal order for divisor functions and zeros of the Riemann zeta-function, arXiv:2411.19259 (2024). \url{https://arxiv.org/abs/2411.19259}.
 \bibitem{robin} G. Robin, Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann, \emph{J. Math. Pures Appl.} 63 (1984), 187--213.
 \bibitem{lean} Lean FRO and Mathlib Initiative, Lean verification of the Riemann Hypothesis, joint statement, 21 November 2026. \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
 \bibitem{rhrepo} Lean community, riemann-hypothesis, maintained formalization repository (accessed 4 December 2026). \url{https://github.com/leanprover-community/riemann-hypothesis}.
 \bibitem{lichtman} J. D. Lichtman and J. Ter\"av\"ainen, On the Hardy--Littlewood--Chowla conjecture on average, \emph{Forum Math. Sigma} 10 (2022), e57, Lemmas 2.3--2.5. \url{https://doi.org/10.1017/fms.2022.54}.
 \bibitem{friedlander} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010, Theorem 7.16.
 \bibitem{ramanujan} S. Ramanujan, Highly composite numbers, annotated by J.-L. Nicolas and G. Robin, \emph{Ramanujan J.} 1 (1997), 119--153.
-\bibitem{musin2020} O. R. Musin, Ramanujan's theorem and highest abundant numbers, \emph{Arnold Math. J.} 6 (2020), 119--130. \url{https://doi.org/10.1007/s40598-020-00136-w}.
 \end{thebibliography}
 \end{document}

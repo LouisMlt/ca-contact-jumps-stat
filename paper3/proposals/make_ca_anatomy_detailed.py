@@ -203,13 +203,13 @@ text_block = (
 )
 ax.text(k_prev - 0.48, -1.30, text_block, ha="left", va="top", fontsize=7.85, linespacing=1.25)
 ax.text(k_prev - 0.48, -5.20,
-        r"$a_k$: $k$-th classical CA number; $\times p$ means $a_{k+1}=p\,a_k$. "
+        r"$a_i$: $i$-th classical CA number; $\times p$ means $a_{i+1}=p\,a_i$. "
         r"$m_b=(Y_{5437}-Y_{5434})/(X_{5437}-X_{5434})$.",
         ha="left", va="top", fontsize=5.0, color="0.3")
 ax.set_xlim(k_prev - 0.55, k_next + 0.78)
 ax.set_ylim(-7.00, 6.30)
 ax.set_xticks(ks)
-ax.set_xlabel("CA index $k$", fontsize=8.4)
+ax.set_xlabel("CA index $i$", fontsize=8.4)
 ax.set_ylabel(r"$10^8\,[Y_k-Y_{5434}-m_b(X_k-X_{5434})]$", fontsize=7.8)
 ax.set_title(r"(c) Representative $L=1,2$ contact and triangular weight", fontsize=9.2)
 ax.grid(True, ls=":", lw=0.35, color="0.82")

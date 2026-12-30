@@ -142,7 +142,7 @@ ax_c.text(0.5 * (k_contact + k_next), ybar + 0.10, r"$L=2$", ha="center", va="bo
 ax_c.set_xlim(k_prev - 0.55, k_next + 0.65)
 ax_c.set_ylim(-1.25, 5.55)
 ax_c.set_xticks([k_prev, k_contact, k_skip, k_next])
-ax_c.set_xlabel("CA index $k$", fontsize=7.0)
+ax_c.set_xlabel("CA index $i$", fontsize=7.0)
 ax_c.set_ylabel(r"$10^8[Y_k-Y_{5434}-m_b(X_k-X_{5434})]$", fontsize=6.4)
 ax_c.set_title(r"(c) Representative $(m,n)=(1,2)$ contact", fontsize=8.2)
 ax_c.grid(True, ls=":", lw=0.35, color="0.82")
