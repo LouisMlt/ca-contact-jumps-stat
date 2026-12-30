@@ -1,6 +1,6 @@
 # Paper III working manuscript (v0.5)
 
-- `main.tex`, `main.pdf` — revised manuscript, **24 pages**: concise main text (pp. 1–15) plus Appendices A–D (pp. 16–24). The main text keeps the unconditional theorem $K_f(t)\to1\Rightarrow D_N\to0$ central, uses simplified Figures 1–2, and moves detailed numerics, the second-order slope expansion, the Lean comparison, and the conditional/near-critical model to appendices. `main_v0.4.tex` is the previous 17-page version; `main_v0.3.tex` is older.
+- `main.tex`, `main.pdf` — revised manuscript, **25 pages**: concise main text (pp. 1–15) plus Appendices A–D (pp. 16–25). The main text keeps the unconditional theorem $K_f(t)\to1\Rightarrow D_N\to0$ central, uses simplified Figures 1–2, and moves detailed numerics, the second-order slope expansion, the Lean comparison, and the conditional/near-critical model to appendices. `main_v0.4.tex` is the previous 17-page version; `main_v0.3.tex` is older.
 - `figures/figure3_contacts.pdf` — simplified main-text contact anatomy. Panels (a),(b) are the accepted actual-hull panels; panel (c) is the simplified representative $(m,n)=(1,2)$ contact $a_{5435}$.
 - `figures/figure4_critical_main.pdf` — simplified main-text figure for critical curvature, mean-margin collapse and contact sparsity through $z\le3\cdot10^7$.
 - `proposals/ca_anatomy_detailed.pdf` — detailed Figure 3 version retained in Appendix A (landscape), with full panel-(c) arithmetic and error statistics.
@@ -24,6 +24,7 @@ python3 proposals/make_ca_anatomy_detailed.py         # detailed Appendix Figure
 python3 proposals/make_figure4_critical_detailed.py   # ~1 min; detailed figure + NPZ data + JSON
 python3 proposals/make_figure4_main.py                # simplified main Figure 2 (uses the NPZ)
 python3 proposals/make_remainder_check.py             # Appendix B numerical table
+python3 proposals/scan_event_ties.py                  # ~1 min; event-coordinate tie scan through z<=3e7
 ```
 
-Legacy proposal scripts/files (`make_ca_anatomy.py`, `make_figure4_critical.py`, `local_maxima_demo.py`, `curvature_phase.*`, `mechanism.*`) are retained for provenance; the canonical manuscript assets are those listed above. All numerical results, data and scripts are intended to be committed to GitHub with this revision.
+Legacy proposal scripts/files (`make_ca_anatomy.py`, `make_figure4_critical.py`, `local_maxima_demo.py`, `curvature_phase.*`, `mechanism.*`) are retained for provenance; the canonical manuscript assets are those listed above. All numerical results, data and scripts are committed to GitHub with this revision. The event builder records one state per generated event; `scan_event_ties.py` documents the numerical tie scan and its limitation (it is not a proof that exact tied levels are absent).
