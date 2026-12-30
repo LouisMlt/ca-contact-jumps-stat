@@ -65,7 +65,7 @@ GitHub Actions public API check on 2026-12-30: workflow run for commit `c17d6892
 5. Theorem 5 declarations in Lean carry extra numeric side conditions `hc : 0 < ramanujanLowerConstant γ` and `hC : ramanujanLowerConstant γ ≤ ramanujanUpperConstant γ`; they were not packaged/discharged in the branch and must be supplied for the $c_1,c_2$ specialization.
 6. `Regular` in Lean requires $C^2$ and $f'>0$ on the whole ray from `log 55440`; the v0.3 phrase “on a tail” should be read with the global convention of §1–2 or a localized wrapper added.
 7. `audit/PaperIII.lean` does not individually audit `density_zero_of_slab_and_expansion`; add it explicitly or mark it transitively covered. The audited near-critical name is `transition_borel_chiSquaredOne`.
-8. Window-radius convention: Lean radius `Q` corresponds to manuscript $R=Q+1$; Lean zero-based vertex index `i` carries manuscript weight `i+1`. Appendix C now states this explicitly, and its declaration table is labeled as a selected map rather than an exhaustive one.
+8. Window-radius convention: the model declarations use Lean radius `Q` with manuscript $R=Q+1$; the CA window declarations name their parameter `R` and document radius `R+1` (manuscript $R_{\mathrm{man}}=r+1$ for Lean parameter $r$). Lean zero-based vertex index `i` carries manuscript weight `i+1`. Appendix C now states this explicitly, and its declaration table is labeled as a selected map rather than an exhaustive one.
 
 ## Palomar inventory on c17d689
 

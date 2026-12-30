@@ -79,6 +79,7 @@ $R_1=R-C_1$, and $R_2=R-C_1-C_t$.
 
 | $p$ range | pairs | RMS $R$ | RMS $C_1$ | RMS $R_1$ | RMS $R_2$ | RMS $L/p$ |
 |---|---:|---:|---:|---:|---:|---:|
+| $p<10^2$ | 11 | 0.0845 | 0.1178 | 0.0406 | 0.0567 | 0.1000 |
 | $10^2$--$10^3$ | 124 | 0.0815 | 0.0936 | 0.0231 | 0.0212 | 0.0180 |
 | $10^3$--$10^4$ | 1,029 | 0.0830 | 0.0850 | 0.00759 | 0.00363 | 0.00252 |
 | $10^4$--$10^5$ | 8,276 | 0.0690 | 0.0692 | 0.00227 | 0.000438 | 0.000326 |
@@ -86,7 +87,7 @@ $R_1=R-C_1$, and $R_2=R-C_1-C_t$.
 
 Over the full range, $\operatorname{corr}(R,C_1)=0.99972$; for $p\ge10^4$ it is $0.99994$, and
 $\operatorname{corr}(R-C_1,C_t)=0.973$. The size of $R_2$ is comparable to
-$L/p$, as predicted by (2). The early bin $10^2$--$10^3$ is outside the
+$L/p$, as predicted by (2). For $k=2$ and $k=3$, the aggregate $p\ge10^4$ check gives RMS$(R-C_1-C_t)=1.50\times10^{-4}$ and $1.47\times10^{-4}$, against RMS$(L/p)=1.13\times10^{-4}$. The bins below $10^3$ are outside the
 range where the smooth expansion is quantitatively accurate.
 
 In particular, the first-order theorem has a slow $O(1/\log p)$ error on

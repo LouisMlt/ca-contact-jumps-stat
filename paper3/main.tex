@@ -68,7 +68,7 @@ Musin's higher-order colossally abundant numbers \cite{musin1,musin2} are define
 
 The present work concerns the critical boundary of that model, not the endpoint $\alpha=1$. In the notation of \S\ref{sec:notations}, $f$ is increasing and twice continuously differentiable on a tail, $f'>0$, and $K_f(t)=-tf''(t)/f'(t)$. For powers $K_f=1-\alpha$; the principal families below have $K_f(t)\to1$. We fix $k\in\N^*$; $D_N$ is the nonreference contact fraction, and $L_j,W_j$ are the index and distinct prime-factor jumps.
 
-The principal result (Theorem~\ref{thm:main}) is $K_f(t)\to1\Rightarrow D_N\to0$, without RH, PG or cofinality. For cofinal critical contacts, Corollary~\ref{cor:faces} gives diverging mean lengths and jumps and asymptotic concentration of transition-weighted completed-face mass on $\{W_j\ge M\}$ for every fixed $M$; Corollary~\ref{cor:families} applies these conclusions to the principal families; RH is used there only for cofinality of $P_k$.
+The principal result (Theorem~\ref{thm:main}) is $K_f(t)\to1\Rightarrow D_N\to0$, without RH, PG or cofinality. For cofinal critical contacts, Corollary~\ref{cor:faces} gives diverging mean lengths and jumps and asymptotic concentration of transition-weighted completed-face mass on $\{W_j\ge M\}$ for every fixed $M$; Corollary~\ref{cor:families} applies these conclusions to the principal families; RH is used there for the hull identification and cofinality of $P_k$.
 
 The other results are as follows; here $C_N=ND_N$, $z_N$ is the CA event coordinate, and $H_i$ is the normalized supporting margin defined in \S\ref{sec:notations}.
 \begin{enumerate}
@@ -183,13 +183,13 @@ because $d'/d\to1$. The last logarithm is therefore $\kappa\log p/p+o(\log p/p)$
 \end{proof}
 
 \begin{remark}[Second-order refinement]\label{rem:secondorder}
-For $A_k(1,1/2)$, Appendix~\ref{app:remainder} proves the uniform clean-pair refinement
+Fix $k\in\N^*$ and $C>0$. For $A_k(1,1/2)$, Appendix~\ref{app:remainder} proves that, uniformly over consecutive untied first-prime events $p<q$ with no intervening exceptional edge and $q-p\le C\log p$,
 \[
 \frac p{\log p}\log\frac{s_q}{s_p}
 =K_f(p)-\frac{q-p}{\log p}
 +\frac{k}{\log p}-\frac{q-p}{(\log p)^2}
 +\left(\frac p{t_p}K_f(t_p)-K_f(p)\right)
-+O\!\left(\frac{\log p}{p}\right),
++O_{k,C}\!\left(\frac{\log p}{p}\right),
 \]
 where $t_p$ is the log-size immediately before the $p$-event. The $1/\log p$ term is structural and explains the slow finite-size error and accidental cancellations in numerical examples. It is not used in the proof of Theorem~\ref{thm:main}.
 \end{remark}
@@ -243,7 +243,7 @@ where $\nu_\ell$ counts distinct residues. We need the following fixed-order bou
 \sum_{\substack{1\le d_1,\ldots,d_r\le H\\d_i\ \mathrm{distinct}}}
 \mathfrak S(\{0,d_1,\ldots,d_r\})^2\ll_s H^r.
 \end{equation}
-Write $V(n)=n/\varphi(n)$. By [20, Lemmas 2.4--2.5], $\mathfrak S(\mathcal H)\ll_s\prod_{a<b}V(|d_a-d_b|)^s$ and, for every fixed integer $A\ge1$, $\sum_{n\le H}V(n)^A\ll_A H$. Let $N=s(s-1)/2$ and $w_{ab}=V(|d_a-d_b|)^s$. Since $(\prod_{j\le N}w_j)^2\le\max_j w_j^{2N}\le\sum_{j\le N}w_j^{2N}$, applying this with $A=2sN$ bounds the left side of \eqref{eq:singular} by a constant times $\sum_{a<b}\sum_{(d_1,\ldots,d_r)}V(|d_a-d_b|)^A$. For each fixed pair $a<b$, freezing all shifts except one member of the pair and using $\sum_{n\le H}V(n)^A\ll_A H$ bounds the tuple sum by $O_A(H^r)$, because each difference occurs at most twice. Summing the fixed number $N$ of pairs proves \eqref{eq:singular}.
+Write $V(n)=n/\varphi(n)$. By \cite{lichtman}, Lemmas 2.4--2.5, $\mathfrak S(\mathcal H)\ll_s\prod_{a<b}V(|d_a-d_b|)^s$ and, for every fixed integer $A\ge1$, $\sum_{n\le H}V(n)^A\ll_A H$. Let $N=s(s-1)/2$ and $w_{ab}=V(|d_a-d_b|)^s$. Since $(\prod_{j\le N}w_j)^2\le\max_j w_j^{2N}\le\sum_{j\le N}w_j^{2N}$, applying this with $A=2sN$ bounds the left side of \eqref{eq:singular} by a constant times $\sum_{a<b}\sum_{(d_1,\ldots,d_r)}V(|d_a-d_b|)^A$. For each fixed pair $a<b$, freezing all shifts except one member of the pair and using $\sum_{n\le H}V(n)^A\ll_A H$ bounds the tuple sum by $O_A(H^r)$, because each difference occurs at most twice. Summing the fixed number $N$ of pairs proves \eqref{eq:singular}.
 
 Cauchy--Schwarz bounds the sum of $\mathfrak S$ on the slab by $O_{r,K,v}((\eta+o(1)+1/\log X)^{1/2}H^r)$. Multiplying by the uniform sieve factor $X/(\log X)^s$ and using $H\ll_{r,K}\log X$ gives \eqref{eq:sieve} by the PNT. Counting all prime tuples is an upper bound for counting consecutive prime tuples; no lower-bound sieve or Hardy--Littlewood asymptotic is needed.
 \end{proof}
@@ -371,7 +371,7 @@ For every fixed $M\in\N^*$,
 \]
 \end{corollary}
 \begin{proof}
-Since $K_f(t)\to1>0$, $f''(t)<0$ eventually, so Lemma~\ref{lem:tie} validates the late notation and Theorem~\ref{thm:main} gives $D_N\to0$, hence $J/c_J\to0$. Telescoping gives $\sum_{j\le J}L_j=c_{J+1}-c_1$; Lemma~\ref{lem:gaps} bounds the cumulative difference by $o(c_{J+1})$ and the complementary transition mass by $MJ+o(c_{J+1})$. Division proves all claims. This is transition-rooted through completed faces; it does not assert contact-rooted divergence in probability. For $A_k,Q_k$, arbitrary cutoffs follow from the locality theorem in \S\ref{sec:quant}; this is not assumed for general critical families.
+Since $K_f(t)\to1>0$, $f''(t)<0$ eventually, so Lemma~\ref{lem:tie} validates the late notation and Theorem~\ref{thm:main} gives $D_N\to0$, hence $J/c_J\to0$. Telescoping gives $\sum_{j\le J}L_j=c_{J+1}-c_1$; Lemma~\ref{lem:gaps} bounds the cumulative difference by $o(c_{J+1})$ and the complementary transition mass by $O(MJ)+o(c_{J+1})$. Division proves all claims. This is transition-rooted through completed faces; it does not assert contact-rooted divergence in probability.
 \end{proof}
 
 
@@ -612,7 +612,7 @@ The main text uses simplified figures. This appendix retains the detailed versio
 \caption{Detailed critical-curvature figure through $z\le3\cdot10^7$. The ratio subpanel compares $\overline H_N$ with both $1/(2\sqrt{\log z_N})$ and $\Lambda_A(\log z_N)=1/(2\sqrt{\log z_N})-1/(2\log z_N)$; panel (c) also shows the diagnostic retaining the forced terminal hull vertex.}\label{fig:critical-detailed}
 \end{figure}
 
-For the extended computation through $z\le3\cdot10^7$, classical prime-power events are generated from the reference $55440$, with $t=\log n$ and $R=\log\rho$ accumulated event by event. The transformed coordinates are $X_i=\exp(\sqrt{\log t_i})$ and $Y_i=\rho(a_i)$, and the upper hull is computed online by high-precision cross multiplication (55 digits). At each recorded prefix, the forced terminal hull vertex is excluded. At an interior prefix contact with adjacent chord slopes $\mu_i,\mu_{i+1}$, the margin is $H_i=i(\log\mu_i-\log\mu_{i+1})$ using the manuscript index $i$; all noncontact states contribute $H_i=0$, and $D_N=C_N/N$ with $C_N$ the number of nonreference interior prefix contacts. Prefixes are recorded at every $N\le20{,}000$, at 4{,}000 geometrically spaced later prefixes, and at the cutoffs in Table~\ref{tab:critical-cutoffs}. One state is recorded per generated event. A scan of all $1{,}858{,}993$ adjacent event-coordinate pairs through $z\le3\cdot10^7$ found no equal coordinates, no absolute gap below $10^{-3}$, minimum absolute separation $1.357\times10^{-2}$ and minimum relative separation $1.87\times10^{-9}$; thus no tied level required an ordering decision at 55-digit precision. This scan is not a proof that exact tied levels are absent: if one occurred, the intermediate tied maximizers would have to be inserted explicitly. The computation is a finite-prefix construction, not an interval certificate or a certification of global contact membership.
+For the extended computation through $z\le3\cdot10^7$, classical prime-power events are generated from the reference $55440$, with $t=\log n$ and $R=\log\rho$ accumulated event by event. The transformed coordinates are $X_i=\exp(\sqrt{\log t_i})$ and $Y_i=\rho(a_i)$, and the upper hull is computed online by high-precision cross multiplication (55 digits). At each recorded prefix, the forced terminal hull vertex is excluded. At an interior prefix contact with adjacent chord slopes $\mu_i,\mu_{i+1}$, the margin is $H_i=i(\log\mu_i-\log\mu_{i+1})$ using the manuscript index $i$; all noncontact states contribute $H_i=0$, and $D_N=C_N/N$ with $C_N$ the number of nonreference interior prefix contacts. Prefixes are recorded at every $N\le20{,}000$, at 4{,}000 geometrically spaced later prefixes, and at the cutoffs in Table~\ref{tab:critical-cutoffs}. One state is recorded per generated event. A scan of all $1{,}858{,}992$ adjacent event-coordinate pairs through $z\le3\cdot10^7$ found no equal coordinates, no absolute gap below $10^{-3}$, minimum absolute separation $1.357\times10^{-2}$ and minimum relative separation $1.87\times10^{-9}$; thus no tied level required an ordering decision at 55-digit precision. This scan is not a proof that exact tied levels are absent: if one occurred, the intermediate tied maximizers would have to be inserted explicitly. The computation is a finite-prefix construction, not an interval certificate or a certification of global contact membership.
 
 \subsection{Original prefix computations}\label{subsec:original-numerics}
 For the original prefix computations, classical prime-power thresholds are generated through three cutoffs $z\le10^4,3\cdot10^4,10^5$; $t$ and $R=\log\rho$ are accumulated from the reference, and upper hulls are formed in the transformed coordinates by high-precision cross multiplication. Each cutoff is computed independently at 60 and 80 digits, and event ordering, record indices and hull memberships agree. The tie scan described above covers these ranges and found no tied level at the working precision. This is not an interval certificate. Every numerical hull is a finite-prefix hull: a global contact in the prefix must be a prefix contact, but the converse is not established.
@@ -648,14 +648,18 @@ Table~\ref{tab:counts} and Figure~\ref{fig:numerics} are obtained from these exa
 
 
 \begin{landscape}
+\pagestyle{empty}
 \begin{figure}[H]
 \centering
 \includegraphics[width=.98\linewidth]{proposals/ca_anatomy_detailed.pdf}
 \caption{Detailed contact anatomy. Panel (c) gives the full arithmetic for the representative $(1,2)$ contact $a_{5435}$: prime multipliers, normalized gaps, triangular weight, exact margin and first-order value, together with the configuration median error.}\label{fig:contacts-detailed}
 \end{figure}
 
+
 \begin{table}[H]
-\centering\small
+\centering\scriptsize
+\begin{minipage}{.48\linewidth}
+\centering
 \begin{tabular}{r|r|rrrrr}
 \hline
 $z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
@@ -665,6 +669,15 @@ $z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
 10,007 & 1,290 & 0.8896 & 0.1674 & 0.1390 & 0.1647 & 0.1105 \\
 29,989 & 3,334 & 0.8928 & 0.1650 & 0.1332 & 0.1557 & 0.1072 \\
 100,003 & 9,727 & 0.8961 & 0.1528 & 0.1230 & 0.1474 & 0.1039 \\
+\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}
+\centering
+\begin{tabular}{r|r|rrrrr}
+\hline
+$z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
+\hline
 299,993 & 26,192 & 0.8989 & 0.1422 & 0.1186 & 0.1408 & 0.1011 \\
 1,000,003 & 78,804 & 0.9017 & 0.1305 & 0.1122 & 0.1345 & 0.0983 \\
 3,000,017 & 217,275 & 0.9041 & 0.1237 & 0.1075 & 0.1295 & 0.0959 \\
@@ -672,17 +685,22 @@ $z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
 29,999,999 & 1,858,993 & 0.9085 & 0.1137 & 0.1004 & 0.1205 & 0.0915 \\
 \hline
 \end{tabular}
+\end{minipage}
 \caption{Recorded cutoffs for $A_1(1,1/2)$ through $z\le3\cdot10^7$. Here ``leading'' is $1/(2\sqrt{\log z_N})$ and $\Lambda_A=1/(2\sqrt{\log z_N})-1/(2\log z_N)$. The terminal hull vertex is excluded from $D_N$ and $\overline H_N$.}\label{tab:critical-cutoffs}
 \end{table}
 \end{landscape}
+\pagestyle{fancy}
 
 \begin{landscape}
+\pagestyle{empty}
 \begin{figure}[H]
 \centering
 \includegraphics[width=.98\linewidth]{proposals/figure4_validation.pdf}
-\caption{Exploratory predicted-versus-measured comparisons for formula (7) on clean blocks through $z\le10^5$. These plots are retained for provenance only; they are not used as evidence for the main theorem and are not part of the main-text Figure~\ref{fig:critical}.}\label{fig:validation-appendix}
+\caption{Exploratory predicted-versus-measured comparisons for the clean-pair expansion of Theorem~\ref{thm:expansion} on clean blocks through $z\le10^5$. These plots are retained for provenance only; they are not used as evidence for the main theorem and are not part of the main-text Figure~\ref{fig:critical}.}\label{fig:validation-appendix}
 \end{figure}
+
 \end{landscape}
+\pagestyle{fancy}
 
 
 \section{Second-order clean-pair expansion}\label{app:remainder}
@@ -719,12 +737,15 @@ The structural correction is $C_1=k/L-h/L^2=(kL-h)/L^2$; for $k=1$ it vanishes a
 \hline
 $p$ range & pairs & RMS $R$ & RMS $(R-C_1)$ & RMS $(R-C_1-C_t)$ & RMS $L/p$\\
 \hline
+$p<10^2$ & 11 & 0.0845 & 0.0406 & 0.0567 & 0.1000\\
+$10^2$--$10^3$ & 124 & 0.0815 & 0.0231 & 0.0212 & 0.0180\\
 $10^3$--$10^4$ & 1,029 & 0.0830 & 0.00759 & 0.00363 & 0.00252\\
 $10^4$--$10^5$ & 8,276 & 0.0690 & 0.00227 & 0.000438 & 0.000326\\
 $10^5$--$10^6$ & 68,606 & 0.0596 & 0.000710 & 0.0000575 & 0.0000400\\
 \hline
 \end{tabular}
 \end{center}
+For $k=2$ and $k=3$, the same aggregate check for $p\ge10^4$ gives RMS$(R-C_1-C_t)=1.50\times10^{-4}$ and $1.47\times10^{-4}$, respectively, against RMS$(L/p)=1.13\times10^{-4}$.
 This refinement is mathematically valuable as a uniform second-order statement: it explains the slow $O(1/\log p)$ finite-size error and why individual contacts can cancel accidentally. It is not needed for Theorem~\ref{thm:main}, changes no hypothesis, and is therefore kept in this appendix rather than in the main proof.
 
 \section{Comparison with the Lean formalization}\label{app:lean}
@@ -749,11 +770,11 @@ Numerical appendices & not formalized & external computations\\
 \end{center}
 Remaining reconciliation items are unchanged: external premises remain arguments rather than proved declarations; Lean's \texttt{Regular} uses the global ray from $\log55440$ whereas the manuscript says ``on a tail''; Corollary~\ref{cor:faces} lacks a single named wrapper; and Theorem~\ref{thm:pk} carries undischarged numeric side conditions.
 
-Indexing convention for the window results: the Lean radius parameter $Q$ corresponds to manuscript radius $R=Q+1$, and a Lean zero-based vertex index $i$ carries manuscript weight $i+1$. Exact fixed-window formulas must be reindexed before direct comparison with the manuscript displays.
+Indexing convention for the window results: in the model declarations the Lean parameter is $Q$ and the manuscript radius is $R=Q+1$. The CA window declarations instead name their Lean parameter $R$; denoting that Lean parameter by $r$, the manuscript radius is $R_{\mathrm{man}}=r+1$. A Lean zero-based vertex index $i$ carries manuscript weight $i+1$. Exact fixed-window formulas must be reindexed before direct comparison with the manuscript displays.
 
 \section{Conditional model and near-critical statistics}\label{app:conditional}
 \subsection{Conditional critical model under PG}\label{subsec:conditional-appendix}
-Everything in this section is conditional on the following fixed-block hypothesis and is independent of the proof of Theorem~\ref{thm:main}.
+The arithmetic conclusions of this subsection are conditional on the following fixed-block hypothesis and are independent of the proof of Theorem~\ref{thm:main}; the probabilistic model facts themselves are unconditional.
 
 \begin{hypothesis}[Fixed-block Poissonian prime-gap hypothesis (PG)]\label{hyp:pg}
 For every fixed $r\in\N^*$, if $p_j$ are the consecutive primes and $g_j=(p_{j+1}-p_j)/\log p_j$, the empirical law of $(g_j,\ldots,g_{j+r-1})$ through $j\le N$ converges weakly to the product of $r$ unit exponential laws.
@@ -795,7 +816,7 @@ where $e\sim\Exp(1)$ is the first increment. Therefore $q_R(\delta)=e^{-\delta}\
 A separate qualitative route needs only the known subcritical $d_R(\delta)\downarrow1-\delta$ for $\delta\in[0,1[$ (Vysotsky \cite{vys1}, equation (15); Paper II, Theorem 3). Monotonicity then gives $\lim_R d_R(1)\le1-\delta$ for all such $\delta$. Letting $\delta\uparrow1$ proves extinction. By countability and stationarity there is almost surely no bilateral global lattice contact at criticality. This is not a positive-intensity Borel renewal process.
 
 \begin{theorem}[Fixed-window convergence under PG]\label{thm:pg}
-Assume PG. Under the hypotheses of Theorem~\ref{thm:expansion}, for every fixed $R$, the empirical signed margin $Z_{i,R}$ converges in law to $Z_R(\kappa)$, the empirical fraction of nonnegative signed margins tends to $d_R(\kappa)$, and $\limsup_N D_N\le d_R(\kappa)$. If $\kappa\ge1$, then $D_N\longrightarrow0$. The same density conclusion holds for any subset of the full contact set, including a supporting-intercept restriction.
+Assume PG and $\kappa\ge0$. Under the hypotheses of Theorem~\ref{thm:expansion}, for every fixed $R$, the empirical signed margin $Z_{i,R}$ converges in law to $Z_R(\kappa)$, the empirical fraction of nonnegative signed margins tends to $d_R(\kappa)$, and $\limsup_N D_N\le d_R(\kappa)$. If $\kappa\ge1$, then $D_N\longrightarrow0$. The same density conclusion holds for any subset of the full contact set, including a supporting-intercept restriction.
 \end{theorem}
 \begin{proof}
 Fix $R$. Restrict first to clean fixed windows with bounded normalized prime gaps. Choosing a base slope $s_*$ and root prime $p$, \eqref{eq:expansion} gives
@@ -808,11 +829,11 @@ Since $i\sim p/\log p$, the empirical signed margin $Z_{i,R}$ converges to $Z_R(
 \[
 I_i\le J_{i,R},\qquad \frac1N\sum_{i\le N}J_{i,R}\longrightarrow d_R(\kappa).
 \]
-The finitely many initial roots without a full left window can be discarded. Thus $\limsup_N D_N\le d_R(\kappa)\le d_R(1)$. Proposition~\ref{prop:rate} gives zero upon sending $R\to+\infty$. The argument uses only the ordered limits $N\to+\infty$ at fixed $R$, then $R\to+\infty$. No growing-window PG, conservation, or critical renewal theorem enters.
+The finitely many initial roots without a full left window can be discarded, giving $\limsup_N D_N\le d_R(\kappa)$. If $\kappa\ge1$, monotonicity gives $d_R(\kappa)\le d_R(1)$, and Proposition~\ref{prop:rate} then gives zero upon sending $R\to+\infty$; for $0\le\kappa<1$ no density-zero conclusion is drawn. The argument uses only the ordered limits $N\to+\infty$ at fixed $R$, then $R\to+\infty$. No growing-window PG, conservation, or critical renewal theorem enters.
 \end{proof}
 
 
-Theorem~\ref{thm:pg} was the first route to critical sparsity in the critical regime. For $\kappa=1$, Theorem~\ref{thm:main} now gives the stronger conclusion $D_N\to0$ unconditionally; the conditional statement remains useful only for the exact fixed-window model limits, not for the sparsity theorem.
+Theorem~\ref{thm:pg} was the first route to critical sparsity in the critical regime. For $\kappa=1$, Theorem~\ref{thm:main} now gives the stronger conclusion $D_N\to0$ unconditionally; the conditional statement remains useful only for the fixed-window signed-margin and nonnegative-margin limits, not for the sparsity theorem.
 
 
 \subsection{Near-critical model statistics and scales}\label{subsec:nearcritical-appendix}

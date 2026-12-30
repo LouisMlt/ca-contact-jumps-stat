@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 4 proposal: quantitative validation of formula (7)."""
+"""Figure 4 proposal: quantitative validation of the clean-pair expansion."""
 import importlib.util, math, statistics
 from pathlib import Path
 import mpmath as mp
@@ -84,11 +84,11 @@ for grp in range(3):
 lo, hi = 1e-3, 7.0
 ax.plot([lo, hi], [lo, hi], "--", color="black", lw=0.8, label=r"identity $y=x$")
 ax.scatter([highlight["pred"]], [highlight["H"]], marker="*", s=95, facecolors="white",
-           edgecolors="black", linewidths=0.9, zorder=5, label=r"$a_{9152}$ example (Fig. 3c)")
+           edgecolors="black", linewidths=0.9, zorder=5, label=r"$a_{9152}$ example")
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
 ax.set_aspect("equal", adjustable="box")
-ax.set_xlabel(r"predicted $H_i^{\mathrm{pred}}$ from formula (7)")
+ax.set_xlabel(r"predicted $H_i^{\mathrm{pred}}$ from Theorem 1 expansion")
 ax.set_ylabel(r"measured $H_i$ from hull slopes")
 ax.set_title("(a) Predicted versus measured supporting margins", fontsize=8.5)
 ax.grid(True, which="major", ls=":", lw=0.35, color="0.82")

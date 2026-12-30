@@ -26,7 +26,7 @@ plt.rcParams.update({
     "ps.fonttype": 42,
 })
 
-fig, axes = plt.subplots(1, 3, figsize=(12.6, 3.9), gridspec_kw={"width_ratios": [1.18, 1.0, 1.68]})
+fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.8), gridspec_kw={"width_ratios": [1.18, 1.0, 1.68]})
 
 # ===========================================================================
 # Panel (a): actual hull on A1(1,1/2), z <= 30000, CA vertices 18..53
@@ -51,12 +51,12 @@ ax.plot(cxs, cres, color="black", lw=1.0, marker="o", ms=3.4, mfc="black", label
 for k, (a, b) in enumerate(zip(contacts, contacts[1:])):
     mx = 0.5 * (cxs[k] + cxs[k+1])
     my = 0.5 * (cres[k] + cres[k+1]) + 4.3
-    ax.text(mx, my, f"$L={b-a}$", ha="center", va="bottom", fontsize=6.0)
-ax.set_xlabel(r"$X_i-X_{18}$,  $X_i=\exp(\sqrt{\log t_i})$", fontsize=7.2)
+    ax.text(mx, my, f"$L={b-a}$", ha="center", va="bottom", fontsize=8.2)
+ax.set_xlabel(r"$X_i-X_{18}$,  $X_i=\exp(\sqrt{\log t_i})$", fontsize=8.2)
 ax.set_ylabel("height above window chord ($10^{-3}$)")
-ax.set_title(r"(a) Actual hull, $A_1(1,1/2)$, $z\leq 3\cdot10^4$", fontsize=8.3)
+ax.set_title(r"(a) Actual hull, $A_1(1,1/2)$, $z\leq 3\cdot10^4$", fontsize=9.2)
 ax.set_ylim(-2, max(res) + 13)
-ax.legend(fontsize=6.0, loc="lower right", frameon=True, edgecolor="0.75")
+ax.legend(fontsize=8.2, loc="lower right", frameon=True, edgecolor="0.75")
 ax.grid(True, ls=":", lw=0.35, color="0.8")
 
 # ===========================================================================
@@ -78,12 +78,12 @@ rpts = [float((Y[i] - (y0 + slope2 * (X[i] - x0))) * 1000) for i in pts]
 ax.plot(pxs, rpts, color="black", lw=1.4, marker="o", ms=4.0, mfc="black",
         label="two adjacent hull chords")
 ax.annotate(r"$a_{31}$", xy=(pxs[0], rpts[0]), xytext=(-2, 11), textcoords="offset points",
-            ha="center", va="bottom", fontsize=6.8)
+            ha="center", va="bottom", fontsize=7.8)
 ax.annotate(r"$a_{38}$ (contact)", xy=(pxs[1], rpts[1]), xytext=(-58, 7), textcoords="offset points",
             ha="left", va="bottom", fontsize=6.6,
             arrowprops=dict(arrowstyle="->", lw=0.5, shrinkA=2, shrinkB=2))
 ax.annotate(r"$a_{40}$", xy=(pxs[2], rpts[2]), xytext=(8, -3), textcoords="offset points",
-            ha="left", va="top", fontsize=6.8)
+            ha="left", va="top", fontsize=7.8)
 muL = float((Y[c] - Y[c1]) / (X[c] - X[c1]))
 muR = float((Y[c2] - Y[c]) / (X[c2] - X[c]))
 H38 = float((c + 1) * (mp.log(muL) - mp.log(muR)))
@@ -93,14 +93,14 @@ text_box = (
     r"$H_{38}=38\,\log(\mu_L/\mu_R)$" "\n"
     rf"$={H38:.3f}$"
 )
-ax.text(0.98, 0.04, text_box, transform=ax.transAxes, ha="right", va="bottom", fontsize=6.1,
+ax.text(0.98, 0.04, text_box, transform=ax.transAxes, ha="right", va="bottom", fontsize=8.2,
         bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="0.7", lw=0.5))
-ax.set_xlabel(r"$X_i-X_{31}$", fontsize=7.2)
-ax.set_ylabel(r"height above chord $a_{31}a_{40}$ ($10^{-3}$)", fontsize=7.6)
-ax.set_title(r"(b) One contact: adjacent chords and $H_{38}$", fontsize=8.3)
+ax.set_xlabel(r"$X_i-X_{31}$", fontsize=8.2)
+ax.set_ylabel(r"height above chord $a_{31}a_{40}$ ($10^{-3}$)", fontsize=8.4)
+ax.set_title(r"(b) One contact: adjacent chords and $H_{38}$", fontsize=9.2)
 ax.set_xlim(min(xs_b) - 0.04, max(xs_b) + 0.14)
 ax.set_ylim(min(res2) - 3, max(res2) + 4.5)
-ax.legend(fontsize=5.8, loc="upper left", frameon=True, edgecolor="0.75")
+ax.legend(fontsize=7.0, loc="upper left", frameon=True, edgecolor="0.75")
 ax.grid(True, ls=":", lw=0.35, color="0.8")
 
 # ===========================================================================
@@ -162,33 +162,33 @@ ax.plot([k_prev, k_contact, k_next], [ys_c[0], ys_c[1], ys_c[3]], "o",
 ax.plot([k_skip], [ys_c[2]], "o", ms=5.2, mfc="white", mec="black", mew=1.0, zorder=4)
 # point labels
 ax.annotate(r"$a_{5434}$", (k_prev, ys_c[0]), xytext=(-4, 7), textcoords="offset points",
-            ha="right", va="bottom", fontsize=6.4)
+            ha="right", va="bottom", fontsize=8.4)
 ax.annotate(r"$a_{5435}$" + "\n(contact)", (k_contact, ys_c[1]), xytext=(-2, 8),
-            textcoords="offset points", ha="center", va="bottom", fontsize=6.2)
+            textcoords="offset points", ha="center", va="bottom", fontsize=7.4)
 ax.annotate(r"$a_{5436}$" + "\n(skipped)", (k_skip, ys_c[2]), xytext=(-4, -9),
-            textcoords="offset points", ha="right", va="top", fontsize=6.2)
+            textcoords="offset points", ha="right", va="top", fontsize=7.4)
 ax.annotate(r"$a_{5437}$", (k_next, ys_c[3]), xytext=(5, 6), textcoords="offset points",
-            ha="left", va="bottom", fontsize=6.4)
+            ha="left", va="bottom", fontsize=8.4)
 # gap and supporting-chord annotations
 ax.text(k_skip + 0.16, 0.72, "below chord", ha="left", va="center", fontsize=4.9,
         color="0.25", bbox=dict(fc="white", ec="none", pad=0.2, alpha=0.75))
-ax.text(k_skip + 0.10, 1.94, r"$\mu_R$", ha="center", va="bottom", fontsize=6.2,
+ax.text(k_skip + 0.10, 1.94, r"$\mu_R$", ha="center", va="bottom", fontsize=7.4,
         bbox=dict(fc="white", ec="none", pad=0.25))
 # prime multipliers on edges (s_1,s_2 are the two right-face elementary slopes)
-ax.text(k_prev + 0.48, 1.90, r"$\times 52103$", ha="center", va="bottom", fontsize=6.0,
+ax.text(k_prev + 0.48, 1.90, r"$\times 52103$", ha="center", va="bottom", fontsize=8.2,
         bbox=dict(fc="white", ec="none", pad=0.3))
-ax.text(k_contact + 0.42, 2.05, r"$\times 52121\;(s_1)$", ha="center", va="bottom", fontsize=5.8,
+ax.text(k_contact + 0.42, 2.05, r"$\times 52121\;(s_1)$", ha="center", va="bottom", fontsize=7.0,
         bbox=dict(fc="white", ec="none", pad=0.3))
-ax.text(k_skip + 0.48, -0.48, r"$\times 52127\;(s_2)$", ha="center", va="top", fontsize=5.8,
+ax.text(k_skip + 0.48, -0.48, r"$\times 52127\;(s_2)$", ha="center", va="top", fontsize=7.0,
         bbox=dict(fc="white", ec="none", pad=0.3))
 # face-length brackets
 ybar = 4.90
 ax.annotate("", xy=(k_prev, ybar), xytext=(k_contact, ybar),
             arrowprops=dict(arrowstyle="<->", lw=0.55))
-ax.text(0.5 * (k_prev + k_contact), ybar + 0.12, r"$L=1$", ha="center", va="bottom", fontsize=6.5)
+ax.text(0.5 * (k_prev + k_contact), ybar + 0.12, r"$L=1$", ha="center", va="bottom", fontsize=7.7)
 ax.annotate("", xy=(k_contact, ybar), xytext=(k_next, ybar),
             arrowprops=dict(arrowstyle="<->", lw=0.55))
-ax.text(0.5 * (k_contact + k_next), ybar + 0.12, r"$L=2$", ha="center", va="bottom", fontsize=6.5)
+ax.text(0.5 * (k_contact + k_next), ybar + 0.12, r"$L=2$", ha="center", va="bottom", fontsize=7.7)
 # explanatory text below the geometry
 text_block = (
     r"$g_0=(52121-52103)/\log 52103=1.6573,\quad "
@@ -196,22 +196,22 @@ text_block = (
     r"right chord ($L=2$): $\mu_R\simeq\frac{s_1+s_2}{2}"
     r"\ \Rightarrow\ \log\mu_R\simeq\log s_1+\frac{1}{2}\log\frac{s_2}{s_1}$" "\n"
     r"$K_f(p)=1-\frac{1}{2\sqrt{u}}+\frac{1}{2u}=0.8943,\quad u=\log\log a_{5435}$" "\n"
-    rf"first-order (7): $H_{{5435}}\simeq g_0-K_f(p)-\frac{{1}}{{2}}\left(K_f(p)-g_1\right)={H_pred:.4f}$" "\n"
+    rf"first-order (Thm. 1): $H_{{5435}}\simeq g_0-K_f(p)-\frac{{1}}{{2}}\left(K_f(p)-g_1\right)={H_pred:.4f}$" "\n"
     rf"exact supporting margin: $H_{{5435}}=5435\,\log(\mu_L/\mu_R)={H_meas:.4f}$" "\n"
     rf"$|H^{{\rm exact}}-H^{{(1)}}|={abs(H_meas-H_pred):.4f}$ "
     r"(median for $(m,n)=(1,2)$ at $z\leq10^5$: $0.115$)"
 )
-ax.text(k_prev - 0.48, -1.30, text_block, ha="left", va="top", fontsize=5.55, linespacing=1.35)
+ax.text(k_prev - 0.48, -1.30, text_block, ha="left", va="top", fontsize=7.85, linespacing=1.25)
 ax.text(k_prev - 0.48, -5.20,
         r"$a_k$: $k$-th classical CA number; $\times p$ means $a_{k+1}=p\,a_k$. "
         r"$m_b=(Y_{5437}-Y_{5434})/(X_{5437}-X_{5434})$.",
         ha="left", va="top", fontsize=5.0, color="0.3")
 ax.set_xlim(k_prev - 0.55, k_next + 0.78)
-ax.set_ylim(-6.05, 5.70)
+ax.set_ylim(-7.00, 6.30)
 ax.set_xticks(ks)
-ax.set_xlabel("CA index $k$", fontsize=7.6)
-ax.set_ylabel(r"$10^8\,[Y_k-Y_{5434}-m_b(X_k-X_{5434})]$", fontsize=6.8)
-ax.set_title(r"(c) Representative $L=1,2$ contact and triangular weight", fontsize=8.3)
+ax.set_xlabel("CA index $k$", fontsize=8.4)
+ax.set_ylabel(r"$10^8\,[Y_k-Y_{5434}-m_b(X_k-X_{5434})]$", fontsize=7.8)
+ax.set_title(r"(c) Representative $L=1,2$ contact and triangular weight", fontsize=9.2)
 ax.grid(True, ls=":", lw=0.35, color="0.82")
 
 fig.tight_layout(pad=0.4)

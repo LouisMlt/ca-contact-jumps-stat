@@ -196,7 +196,7 @@ text_block = (
     r"right chord ($L=2$): $\mu_R\simeq\frac{s_1+s_2}{2}"
     r"\ \Rightarrow\ \log\mu_R\simeq\log s_1+\frac{1}{2}\log\frac{s_2}{s_1}$" "\n"
     r"$K_f(p)=1-\frac{1}{2\sqrt{u}}+\frac{1}{2u}=0.8943,\quad u=\log\log a_{5435}$" "\n"
-    rf"first-order (7): $H_{{5435}}\simeq g_0-K_f(p)-\frac{{1}}{{2}}\left(K_f(p)-g_1\right)={H_pred:.4f}$" "\n"
+    rf"first-order (Thm. 1): $H_{{5435}}\simeq g_0-K_f(p)-\frac{{1}}{{2}}\left(K_f(p)-g_1\right)={H_pred:.4f}$" "\n"
     rf"exact supporting margin: $H_{{5435}}=5435\,\log(\mu_L/\mu_R)={H_meas:.4f}$" "\n"
     rf"$|H^{{\rm exact}}-H^{{(1)}}|={abs(H_meas-H_pred):.4f}$ "
     r"(median for $(m,n)=(1,2)$ at $z\leq10^5$: $0.115$)"
