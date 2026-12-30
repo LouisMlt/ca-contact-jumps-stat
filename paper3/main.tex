@@ -611,7 +611,7 @@ The main text uses simplified figures. This appendix retains the detailed versio
 \end{figure}
 
 \subsection{Original prefix computations}\label{subsec:original-numerics}
-The script \texttt{make\_figure2.py} generates classical prime-power thresholds through three cutoffs $z\le10^4,3\cdot10^4,10^5$, accumulates $t$ and $R=\log\rho$ from the reference, and forms upper hulls in the transformed coordinates by high-precision cross multiplication. Each cutoff is computed independently at 60 and 80 digits; event ordering, record indices and hull memberships agree, and unresolved near-ties stop the program rather than choosing a tie order. This is not an interval certificate. Every numerical hull is a finite-prefix hull: a global contact in the prefix must be a prefix contact, but the converse is not established.
+The accompanying reproduction code generates classical prime-power thresholds through three cutoffs $z\le10^4,3\cdot10^4,10^5$, accumulates $t$ and $R=\log\rho$ from the reference, and forms upper hulls in the transformed coordinates by high-precision cross multiplication. Each cutoff is computed independently at 60 and 80 digits; event ordering, record indices and hull memberships agree, and unresolved near-ties stop the program rather than choosing a tie order. This is not an interval certificate. Every numerical hull is a finite-prefix hull: a global contact in the prefix must be a prefix contact, but the converse is not established.
 
 For $u^k$ abscissas the extra test for $P_k$ is that the largest supporting slope available at the candidate is at least $Y/X$, which is precisely the nonpositive-intercept condition. We use $k=1$ to compare the power and critical families, and $k=2$ for the second maximum-preserving family.
 
@@ -635,7 +635,7 @@ Cutoff & CA states & Power & $A_1(1,1/2)$ & $Q_1(1,2)$ & $P_1$ & $P_2$\\
 \caption{Actual CA prefix computations, drawn in black and white. Top left: candidate fractions at the three cutoffs $z=10^4,3\cdot10^4,10^5$. Top right: tail fractions of the distinct prime-factor jump size at $z=10^5$. Bottom left: all prefix states in detrended coordinates $\rho-e^{\gamma}u$ against $u=\log t$, with the intercept-eligible $P_1$ candidates marked. Bottom right: Robin quotient deficit $e^{\gamma}-G$ against CA index, with strict CA-tail records and $P_1$ candidates indicated. None of the candidate sets is certified globally.}\label{fig:numerics}
 \end{figure}
 
-Table~\ref{tab:counts} and Figure~\ref{fig:numerics} are reproduced by \texttt{make\_figure2.py} using exact prime-power events; the small range of $u$ reached cannot establish asymptotic rate predictions.
+Table~\ref{tab:counts} and Figure~\ref{fig:numerics} are reproduced by the accompanying code using exact prime-power events; the small range of $u$ reached cannot establish asymptotic rate predictions.
 
 
 
@@ -668,7 +668,7 @@ $z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
 29,999,999 & 1,858,993 & 0.9085 & 0.1137 & 0.1004 & 0.1205 & 0.0915 \\
 \hline
 \end{tabular}
-\caption{Recorded cutoffs for $A_1(1,1/2)$ through $z\le3\cdot10^7$. Here ``leading'' is $1/(2\sqrt{\log z_N})$ and $\Lambda_A=1/(2\sqrt{\log z_N})-1/(2\log z_N)$. The terminal hull vertex is excluded from $D_N$ and $\overline H_N$. Full data: \texttt{paper3/proposals/figure4\_critical\_data.npz} and \texttt{paper3/proposals/figure4\_critical\_summary.json}.}\label{tab:critical-cutoffs}
+\caption{Recorded cutoffs for $A_1(1,1/2)$ through $z\le3\cdot10^7$. Here ``leading'' is $1/(2\sqrt{\log z_N})$ and $\Lambda_A=1/(2\sqrt{\log z_N})-1/(2\log z_N)$. The terminal hull vertex is excluded from $D_N$ and $\overline H_N$. Full data and reproduction notes are in the accompanying repository.}\label{tab:critical-cutoffs}
 \end{table}
 \end{landscape}
 
@@ -680,7 +680,7 @@ $z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
 \end{figure}
 \end{landscape}
 
-All numerical scripts and data are in \texttt{paper3/scripts/} and \texttt{paper3/proposals/}; see \texttt{paper3/README.md} for reproduction commands.
+All numerical code and data are in the accompanying repository, with reproduction commands in its notes.
 
 \section{Second-order clean-pair expansion}\label{app:remainder}
 \begin{lemma}[Second-order expansion for $A_k(1,1/2)$]\label{lem:secondorder}
@@ -722,7 +722,7 @@ $10^5$--$10^6$ & 68,606 & 0.0596 & 0.000710 & 0.0000575 & 0.0000400\\
 \hline
 \end{tabular}
 \end{center}
-This refinement is mathematically valuable as a uniform second-order statement: it explains the slow $O(1/\log p)$ finite-size error and why individual contacts can cancel accidentally. It is not needed for Theorem~\ref{thm:main}, changes no hypothesis, and is therefore kept in this appendix rather than in the main proof. Reproduction: \texttt{paper3/proposals/make\_remainder\_check.py}.
+This refinement is mathematically valuable as a uniform second-order statement: it explains the slow $O(1/\log p)$ finite-size error and why individual contacts can cancel accidentally. It is not needed for Theorem~\ref{thm:main}, changes no hypothesis, and is therefore kept in this appendix rather than in the main proof. Reproduction code and numerical checks are in the accompanying repository.
 
 \section{Comparison with the Lean formalization}\label{app:lean}
 The branch \texttt{paper-iii-critical} at \texttt{c17d689} formalizes an earlier statement architecture. Its CI workflow completed successfully; no new kernel replay is claimed for this v0.5 presentation. The declaration-level comparison is:
@@ -744,7 +744,7 @@ Numerical appendices & none & external scripts/data\\
 \hline
 \end{tabular}
 \end{center}
-Remaining reconciliation items are unchanged: external premises remain arguments rather than proved declarations; Lean's \texttt{Regular} uses the global ray from $\log55440$ whereas the manuscript says ``on a tail''; Corollary~\ref{cor:faces} lacks a single named wrapper; and Theorem~\ref{thm:pk} carries undischarged numeric side conditions. The full declaration map is in \texttt{paper3/LEAN\_CROSSWALK.md}.
+Remaining reconciliation items are unchanged: external premises remain arguments rather than proved declarations; Lean's \texttt{Regular} uses the global ray from $\log55440$ whereas the manuscript says ``on a tail''; Corollary~\ref{cor:faces} lacks a single named wrapper; and Theorem~\ref{thm:pk} carries undischarged numeric side conditions. The full declaration map is in the accompanying repository notes.
 
 \section{Conditional model and near-critical statistics}\label{app:conditional}
 \subsection{Conditional critical model under PG}\label{subsec:conditional-appendix}
