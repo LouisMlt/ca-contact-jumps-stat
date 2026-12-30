@@ -1,0 +1,61 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\tikzset{
+  box/.style={draw, line width=0.6pt, fill=white, align=center, inner sep=5pt,
+              font=\small, minimum height=1.05cm},
+  main/.style={box, line width=1.2pt, inner sep=6pt},
+  dashbox/.style={box, dashed},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.55pt},
+}
+\begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{tikzpicture}[node distance=0.55cm and 0.55cm]
+\node[box, text width=9.9cm] (L1)
+ {Classical CA transitions, threshold coordinates and PNT estimates\\[1pt]
+  {\footnotesize Lemma 1}};
+\node[box, text width=9.9cm, below=of L1] (T1)
+ {Curvature and clean-prime slope expansion\\[1pt]
+  {\footnotesize Theorem 1}};
+\node[box, text width=5.75cm, below left=0.55cm and -1.4cm of T1] (C1)
+ {Deterministic margin collapse\\[1pt]
+  {\footnotesize Lemma 3}};
+\node[box, text width=5.75cm, below right=0.55cm and -1.4cm of T1] (C2)
+ {Upper-bound sieve \mbox{anti-concentration}\\[1pt]
+  {\footnotesize Lemma 2}};
+\node[main, text width=12.0cm, below=1.25cm of $(C1)!0.5!(C2)$] (T2)
+ {\textbf{Unconditional critical sparsity}\\[2pt]
+  \(K_f(t)\longrightarrow1\quad\Longrightarrow\quad D_N\longrightarrow0\)\\[1pt]
+  {\footnotesize Theorem 2 (no RH, no PG, no cofinality)}};
+\node[box, text width=5.75cm, below left=0.55cm and -1.4cm of T2] (E1)
+ {Completed faces: mean lengths and jumps diverge\\[1pt]
+  {\footnotesize Corollary 1}};
+\node[box, text width=5.75cm, below right=0.55cm and -1.4cm of T2] (E2)
+ {Principal families $A_k,Q_k,P_k$: zero density and cofinal jumps\\[1pt]
+  {\footnotesize Corollary 2}};
+\draw[arr] (L1) -- (T1);
+\draw[arr] (T1.south) ++(-1.0,0) -- ++(0,-0.22) -| (C1.north);
+\draw[arr] (T1.south) ++(1.0,0) -- ++(0,-0.22) -| (C2.north);
+\draw[arr] (C1.south) -- (C1.south |- T2.north);
+\draw[arr] (C2.south) -- (C2.south |- T2.north);
+\draw[arr] (T2.south -| E1.north) -- (E1.north);
+\draw[arr] (T2.south -| E2.north) -- (E2.north);
+
+% Separate routes, placed in a framed band below
+\node[box, text width=4.55cm, below=0.85cm of E1.south west, anchor=north west] (F)
+ {Short prime clusters (Mastrostefano)\\ and tie exclusion\\[1pt]
+  {\footnotesize Theorem 3: unbounded jumps for $\kappa>0$}};
+\node[dashbox, text width=4.55cm, right=0.35cm of F.north east, anchor=north west] (G)
+ {Conditional on PG\\[1pt]
+  {\footnotesize Theorem 6 and Proposition 2:\\ fixed-window model limit}};
+\node[box, text width=4.55cm, right=0.35cm of G.north east, anchor=north west] (H)
+ {Under RH\\[1pt]
+  {\footnotesize Theorems 4--5: quantitative\\ bounds for $A_k,Q_k,P_k$}};
+\node[draw, line width=0.4pt, inner sep=5pt, fit=(F)(G)(H),
+      label={[font=\footnotesize]above:Separate routes, not used in the central proof}] (band) {};
+\end{tikzpicture}
+\end{document}

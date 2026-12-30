@@ -1,0 +1,51 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+% ---------- Panel (a) ----------
+\begin{scope}
+\node[anchor=west,font=\small\bfseries] at (0,3.85) {(a) Normalized curvature and the critical boundary};
+\draw[->,line width=0.5pt] (0,0) -- (6.35,0) node[below left=1pt] {$t$};
+\draw[->,line width=0.5pt] (0,0) -- (0,3.25) node[left=2pt,anchor=south,rotate=90] {$K_f(t)$};
+\draw[dashed,line width=0.7pt] (0,2.50) -- (6.25,2.50);
+\node[anchor=south west,font=\footnotesize] at (0.05,2.52) {$K=1$};
+\draw[line width=0.9pt] (0.25,1.55) -- (5.9,1.55);
+\draw[line width=0.9pt,dashed] plot[smooth,domain=0.30:6.15,samples=80] (\x,{2.50-0.85*exp(-0.60*\x)});
+\draw[line width=0.9pt,dotted] plot[smooth,domain=0.30:6.15,samples=80] (\x,{2.50-0.90*exp(-0.28*\x)});
+\draw[line width=0.85pt,dashdotted] plot[smooth,domain=0.30:6.15,samples=80] (\x,{2.50-1.05/(1+0.55*\x)});
+\draw[line width=0.8pt] plot[smooth,domain=0.30:6.15,samples=60] (\x,{3.02+0.22*exp(-0.25*\x)});
+% legend to the right
+\begin{scope}[xshift=6.95cm]
+\draw[line width=0.9pt] (0,2.95)--(0.8,2.95); \node[anchor=west] at (0.9,2.95) {$t^\alpha$: $K=1-\alpha<1$ [4]};
+\draw[line width=0.9pt,dashed] (0,2.50)--(0.8,2.50); \node[anchor=west] at (0.9,2.50) {$e^{au^\beta}$ ($A_k$)};
+\draw[line width=0.9pt,dotted] (0,2.05)--(0.8,2.05); \node[anchor=west] at (0.9,2.05) {$e^{a(\log u)^\eta}$ ($Q_k$)};
+\draw[line width=0.85pt,dashdotted] (0,1.60)--(0.8,1.60); \node[anchor=west] at (0.9,1.60) {$u^k$ ($P_k$)};
+\draw[line width=0.8pt] (0,1.15)--(0.8,1.15); \node[anchor=west] at (0.9,1.15) {$\kappa>1$: no contacts};
+\node[anchor=west,font=\footnotesize,align=left] at (0,0.45) {All curves approach $K=1$\\ except the supercritical one.};
+\end{scope}
+\end{scope}
+% ---------- Panel (b) ----------
+\begin{scope}[yshift=-5.4cm]
+\node[anchor=west,font=\small\bfseries] at (0,3.85) {(b) Critical phase diagram};
+\draw[->,line width=0.5pt] (0,0) -- (6.35,0) node[below left=1pt] {$\kappa$};
+\draw[->,line width=0.5pt] (0,0) -- (0,3.25) node[left=2pt,anchor=south,rotate=90] {contact density};
+\draw[line width=0.9pt] (0.35,2.95) -- (3.05,0.07);
+\draw[dashed,line width=0.65pt] (3.05,0) -- (3.05,3.18);
+\node[anchor=south west,font=\footnotesize] at (3.08,3.16) {$\kappa=1$};
+\fill (3.05,0.05) circle (1.7pt);
+\draw[->,line width=0.55pt] (0.8,1.15) -- (2.88,0.28);
+\draw[->,line width=0.55pt] (1.5,1.75) -- (2.88,0.35);
+% legend to the right
+\begin{scope}[xshift=6.95cm]
+\draw[line width=0.9pt] (0,2.80)--(0.8,2.45); \node[anchor=west,align=left] at (0.9,2.65) {subcritical power case [4]:\\ $D_N\to\alpha=1-\kappa$};
+\draw[dashed,line width=0.65pt] (0,2.05)--(0.8,2.05); \node[anchor=west,align=left] at (0.9,2.05) {$\kappa=1$: $D_N\to0$\\ (Theorem 2)};
+\draw[->,line width=0.55pt] (0,1.45)--(0.8,1.45); \node[anchor=west,align=left] at (0.9,1.45) {$A_k,Q_k,P_k$ approach $\kappa=1$\\ (RH only for $P_k$ cofinality)};
+\node[anchor=west,align=left] at (0.9,0.80) {$\kappa>1$: no upper contacts};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

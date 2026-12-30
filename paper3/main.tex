@@ -1,0 +1,869 @@
+% Critical Contact Sets of Higher-Order Colossally Abundant Numbers
+% Working revision v0.5: concise main text, simplified figures, detailed numerical/remainder/Lean appendices.
+% Style and margins follow Paper I (Hexagon 2612.07269v1).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18.5mm,top=21mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{mdframed}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titling}
+\setlength{\droptitle}{-2.8em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Critical contact sets of CA numbers}
+\fancyhead[R]{\small L. Milhiet}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CA}{\mathrm{CA}}
+\newcommand{\XA}{\mathrm{XA}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\Li}{\operatorname{Li}}
+\title{Critical Contact Sets of Higher-Order Colossally Abundant Numbers:\\Curvature, Sparsity and Robin Records}
+\author{Louis Milhiet}
+\date{December 2026}
+\hypersetup{
+  pdftitle={Critical Contact Sets of Higher-Order Colossally Abundant Numbers: Curvature, Sparsity and Robin Records},
+  pdfauthor={Louis Milhiet},
+  pdfsubject={Independent researcher; ORCID: 0009-0008-0059-3244; 2020 MSC: Primary 11N64; Secondary 11A25, 11N36, 11N05, 60K05},
+  pdfkeywords={colossally abundant numbers, critical curvature, contact density, sieve methods, Robin's inequality, prime gaps}
+}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+We study fixed-level upper supporting contacts of the complete classical colossally abundant sequence after a change of abscissa $f(\log n)$, retaining all states at tied parameters. With
+\[
+K_f(t):=-\frac{tf''(t)}{f'(t)},\qquad
+K_f(t)\longrightarrow1\quad\Longrightarrow\quad D_N\longrightarrow0,
+\]
+where $D_N$ is the relative contact density on the classical CA tail, the main theorem is unconditional: it uses neither RH nor the fixed-block prime-gap hypothesis PG, and does not require cofinality. The proof combines ordered supporting-slope intervals, which force mean supporting-margin collapse, with an upper-bound prime-tuple sieve. For cofinal critical contact sets, mean completed-face lengths and distinct prime-factor jumps diverge, and the transition-weighted mass of faces with jumps below any fixed size vanishes. We also obtain unconditional mean-margin equivalents for Musin's arithmetic families, RH-based quantitative bounds for the arithmetic and maximum-preserving families, and a connection with extremely abundant numbers. Under PG and the slope-expansion hypotheses, fixed-window margins converge to the integrated exponential-walk model; this conditional model limit is distinct from unconditional global sparsity.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+Musin's higher-order colossally abundant numbers [5, 6] are defined by supporting lines in transformed coordinates. The arithmetic hierarchies preserve Robin's criterion, while the maximum-preserving hierarchies also retain global maxima of the Robin quotient. Musin's v1 question in \S3.7 concerns successive contacts at fixed order. For power abscissas $f(t)=t^\alpha$, $\alpha\in]0,1[$, [3] proves unbounded prime-factor jumps; [4] obtains margin conservation and, under PG, contact density $\alpha$ and Borel$(1-\alpha)$ face statistics.
+
+The present work concerns the critical boundary of that model, not the endpoint $\alpha=1$. In the notation of \S\ref{sec:notations}, $f$ is increasing and twice continuously differentiable on a tail, $f'>0$, and $K_f(t)=-tf''(t)/f'(t)$. For powers $K_f=1-\alpha$; the principal families below have $K_f(t)\to1$. We fix $k\in\N^*$; $D_N$ is the nonreference contact fraction, and $L_j,W_j$ are the index and distinct prime-factor jumps.
+
+The principal result (Theorem~\ref{thm:main}) is $K_f(t)\to1\Rightarrow D_N\to0$, without RH, PG or cofinality. For cofinal critical contacts, Corollary~\ref{cor:faces} gives diverging mean lengths and jumps and asymptotic concentration of transition-weighted completed-face mass on $\{W_j\ge M\}$ for every fixed $M$; Corollary~\ref{cor:families} applies these conclusions to the principal families; RH is used there only for cofinality of $P_k$.
+
+The other results are as follows; here $C_N=ND_N$, $z_N$ is the CA event coordinate, and $H_i$ is the normalized supporting margin defined in \S\ref{sec:notations}.
+\begin{enumerate}
+\item Theorem~\ref{thm:expansion} gives the clean-prime expansion with leading term $K_f(p)-(q-p)/\log p$. Theorem~\ref{thm:cofinal} proves unbounded jumps for cofinal contact sets of positive limiting curvature without PG.
+\item For $A_k(a,\beta)$ and $Q_k(a,\eta)$, Theorem~\ref{thm:margins} gives unconditionally
+\[
+\frac1N\sum_{i\le N}H_i\sim
+\begin{cases}
+a\beta(\log z_N)^{\beta-1}, & A_k(a,\beta),\\[2pt]
+\dfrac{a\eta(\log\log z_N)^{\eta-1}}{\log z_N}, & Q_k(a,\eta),
+\end{cases}
+\]
+and, using RH, face-length and contact-count bounds.
+\item For $P_k$, Theorem~\ref{thm:pk} uses RH to give bounded successive $u$-gaps with an explicit limsup bound, $C_N\gg_k\log N$, and $N^{-1}\sum_{i\le N}H_i\asymp_k(N\log N)^{-1/2}$.
+\item Under PG of Appendix~\ref{app:conditional} and the hypotheses of Theorem~\ref{thm:expansion}, Theorem~\ref{thm:pg} gives the exact fixed-window model limit. Its critical density consequence is now subsumed by Theorem~\ref{thm:main}.
+\end{enumerate}
+
+\subsection{Relation to the literature and hypotheses}\label{subsec:literature}
+Musin v2 [6], Theorems 3.2 and 3.4, proves infinitude, Robin preservation and first-contact growth for $A_k,Q_k$; Theorem 3.6 gives arithmetic restrictions and divisibility in the concave range. His Section 4, including equation (37), gives the maximum-preserving condition for $P_k$, infinitude under RH, nesting and first-contact records. We use only the classical RH specialization of his Section 6 zero-free-half-plane estimates, not a new estimate on the zeta zeros. The present results concern a fixed level and its entire tail; related CA reductions and strict record theory are due to Wu [15] and Nazardonyavi--Yakubovich [14].
+
+The probability model is the unit-mass sticky-particle model of Giraud [8] and Vysotsky [9]. The Borel law and critical persistence exponent are established results [10, 11], used here without claiming priority. The anti-concentration lemma uses the classical Selberg sieve as recalled by Lichtman--Ter\"av\"ainen [20]. Formalization and hypothesis status are collected at the end of the paper.
+
+\section{Notations and classical transitions}\label{sec:notations}
+For $n\in\N^*$, put
+\[
+\begin{gathered}
+\sigma(n)=\sum_{d\mid n}d,\qquad \rho(n)=\frac{\sigma(n)}n,\\
+t(n)=\log n,\qquad u(n)=\log t(n),\qquad G(n)=\frac{\rho(n)}{u(n)}.
+\end{gathered}
+\]
+A classical CA number maximizes $\rho(n)n^{-\varepsilon}$ for some $\varepsilon>0$. Include all tied maximizers. Let
+\[
+n_*=55440,\qquad D=\{n\in\CA\mid n\ge n_*\},\qquad a_1=n_*<a_2<\cdots,
+\]
+and put $t_i=t(a_i)$, $R_i=\log\rho(a_i)$. For fixed $k\in\N^*$ and $f\in C^2$, $f'>0$, write
+\[
+X(n)=f(t(n)),\qquad Y(n)=\rho(n)^k,\qquad K_f(t)=-\frac{tf''(t)}{f'(t)}.
+\]
+Let $C_{k,f}$ be the nonreference points of $D$ maximizing $Y-\lambda X$ for some $\lambda\ge0$. The reference is retained for comparisons. For $f(t)=t^\alpha$ this is the contact set $C_{k,\alpha}$ in Papers I and II, with the same upper-support convention. Define $I_i$ and $D_N$ for every contact set; for a cofinal set write $b_j=a_{c_j}$ and define $L_j$ and (once divisibility is established) $W_j$ by
+\[
+\begin{gathered}
+I_i=\mathbf{1}_{\{a_i\in C_{k,f}\}},\qquad D_N=\frac1N\sum_{i\le N}I_i,\\
+L_j=c_{j+1}-c_j,\qquad W_j=\omega\left(\frac{b_{j+1}}{b_j}\right).
+\end{gathered}
+\]
+The elementary slope
+\[
+s_i=\frac{Y(a_i)-Y(a_{i-1})}{X(a_i)-X(a_{i-1})}
+\]
+is indexed by the right vertex $i\ge2$. All slopes are positive. Denote the least left secant slope and the supremum of right secant slopes by $\ell_i,r_i$, and their finite-window versions by $\ell_{i,R},r_{i,R}$. If $r_i=+\infty$ put $H_i=0$. As in Paper II,
+\[
+\begin{gathered}
+H_i=i(\log\ell_i-\log r_i)_+,\qquad H_1=0,\\
+Z_{i,R}=i(\log\ell_{i,R}-\log r_{i,R}),\qquad H_{i,R}=(Z_{i,R})_+.
+\end{gathered}
+\]
+If using a restricted contact set, $H_i$ always refers to the unrestricted hull; for $P_k$ equality of these hulls under RH is proved below.
+
+\begin{lemma}[Full-sequence estimates]\label{lem:full}
+Define
+\[
+F(p,b)=\frac{\log(1+1/(p+\cdots+p^b))}{\log p},\qquad \phi(z)=\frac{\log(1+1/z)}{\log z}.
+\]
+Here $F(p,b)$ is the classical threshold of Papers I and II. An event $(p,b)$ has coordinate $z$ if $F(p,b)=\phi(z)$. Assign every numerical edge $i$ its coordinate $z_i$. Then
+\[
+z_i\le z_{i+1},\qquad 0<t_i-t_{i-1}\le\log z_i,\qquad R_i-R_{i-1}=\phi(z_i)(t_i-t_{i-1}).
+\]
+All but $O(\sqrt X/\log X)$ edges through coordinate $X$ are untied first-prime events. Moreover,
+\[
+i=\pi(z_i)+O(\sqrt{z_i}/\log z_i+1),\qquad t_i=\theta(z_i)+O(\sqrt{z_i}),\qquad \rho(a_i)\sim e^{\gamma}\log z_i.
+\]
+In particular $i\sim z_i/\log z_i$, $t_i\sim z_i$; fixed-radius prime and CA windows align outside a zero-density set of roots.
+\end{lemma}
+\begin{proof}
+The classical independent exponent maximization rule [1] says the exponent increment is mandatory, forbidden, or optional according as $F(p,b)$ is greater than, less than, or equal to $\varepsilon$. At most two events share a level: three would give rational $p^\varepsilon,q^\varepsilon,r^\varepsilon$ for rationally independent $\log p,\log q,\log r$ and rationally independent $1,\varepsilon$, contradicting the six exponentials theorem (cf. [2, 4]). Here $\varepsilon$ is irrational because a positive rational exponent of a prime giving a rational result must be integral, whereas $p^\varepsilon\in]1,2[$. At a double level with $p<q$ the states are $A,Ap,Aq,Apq$, with widths $\log p,\log(q/p),\log p$. Equal classical objective values give the stated identity.
+
+The reference is a noncritical maximizer: its factorization is $2^4 3^2\cdot5\cdot7\cdot11$. At $\varepsilon=1/30$, for each of these primes one checks $(S_b+1)^{30}>pS_b^{30}$ and $(S_{b+1}+1)^{30}<pS_{b+1}^{30}$, where $S_b=p+\cdots+p^b$ and $b$ is its exponent. For omitted primes it suffices to check $14^{30}<13^{31}$ by monotonicity of $\phi$.
+
+For $b\ge2$ and $z\le X$, $p^b\log p\ll X\log X$. For $b=2$, primes $p\ge X^{1/4}$ satisfy $p\ll\sqrt X$, hence there are $O(\sqrt X/\log X)$ by the PNT; smaller primes contribute $O(X^{1/4})$. For $b\ge3$, $p\ll(X\log X)^{1/3}$ and $b\ll\log X$, giving $O(X^{1/3}(\log X)^{4/3})=o(\sqrt X/\log X)$. Every double level includes a higher-power event since first-prime thresholds are distinct. All three of its edges are exceptional. Counting events, and their logarithmic weights (each at most $\log X$), gives the index and $t_i$ estimates.
+
+The Euler product and Mertens' theorem yield the estimate for $\rho$: the numerator factors tend to one by summable domination, every fixed prime's exponent tending to infinity. A fixed-radius window is spoiled by at most a fixed multiple of the number of exceptional edges or missing prime roots; this is $o(\pi(X))$. No vertex is deleted from the global hull.
+\end{proof}
+
+
+\section{Curvature and local slopes}\label{sec:curvature}
+\begin{theorem}[General clean-prime expansion]\label{thm:expansion}
+Let $k\in\N^*$ and let $f$ be increasing and twice continuously differentiable on a tail, with $f'>0$. Suppose $K_f(t)\longrightarrow\kappa\in\R$ and fix $C>0$. If $p<q$ are consecutive untied first-prime events with no intervening exceptional edge, and $q-p\le C\log p$, then uniformly on these pairs,
+\begin{equation}\label{eq:expansion}
+\frac p{\log p}\log\frac{s_q}{s_p}=K_f(p)-\frac{q-p}{\log p}+o(1).
+\end{equation}
+Here $s_p,s_q$ are the respective elementary slopes. Width ratios tend uniformly to one on fixed clean bounded-gap blocks.
+\end{theorem}
+\begin{proof}
+Let $t$ be the log integer immediately before the $p$ event, $d=\log p$, $d'=\log q$, and put
+\[
+\Delta_k(w)=\left(1+\frac1w\right)^k-1,\qquad M_f(t,d)=\int_0^1f'(t+sd)\,ds.
+\]
+The exact identity is
+\[
+\begin{aligned}
+\log\frac{s_q}{s_p}
+&=k\log(1+1/p)+\log\frac{\Delta_k(q)}{\Delta_k(p)}\\
+&\quad-\log\frac{d'}d+\log\frac{M_f(t,d)}{M_f(t+d,d')}.
+\end{aligned}
+\]
+The first and third terms are $O_{k,C}(1/p)$. Since $(\log\Delta_k)'(w)=-1/w+O_k(w^{-2})$, the second equals $-(q-p)/p+O_{k,C}((\log p)^2/p^2)$. Lemma~\ref{lem:full} gives $t\sim p$. For $\xi=t+O(d+d')$, integrating $(\log f')'(w)=-K_f(w)/w$ on the tail gives $f'(\xi)/f'(t)\to1$, hence $f''(\xi)=(-\kappa+o(1))f'(t)/t$. Second-order Taylor expansion at $t$ gives
+\[
+\frac{M_f(t,d)}{f'(t)}=1-\frac{\kappa d}{2t}+o(d/t),\qquad
+\frac{M_f(t+d,d')}{f'(t)}=1-\frac{\kappa(2d+d')}{2t}+o(d/t)=1-\frac{3\kappa d}{2t}+o(d/t),
+\]
+because $d'/d\to1$. The last logarithm is therefore $\kappa\log p/p+o(\log p/p)$. This proves \eqref{eq:expansion}, since $K_f(p)=\kappa+o(1)$. The same Taylor estimate with $f'(t_j)/f'(t)\to1$ at the block times $t_j=t+O(\log p)$ proves the width assertion. Only fixed $k$ is treated; no global-support conclusion follows from this local expansion alone.
+\end{proof}
+
+\begin{remark}[Second-order refinement]\label{rem:secondorder}
+For $A_k(1,1/2)$, Appendix~\ref{app:remainder} proves the uniform clean-pair refinement
+\[
+\frac p{\log p}\log\frac{s_q}{s_p}
+=K_f(p)-\frac{q-p}{\log p}
++\frac{k}{\log p}-\frac{q-p}{(\log p)^2}
++\left(\frac p{t_p}K_f(t_p)-K_f(p)\right)
++O\!\left(\frac{\log p}{p}\right),
+\]
+where $t_p$ is the log-size immediately before the $p$-event. The $1/\log p$ term is structural and explains the slow finite-size error and accidental cancellations in numerical examples. It is not used in the proof of Theorem~\ref{thm:main}.
+\end{remark}
+
+Write $f(t)=\psi(u)$ with $u=\log t$. The exact curvatures are
+\[
+\begin{array}{c|c|c}
+f(t)&K_f(t)&\text{limit}\\\hline
+ t^\alpha,\ \alpha\in]0,1[&1-\alpha&1-\alpha\\[3pt]
+ e^{au^\beta},\ \beta\in]0,1[&1-a\beta u^{\beta-1}+(1-\beta)/u&1\\[3pt]
+ e^{a(\log u)^\eta},\ \eta>1&1+\dfrac{1-a\eta(\log u)^{\eta-1}-(\eta-1)/\log u}{u}&1\\[5pt]
+ u^k&1-(k-1)/u&1
+\end{array}
+\]
+Here $a>0$. The power endpoint $\alpha=1$ of Paper I corresponds to $\kappa=0$, not to criticality. It remains a distinct question.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{figures/figure3_contacts.pdf}
+\caption{Contact anatomy for $A_1(1,1/2)$. (a) Actual finite-prefix upper hull and face lengths; (b) two adjacent supporting chords at $a_{38}$; (c) a representative $(m,n)=(1,2)$ contact, with the skipped state and the two-edge chord average that gives weight $1/2$ to the second internal gap. Detailed arithmetic and error statistics are in Appendix~\ref{app:figures}.}\label{fig:contacts}
+\end{figure}
+
+
+\section{Unconditional critical sparsity}\label{sec:sparsity}
+We now prove the central result of the paper, without RH or PG. The strategy has two independent steps. First, Lemma~\ref{lem:sieve} bounds small affine slabs of fixed prime-gap blocks by the classical upper-bound sieve. Second, Lemma~\ref{lem:collapse} shows that $K_f(t)\to1$ forces the mean normalized supporting margin to vanish. Theorem~\ref{thm:main} combines the two by testing the two actual adjacent faces of a contact, rather than bounding the probability of a finite-window contact. The short-cluster and quantitative-RH routes are separate, and the PG branch in Appendix~\ref{app:conditional} is not used here.
+
+
+\begin{lemma}[Sieve anti-concentration]\label{lem:sieve}
+Let $r\in\N^*$, $K>0$, $v\in\R^r\setminus\{0\}$ and $c\in\R$ be fixed. For $g_j=(p_{j+1}-p_j)/\log p_j$ and $0<\eta\le1$,
+\begin{equation}\label{eq:sieve}
+\begin{aligned}
+\limsup_{X\to+\infty}\frac1{\pi(X)}\#\Biggl\{j:\ &p_j\le X,\ \max_{0\le h<r}g_{j+h}\le K,\\
+&\left|\sum_{h=0}^{r-1}v_{h+1}g_{j+h}-c\right|\le\eta\Biggr\}\ll_{r,K,v}\sqrt\eta.
+\end{aligned}
+\end{equation}
+In particular no subsequential fixed-block gap law can put mass on an affine hyperplane within a bounded box.
+\end{lemma}
+\begin{proof}
+Put $s=r+1$ and $H=\lceil2rK\log X\rceil+1$. Discard roots $p_j<X/(\log X)^2$, whose number is $O(X/(\log X)^2)=o(\pi(X))$. Uniformly for the remaining bounded-gap blocks, $\log p_{j+h}/\log X=1+o(1)$ and their primes have the form $p_j+d_h$, with $0=d_0<d_1<\cdots<d_r\le H$. Their integer gaps are $d_{h+1}-d_h$. The stated affine constraint implies
+\[
+\left|\sum_{h=0}^{r-1}v_{h+1}(d_{h+1}-d_h)-c\log X\right|\le(\eta+o(1))\log X.
+\]
+The linear form in $d_1,\ldots,d_r$ is nonzero (the difference map is invertible). Fix all but one coordinate with nonzero coefficient. Counting possibilities for the last coordinate shows that the number of shift tuples satisfying this slab constraint is $O_{r,K,v}((\eta+o(1)+1/\log X)H^r)$, for fixed $\eta$. Distinctness and ordering only reduce the count.
+
+We use the standard Selberg upper-bound sieve, in the form of Lichtman--Ter\"av\"ainen [20], Lemma 2.3 (Friedlander--Iwaniec [21], Theorem 7.16). For distinct shifts $\mathcal H=\{0,d_1,\ldots,d_r\}$ in $[0,H]$, it bounds the number of $n\le X$ with all $n+d_h$ prime by $\ll_s X(\log X)^{-s}\mathfrak S(\mathcal H)$, uniformly for these shifts. Inadmissible tuples contribute nothing for the retained roots: a fixed prime at most $s$ would have to divide one of the larger primes. Here
+\[
+\mathfrak S(\mathcal H)=\prod_{\ell\ \mathrm{prime}}(1-\nu_\ell(\mathcal H)/\ell)(1-1/\ell)^{-s},
+\]
+where $\nu_\ell$ counts distinct residues. We need the following fixed-order bound:
+\begin{equation}\label{eq:singular}
+\sum_{\substack{1\le d_1,\ldots,d_r\le H\\d_i\ \mathrm{distinct}}}
+\mathfrak S(\{0,d_1,\ldots,d_r\})^2\ll_s H^r.
+\end{equation}
+Write $V(n)=n/\varphi(n)$. By [20, Lemmas 2.4--2.5], $\mathfrak S(\mathcal H)\ll_s\prod_{a<b}V(|d_a-d_b|)^s$ and, for every fixed integer $A\ge1$, $\sum_{n\le H}V(n)^A\ll_A H$. Let $N=s(s-1)/2$ and $w_{ab}=V(|d_a-d_b|)^s$. Since $(\prod_{j\le N}w_j)^2\le\max_j w_j^{2N}\le\sum_{j\le N}w_j^{2N}$, applying this with $A=2sN$ bounds the left side of \eqref{eq:singular} by a constant times $\sum_{a<b}\sum_{(d_1,\ldots,d_r)}V(|d_a-d_b|)^A$. For each fixed pair $a<b$, freezing all shifts except one member of the pair and using $\sum_{n\le H}V(n)^A\ll_A H$ bounds the tuple sum by $O_A(H^r)$, because each difference occurs at most twice. Summing the fixed number $N$ of pairs proves \eqref{eq:singular}.
+
+Cauchy--Schwarz bounds the sum of $\mathfrak S$ on the slab by $O_{r,K,v}((\eta+o(1)+1/\log X)^{1/2}H^r)$. Multiplying by the uniform sieve factor $X/(\log X)^s$ and using $H\ll_{r,K}\log X$ gives \eqref{eq:sieve} by the PNT. Counting all prime tuples is an upper bound for counting consecutive prime tuples; no lower-bound sieve or Hardy--Littlewood asymptotic is needed.
+\end{proof}
+
+
+\begin{lemma}[General critical margin collapse]\label{lem:collapse}
+Let $k\in\N^*$ and let $f$ be increasing and twice continuously differentiable on a tail, with $f'>0$. If $K_f(t)\to1$, then unconditionally
+\begin{equation}\label{eq:collapsemean}
+\frac1N\sum_{i\le N} H_i\longrightarrow 0.
+\end{equation}
+No cofinality or bound on face lengths is required.
+\end{lemma}
+\begin{proof}
+On every elementary edge the classical identity of Lemma~\ref{lem:full} and the Cauchy mean-value theorem, with $R$ interpolated linearly in $t$, give $\xi_i\in(t_{i-1},t_i)$ such that $s_i=k\phi(z_i)e^{kR(\xi_i)}/f'(\xi_i)$. Since $\xi_i\sim z_i$, $\rho(a_i)\sim e^{\gamma}\log z_i$, and $(\log f')'(t)=-K_f(t)/t$, we get $s_i\sim h_0(z_i)$ with $h_0(z)=ke^{k\gamma}(\log z)^{k-1}/(zf'(z))$. The identity
+\[
+z(\log h_0)'(z)=\frac{k-1}{\log z}-1+K_f(z)\longrightarrow0
+\]
+shows that $\log s_i=\log h_0(z_i)+o(1)$ has oscillation $o(1)$ on dyadic windows: for $\lfloor N/2\rfloor\le i\le N+1$, the ratios $z_i/z_N$ lie in a fixed compact subset of $]0,+\infty[$ because $z_i\sim i\log i$, and integration of $\log h_0$ gives
+\begin{equation}\label{eq:oscillation}
+\max_{\lfloor N/2\rfloor\le i\le N+1}\log s_i-
+\min_{\lfloor N/2\rfloor\le i\le N+1}\log s_i=o(1).
+\end{equation}
+A positive margin occurs only at a global contact: $r_i\le\ell_i$ is the supporting condition. At a contact, $r_i\ge s_{i+1}$ and $\ell_i\le s_i$; for contacts $i<j$, the secant between them lies in $[\ell_j,r_i]$. Hence the intervals $[\log r_i,\log\ell_i]$ at contacts in $\lfloor N/2\rfloor<i\le N$ have disjoint interiors and lie in the oscillation interval of \eqref{eq:oscillation}. Therefore
+\[
+\frac1N\sum_{\lfloor N/2\rfloor<i\le N}H_i
+\le\sum_{\substack{\lfloor N/2\rfloor<i\le N\\ i\ \mathrm{contact}}}(\log\ell_i-\log r_i)=o(1).
+\]
+Thus the half-prefix sum is at most $\epsilon N$ eventually for every fixed $\epsilon>0$. Iterating on $N,\lfloor N/2\rfloor,\lfloor N/4\rfloor,\ldots$, nonnegativity and the geometric series give total at most $2\epsilon N+O_\epsilon(1)$; letting $\epsilon\downarrow0$ proves \eqref{eq:collapsemean}. Only slope oscillation, not face locality, is used.
+\end{proof}
+
+\begin{mdframed}[linewidth=0.8pt,innerleftmargin=8pt,innerrightmargin=8pt,innertopmargin=6pt,innerbottommargin=6pt,skipabove=8pt,skipbelow=8pt,nobreak=true]
+\begin{theorem}[Unconditional critical sparsity]\label{thm:main}
+Let $k\in\N^*$ and let $f$ be increasing and twice continuously differentiable on a tail of $[1,+\infty[$, with $f'(t)>0$. Suppose
+\[
+K_f(t)\longrightarrow\kappa\in\R.
+\]
+If
+\begin{equation}\label{eq:meancollapse}
+\frac1N\sum_{i\le N}H_i\longrightarrow0,
+\end{equation}
+then $D_N\longrightarrow0$. In particular,
+\[
+\boxed{\ K_f(t)\longrightarrow1\quad\Longrightarrow\quad D_N\longrightarrow0\ }
+\]
+for every such $f$, without RH or PG and whether or not the contact set is cofinal. If $\kappa>1$, there are no upper contacts.
+\end{theorem}
+\end{mdframed}
+\begin{proof}
+If the contact set is finite, then $D_N\to0$ trivially. Assume henceforth that it is infinite, hence cofinal. All contacts, including zero-margin contacts, are retained. The reference can be included geometrically: existence of a support at any later contact gives a finite upper bound for reference-to-point secants, and a sufficiently steep line supports the reference. Consecutive cofinal contacts have a common supporting chord. To justify this even for general $f$, let their secant slope be $A$; it lies between the respective supporting slopes, so the chord dominates outside their interval. If an interior point were above, maximizing $Y-AX$ over the finite interior would give an intervening contact, a contradiction. Equality would also give an intervening contact. Thus the extreme left and right secants at an interior contact are precisely the two adjacent chord slopes (by the ordering of the consecutive supporting chords). Write $m,n$ for the two adjacent lengths there.
+
+Fix $M\ge1$. Among roots through $N$, at most $2N/M+O(1)$ contacts have either adjacent length exceeding $M$: completed faces are disjoint in elementary edges, and at most one face crosses the right cutoff. The possible first contact costs $O(1)$. The fraction with $H_i>\eta$ tends to zero for each fixed $\eta>0$, by \eqref{eq:meancollapse}. The fraction with any exceptional transition within radius $M$ is $o(1)$ by Lemma~\ref{lem:full}. For the remaining clean windows exclude those having a normalized gap greater than $K$. Their upper density is $O(M/K)$ by Markov's inequality and the elementary normalized prime-gap mean
+\[
+\frac1J\sum_{j\le J}g_j\to1.
+\]
+Indeed $p_{j+1}/p_j\to1$ by the PNT; each $g_j$ is asymptotic to the logarithmic integral over $[p_j,p_{j+1}]$, and summing gives $\Li(p_{J+1})\sim J$. Fixed shifts and CA/prime alignment preserve this bound, also for the $O(M)$ boundary roots.
+
+On the retained roots $i$, fix $1\le m,n\le M$. For the clean block let $g_0$ denote the gap between the primes on edges $i$ and $i+1$ and $g_h$ the shifted gaps. Theorem~\ref{thm:expansion}, with the same width-averaging calculation as in the fixed-window argument, gives the following normalized logarithmic difference of the two specified chord slopes, uniformly on bounded-gap windows:
+\begin{equation}\label{eq:slab}
+\begin{aligned}
+H_i={}&g_0-\kappa
+-\sum_{h=1}^{m-1}\frac{m-h}{m}(\kappa-g_{-h})\\
+&-\sum_{h=1}^{n-1}\frac{n-h}{n}(\kappa-g_h)+o(1).
+\end{aligned}
+\end{equation}
+Here the $m$ left and $n$ right elementary slopes are averaged with asymptotically equal horizontal weights. In particular the coefficient of $g_0$ is one, even when either face is a singleton. The equality uses that $i$ is a contact, and remains valid if $H_i=0$. Consequently $H_i\le\eta$ imposes an affine slab of width $2\eta+o(1)$ on a block of $m+n-1$ consecutive normalized gaps. Lemma~\ref{lem:sieve}, applied for each of the finitely many $m,n$, and the alignment lemma give
+\begin{equation}\label{eq:limsup}
+\limsup_{N\to+\infty}D_N\le2/M+O(M/K)+O_{M,K,\kappa}(\sqrt\eta).
+\end{equation}
+To see the conversion explicitly, take $X=z_{N+M}$, so $\pi(X)\sim N$ by Lemma~\ref{lem:full}. Each clean root with specified lengths corresponds injectively to the first prime of its block. The uniform $o(1)$ in \eqref{eq:slab} is at most $\eta$ for all sufficiently late roots. The finite prefix discarded has no effect on the limsup. First let $\eta\downarrow0$ at fixed $M,K$, then $K\to+\infty$ at fixed $M$, then $M\to+\infty$. This proves the implication.
+
+If $K_f(t)\to1$, apply Lemma~\ref{lem:collapse} when the contact set is infinite (and hence cofinal); the finite case is immediate. If $K_f(t)\to\kappa>1$, choose $0<\epsilon<\kappa-1$. Integrating $(\log f')'(t)=-K_f(t)/t$ gives $f'(t)\ll t^{-1-\epsilon}$ eventually. Hence $f$ is bounded, whereas $\rho(a_i)^k\to+\infty$; no finite supporting line exists. All uses of the sieve are at fixed tuple dimension; no interchange with a growing radius is involved.
+\end{proof}
+
+
+\section{Cofinal contacts, jumps and completed faces}\label{sec:cofinal}
+
+\begin{lemma}[Tie exclusion]\label{lem:tie}
+If $f$ is eventually concave, all sufficiently late upper contacts are unique classical maximizers at a noncritical parameter; hence they divide one another in chronological order. If $f$ is concave on the full comparison range, this holds for all contacts.
+\end{lemma}
+\begin{proof}
+On a tied level $R=c+\varepsilon t$. The ordinate $e^{kR}$ is strictly convex in $t$. If $f$ is concave, its relative abscissa at an interior tied vertex is at least the relative $t$-coordinate. Since the endpoint ordinates increase, the vertex is strictly below their transformed chord. It cannot support.
+
+Noninterior states have an open noncritical interval of maximizing parameters; decreasing the parameter increases all prime exponents. The finitely many levels before eventual concavity do not affect the tail. This is the geometric version of the concavity mechanism already in Musin v2, Theorem 3.6.
+\end{proof}
+
+
+\begin{theorem}[Cofinal positive-curvature contacts]\label{thm:cofinal}
+Under the hypotheses of Theorem~\ref{thm:expansion} with $\kappa>0$, any cofinal subset of upper contacts satisfies, eventually, $b_j\mid b_{j+1}$ and $\limsup_{j\to+\infty}W_j=+\infty$. The full contact set has $\limsup_N D_N<1$.
+\end{theorem}
+\begin{proof}
+Use Mastrostefano [7], Theorem 1.1: for any fixed $M\ge2$ and all sufficiently small fixed $\lambda>0$, there are $\gg_{M,\lambda}X$ integer starts $n\le X$ with exactly $M$ primes in $[n,n+\lambda\log n]$. Choose $\lambda<\kappa/4$. Apply through $X/2$ and discard a small initial fraction of starts so $n\asymp X$. Each exceptional threshold spoils $O(\log X)$ starts. Lemma~\ref{lem:full} shows their total is $o(X)$. Thus $\gg X$ clean starts remain.
+
+On their $M$ consecutive ordinary edges \eqref{eq:expansion} makes elementary slopes strictly increasing. All $M-1$ internal vertices are below the chords of their immediate neighbours and cannot contact. By cofinality these edges lie in one interval between successive selected contacts. Eventual concavity follows from $\kappa>0$, so Lemma~\ref{lem:tie} gives unique endpoints and all $M$ fresh primes divide their quotient. The windows occur in every tail.
+
+With $M=2$, at most $O(\log X)$ starts mark the same skipped vertex; hence $\gg X/\log X$ distinct skipped vertices occur before coordinate $X$. Taking $X=z_N$ and using Lemma~\ref{lem:full} proves the strict upper-density bound.
+\end{proof}
+
+
+\begin{lemma}[Index gaps and factor counts]\label{lem:gaps}
+For cofinal unique CA endpoints, let $E_j$ count exceptional numerical edges in the interval from $b_j$ to $b_{j+1}$. Then
+\[
+0\le L_j-W_j\le E_j,\qquad \sum_{j\le J}E_j=o(c_{J+1}).
+\]
+Moreover, for every fixed $M$, all sufficiently late intervals with $W_j\le M$ satisfy $L_j\le 3W_j/2$.
+\end{lemma}
+\begin{proof}
+Each ordinary edge introduces a distinct fresh prime; a double level contributes three numerical edges for two events. Every distinct factor requires an event, proving the inequalities (Paper II, equation (13)). For the last assertion, at most $M$ first-prime events occur between the endpoint thresholds $z^-\le z^+$. The PNT gives $z^+/z^-\to1$ uniformly for these late intervals, since any fixed multiplicative interval contains arbitrarily many primes. But with $S_b=p+\cdots+p^b$, $S_{b+1}\ge2S_b$, $x=1/S_b\le1/2$, one has
+\[
+\frac{F(p,b+1)}{F(p,b)}\le\frac{\log(1+x/2)}{\log(1+x)}\le\frac{1+x}{2}\le\frac34.
+\]
+The middle bound follows from $\log(1+x)\ge x/(1+x)$ and $\log(1+x/2)\le x/2$. Because $\phi(z^+)/\phi(z^-)\to1$, no prime can increment twice in such a late interval. The event count equals $W_j$, and at most $3W_j/2$ numerical edges occur. In particular unbounded $L_j$ is equivalent to unbounded $W_j$ in this setting.
+\end{proof}
+
+
+\begin{corollary}[Completed-face divergence at critical curvature]\label{cor:faces}
+In the setting of Theorem~\ref{thm:main} with $K_f(t)\to1$, suppose $C_{k,f}$ is cofinal. Use the enumeration $b_j=a_{c_j}$ and the quantities $L_j=c_{j+1}-c_j$, $W_j=\omega(b_{j+1}/b_j)$, defined for all sufficiently large $j$ by Lemma~\ref{lem:tie}; omit the finitely many initial terms from the sums. Then
+\[
+\sum_{j\le J}W_j\sim\sum_{j\le J}L_j\sim c_{J+1},\qquad
+\frac1J\sum_{j\le J}L_j\longrightarrow+\infty,\qquad
+\frac1J\sum_{j\le J}W_j\longrightarrow+\infty.
+\]
+For every fixed $M\in\N^*$,
+\[
+\frac{\sum_{j\le J,\ W_j\ge M}L_j}{\sum_{j\le J}L_j}\longrightarrow1.
+\]
+\end{corollary}
+\begin{proof}
+Since $K_f(t)\to1>0$, $f''(t)<0$ eventually, so Lemma~\ref{lem:tie} validates the late notation and Theorem~\ref{thm:main} gives $D_N\to0$, hence $J/c_J\to0$. Telescoping gives $\sum_{j\le J}L_j=c_{J+1}-c_1$; Lemma~\ref{lem:gaps} bounds the cumulative difference by $o(c_{J+1})$ and the complementary transition mass by $MJ+o(c_{J+1})$. Division proves all claims. This is transition-rooted through completed faces; it does not assert contact-rooted divergence in probability. For $A_k,Q_k$, arbitrary cutoffs follow from the locality theorem in \S\ref{sec:quant}; this is not assumed for general critical families.
+\end{proof}
+
+
+\subsection{The three principal families}\label{subsec:families}
+For fixed $k\in\N^*$ we single out three standard choices of abscissa, all with curvature tending to one.
+
+\begin{itemize}
+\item \emph{Arithmetic families.} For $a>0$ and $\beta\in]0,1[$, take $f(t)=\exp(a(\log t)^\beta)$; the contact set $C_{k,f}$ is denoted $A_k(a,\beta)$. For $a>0$ and $\eta>1$, take $f(t)=\exp(a(\log\log t)^\eta)$; the contact set is denoted $Q_k(a,\eta)$.
+\item \emph{Maximum-preserving family.} Following Musin v2, equation (37), let $P_k$ be the set of $n\in D\setminus\{n_*\}$ for which there exist $A>0$ and $B\ge0$ satisfying
+\[
+\rho(m)^k\le Au(m)^k-B\quad(m\in D),\qquad \rho(n)^k=Au(n)^k-B.
+\]
+It is contained in the unrestricted contact set $U_k^{\mathrm{hull}}=C_{k,f}$ for $f(t)=(\log t)^k$, and under RH the two coincide by Proposition~\ref{prop:hull}.
+\end{itemize}
+All three families have $K_f(t)\to1$ by the table in \S\ref{sec:curvature}. The following consequence of Theorem~\ref{thm:main} applies the density statement to them; the cofinality and face-statistics statements use the results of this section.
+
+\begin{corollary}[Principal critical families without PG]\label{cor:families}
+For every fixed $k\in\N^*$, $a>0$, $\beta\in]0,1[$ and $\eta>1$, the sets $A_k(a,\beta)$ and $Q_k(a,\eta)$ have zero relative CA density unconditionally (no RH and no PG). The sets $P_k$ have zero relative CA density without RH or PG, since they are subsets of the unrestricted critical hull. Under RH the $P_k$ are cofinal. For all three cofinal families the conclusions of Corollary~\ref{cor:faces} hold without PG, with RH used for the cofinal $P_k$ case only.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:main} using the curvature limits of the three coordinate families; for the maximum-preserving family $P_k\subseteq U_k^{\mathrm{hull}}=C_{k,f}$ directly, so density zero requires no RH. Cofinality of $A_k,Q_k$ is unconditional: $Y/X\to0$ and $Y\to+\infty$, so for every $\lambda>0$ the maximum is attained and, as $\lambda\downarrow0$, the maximizing indices escape (see also Musin's Theorem 3.2). Cofinality of $P_k$ uses RH through Proposition~\ref{prop:hull} below, which identifies the restricted and unrestricted $P_k$ hulls. The argument for Corollary~\ref{cor:faces} uses zero density and the deterministic accounting inequality, so it applies unchanged. Finiteness of $P_k$ under $\neg$RH is Musin's Proposition 4.2.
+\end{proof}
+
+
+\section{Quantitative arithmetic results without PG}\label{sec:quant}
+We now establish mean-margin estimates directly from quantitative CA bounds, without relying on the stochastic model. The two types of critical families require different arguments.
+
+\subsection{The families \texorpdfstring{$A_k$ and $Q_k$}{Ak and Qk}}\label{subsec:AQ}
+Keep the notation of \S\ref{subsec:families}. Both families are cofinal unconditionally by Corollary~\ref{cor:families} (where $Y/X\to0$ and $Y\to+\infty$ are used).
+
+Set $U_i=\log z_i$ and introduce the deterministic slope envelope and its logarithmic decay rate
+\[
+h(u)=\frac{ke^{k\gamma}u^{k-1}}{\psi'(u)},\qquad \Lambda(u)=-\frac{d}{du}\log h(u)=\frac{\psi''(u)}{\psi'(u)}-\frac{k-1}{u}.
+\]
+Explicitly,
+\[
+\begin{aligned}
+\Lambda_A(u)&=a\beta u^{\beta-1}+\frac{\beta-k}{u}\sim a\beta u^{\beta-1},\\
+\Lambda_Q(u)&=\frac{a\eta(\log u)^{\eta-1}+(\eta-1)/\log u-k}{u}
+\sim\frac{a\eta(\log u)^{\eta-1}}{u}.
+\end{aligned}
+\]
+Both are positive eventually, tend to zero, and are regularly varying as functions of $u$. In particular $h$ is eventually decreasing to zero.
+
+\begin{lemma}[Quantitative slope envelope]\label{lem:envelope}
+For either family,
+\[
+\log s_i=\log h(U_i)+O(e^{-c\sqrt{U_i}})
+\]
+for some $c>0$, unconditionally. Using RH the error can instead be taken to be $O(U_i^2e^{-U_i/2})$.
+\end{lemma}
+\begin{proof}
+For the unconditional estimate, the classical quantitative PNT gives
+\[
+\theta(z)=z+O(ze^{-c_0\sqrt{\log z}}).
+\]
+Lemma~\ref{lem:full} gives the same estimate for $t_i$ after decreasing $c_0$. Partial summation gives the Euler product $e^{\gamma}\log z(1+O(e^{-c_1\sqrt{\log z}}))$. Its omitted numerator factors have total logarithmic size $O(z^{-1/4})$: for $p\le z^{1/4}$, take $b_0=\lfloor\log z/(2\log p)\rfloor$. Then $p^{b_0}\le z^{1/2}$, so $F(p,b_0)>\phi(z)$ for large $z$ and the exponent is at least $b_0$. Thus $p^{-b-1}<z^{-1/2}$, and their sum is $O(z^{-1/4})$. For larger primes use $\sum_{m>z^{1/4}}m^{-2}\ll z^{-1/4}$. The possible missing fresh endpoint prime contributes $O(1/z)$. Therefore
+\[
+\rho(a_i)=e^{\gamma}\log z_i(1+O(e^{-c_2\sqrt{\log z_i}})).
+\]
+
+For the RH version, use the sharper estimates of Musin v2, equations (52), (55), (57), with $b=1/2$:
+\[
+t_i=z_i+O(\sqrt{z_i}(\log z_i)^2),\qquad
+\rho(a_i)=e^{\gamma}u(a_i)+O(u(a_i)^2e^{-u(a_i)/2}).
+\]
+These estimates hold at the boundary parameters as well; the tied edge widths are $O(\log z_i)$. This step uses established estimates, not a new PNT error term.
+
+Linearly interpolate $R$ along edge $i$ in $t$. The Cauchy mean-value theorem gives an interior point $\xi_i$ such that
+\[
+s_i=k\phi(z_i)\frac{e^{kR(\xi_i)}}{f'(\xi_i)}
+=k\phi(z_i)\frac{\xi_i e^{kR(\xi_i)}}{\psi'(\log\xi_i)}.
+\]
+The above estimates hold at $\xi_i$ and for the interpolated ordinate by the endpoint bounds. Also $\psi''/\psi'$ is bounded eventually for the two specified families, and $\phi(z)z\log z=1+O(1/z)$. Substitute to obtain $s_i=h(U_i)(1+O(e^{-c\sqrt{U_i}}))$, or $h(U_i)(1+O(U_i^2e^{-U_i/2}))$ using RH. Taking logarithms proves the lemma.
+\end{proof}
+
+\begin{theorem}[Critical arithmetic margin asymptotics]\label{thm:margins}
+For either arithmetic family above, unconditionally,
+\begin{equation}\label{eq:meanmargin}
+\frac1N\sum_{i\le N} H_i\sim \Lambda(\log z_N).
+\end{equation}
+Thus the mean is asymptotic to $a\beta(\log z_N)^{\beta-1}$ for $A_k$ and to $a\eta(\log\log z_N)^{\eta-1}/\log z_N$ for $Q_k$. Every late face has endpoint threshold ratio tending to one.
+Using RH, a face starting at a sufficiently large edge coordinate $z$ has length
+\begin{equation}\label{eq:facelength}
+L_j\ll \frac{\sqrt z\log z}{\Lambda(\log z)}.
+\end{equation}
+Consequently, if $C_N=\sum_{i\le N}I_i$, then, using RH,
+\begin{equation}\label{eq:contactcount}
+C_N\gg\frac{\sqrt{z_N}\,\Lambda(\log z_N)}{(\log z_N)^2}.
+\end{equation}
+None of these conclusions requires PG.
+\end{theorem}
+\begin{proof}
+Include the reference geometrically; since $Y/X\to0$, it admits a support of large positive slope. Chords between consecutive global contacts form the concave majorant (collinear contacts retained); let $\mu_i$ be the fitted slope on edge $i$. For a face with first edge $l$ and last edge $r$, $s_l\le\mu_i\le s_r$, so $s_l\le s_r$. Put $B(u)=e^{-c\sqrt u}$ unconditionally and $B(u)=u^2e^{-u/2}$ under RH. Lemma~\ref{lem:envelope} and eventual decrease of $B$ give
+\begin{equation}\label{eq:locality}
+0\le \log h(U_l)-\log h(U_r)=\int_{U_l}^{U_r}\Lambda(v)\,dv\ll B(U_l).
+\end{equation}
+Since $\Lambda(U_l+v)/\Lambda(U_l)\to1$ uniformly for $v\in[0,1]$ and $B(U_l)=o(\Lambda(U_l))$, this first forces $U_r-U_l<1$, then $U_r-U_l\ll B(U_l)/\Lambda(U_l)=o(1)$. Singleton faces are included. Thus $z_r/z_l\to1$ along late faces, and sandwiching between $s_l,s_r$ gives $\log\mu_i=\log h(U_i)+O(B(U_i))$; here $B(U_l)\asymp B(U_i)$ and cofinality puts every sufficiently late edge in a late face. Unlike the power-case argument in Paper II, quantitative slope error—not slow variation alone—is essential here.
+
+At contacts the extreme secants are the adjacent fitted slopes; elsewhere the positive margin vanishes. Hence $H_i=i(\log\mu_i-\log\mu_{i+1})$, and summation by parts gives
+\[
+\frac1N\sum_{i=2}^NH_i=\frac1N\sum_{i=2}^N\log\mu_i-\log\mu_{N+1}+\frac{\log\mu_2}{N}.
+\]
+Substituting the envelope costs $o(\Lambda(U_N))$: split at $i=\lfloor\sqrt N\rfloor$, use $U_i\sim\log i$ and boundedness of fixed initial errors; also $U_{N+1}-U_N=o(1)$ by the PNT, so $\log h(U_{N+1})-\log h(U_N)=o(\Lambda(U_N))$.
+
+For the main term average $\int_{U_i}^{U_N}\Lambda(v)\,dv$: uniform regular variation gives $\Lambda(v)/\Lambda(U_N)\to1$ on bounded intervals $U_N-U_i$. For fixed $\epsilon>0$, $i\ge\epsilon N$ contributes $(1+o(1))\int_\epsilon^1(-\log x)\,dx$ after division by $\Lambda(U_N)$; for $\sqrt N\le i<\epsilon N$, regular variation and $U_N-U_i\le\log(N/i)+O(1)$ bound the contribution by $O(\epsilon(1+|\log\epsilon|))$; for $i<\sqrt N$ the integral is $O(U_N+1)$, negligible after normalization. Letting $\epsilon\downarrow0$ and using $\int_0^1(-\log x)\,dx=1$ proves \eqref{eq:meanmargin}.
+
+Under RH, \eqref{eq:locality} gives $z_r-z_l\ll\sqrt z(\log z)^2/\Lambda(\log z)$ at $z=z_l$. By $\pi(x)=\Li(x)+O(\sqrt x\log x)$ and the exceptional-edge count of Lemma~\ref{lem:full}, the number of numerical edges in this interval is $O((z_r-z_l)/\log z+\sqrt z\log z)$, proving \eqref{eq:facelength} since $\Lambda\to0$. Faces meeting $[N/2,N]$ have coordinates comparable to $z_N$ by locality and the PNT, with lengths bounded at $z_N$ up to a constant; covering $[N/2,N]$ gives $N/2\le(C_N+O(1))\sup L_j$ with at most two boundary faces. Since $N\sim z_N/\log z_N$, \eqref{eq:contactcount} follows.
+\end{proof}
+
+The margin asymptotic is not a contact-density asymptotic. It is a mean of a nonnegative mark that may be very small at contacts. Establishing $D_N\sim \Lambda(U_N)$ or $D_N\sim1-K_f(z_N)$ would require information about the contact-rooted margin distribution. No such conclusion has been inferred.
+
+\subsection{The maximum-preserving families \texorpdfstring{$P_k$}{Pk}}\label{subsec:PK}
+Recall from \S\ref{subsec:families} the family $P_k$, and write $U_k^{\mathrm{hull}}=C_{k,f}$ with $f(t)=(\log t)^k$ for the unrestricted nonreference upper contacts in $(u^k,\rho^k)$ (not to be confused with $U_i=\log z_i$). We relate the restricted supports to this hull.
+
+\begin{proposition}[Unrestricted supports and divisibility]\label{prop:hull}
+Assuming RH, $P_k=U_k^{\mathrm{hull}}$, and every supporting line at these contacts has $B>0$. Without assuming RH, every member of $P_k$ is a unique classical maximizer at some noncritical parameter; consecutive members form a divisibility chain.
+\end{proposition}
+\begin{proof}
+For an unrestricted line $Y\le AX+C$ with contact $n$, $Y/X=G^k\to e^{k\gamma}$ along the CA tail gives $A\ge e^{k\gamma}$. Robin under RH gives $G(n)<e^{\gamma}$, so $C=u(n)^k(G(n)^k-A)<0$. Put $B=-C>0$. The reverse inclusion is by definition.
+
+For uniqueness, any restricted support gives $\log\rho(m)\le g(t(m))$, where $g(t)=k^{-1}\log(Ae^{h_0(t)}-B)$ and $h_0(t)=k\log\log t$. The argument is positive throughout $t\ge t(n_*)$ since the inequality holds at $n_*$ and the right side increases. The function $h_0$ is strictly concave and increasing; $s\mapsto\log(Ae^s-B)$ is increasing and concave because its second derivative is $-ABe^s/(Ae^s-B)^2\le0$. Thus $g$ is strictly concave, also when $B=0$. On a tied level $R$ is affine in $t$; its endpoint values are at most $g$, so at interior tied states $R<g$ strictly. Equality at a contact is impossible there. Apply the exponent rule as in Lemma~\ref{lem:tie}.
+\end{proof}
+
+Under the RH certification, Musin's Proposition 4.2 gives cofinality, and Theorem~\ref{thm:cofinal} gives unbounded fixed-level jumps. Theorem~\ref{thm:main} gives zero relative density without PG. Infinitude under RH is not new. For completeness, without RH the unrestricted hull is finite if RH fails: the quantitative unconditional estimates in the proof of Lemma~\ref{lem:envelope} imply $\rho^k-e^{k\gamma}u^k\to0$; Robin's counterexamples on CA give a positive value at some $m\in D$. Every supporting slope is at least $e^{k\gamma}$, so every sufficiently late point is dominated by $m$ for all such slopes. This is an elementary observation, not a proposed central theorem.
+
+\begin{theorem}[Quantitative $P_k$ geometry, using RH but not PG]\label{thm:pk}
+For fixed $k\in\N^*$ the consecutive $P_k$ contacts satisfy
+\[
+u(b_{j+1})-u(b_j)=O_k(1).
+\]
+More precisely, with the Ramanujan constants $c_1,c_2$ in Musin v2, equation (43),
+\begin{equation}\label{eq:pkgap}
+\limsup_{j\to+\infty}\bigl(u(b_{j+1})-u(b_j)\bigr)\le4\arcosh(c_2/c_1).
+\end{equation}
+If $\mu_i$ are the fitted slopes of the unrestricted upper hull in $(u^k,\rho^k)$ (including the reference geometrically), then
+\begin{equation}\label{eq:pkstats}
+\begin{gathered}
+\mu_i-e^{k\gamma}\asymp_k t_i^{-1/2},\qquad
+\frac1N\sum_{i\le N}H_i\asymp_k t_N^{-1/2},\\
+\#\{i\le N\mid a_i\in P_k\}\gg_k\log N.
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Ramanujan's two-sided CA estimates under RH [22, 23], as recalled in Musin v2 \S5.2 and Nazardonyavi--Yakubovich [14], give positive constants bounding $(e^{\gamma}u-\rho)\sqrt t$ above and below for all sufficiently late CA numbers. If formulated only for endpoint classical maximizers, they extend to intermediate tied states: the edge widths in $t$ are $O(\log z)$ and $\Delta R=O(1/z)$, so the change in $e^{\gamma}u-\rho$ is $O(\log z/z)=o(z^{-1/2})$. Raising to fixed $k$ gives
+\[
+D_k(n):=e^{k\gamma}u(n)^k-\rho(n)^k\asymp_k u(n)^{k-1}e^{-u(n)/2}.
+\]
+Write the bounds as $c_ku^{k-1}e^{-u/2}\le D_k\le C_ku^{k-1}e^{-u/2}$, with $0<c_k\le C_k$. Every support at $n\in P_k$ of slope $A$ becomes a lower support to $D_k$ of slope $-(A-e^{k\gamma})$ in $X=u^k$. For any fixed $h>0$ there exist earlier/later CA points with $u'=u-h+o(1)$ and $u''=u+h+o(1)$, by the PNT and Lemma~\ref{lem:full} (consecutive $u$-widths tend to zero). Choose $h$ so large that $(C_k/c_k)e^{-h/2}<1/2$.
+
+Comparison with $u''$ gives
+\[
+A-e^{k\gamma}\ge\frac{D_k(n)-D_k(n'')}{(u'')^k-u^k}\gg_k e^{-u/2},
+\]
+since the numerator is at least a fixed positive multiple of $u^{k-1}e^{-u/2}$ and the denominator is asymptotic to $khu^{k-1}$. Comparison with $u'$ gives
+\[
+A-e^{k\gamma}\le\frac{D_k(n')-D_k(n)}{u^k-(u')^k}\ll_k e^{-u/2}.
+\]
+These bounds apply to every supporting slope. As in the proof of Theorem~\ref{thm:main}, the chord between consecutive unrestricted contacts is a global support, so the adjacent chord slopes are the extreme secants. Cofinality follows from Musin's Proposition 4.2, or directly from $D_k>0$, $D_k\to0$ by minimizing $D_k+\lambda X$ as $\lambda\downarrow0$; Proposition~\ref{prop:hull} identifies all nonreference contacts, and the reference supports a steep line.
+
+Apply the slope bounds to both endpoints of a late chord:
+\[
+ce^{-u(b_j)/2}\le\mu-e^{k\gamma}\le Ce^{-u(b_{j+1})/2}.
+\]
+Hence $u(b_{j+1})-u(b_j)\le2\log(C/c)$. The same bounds yield $\mu_i-e^{k\gamma}\asymp t_i^{-1/2}$ between endpoints. To sharpen the spacing bound, use the actual Ramanujan constants
+\[
+\begin{aligned}
+c_1&=e^{\gamma}(2\sqrt2-4-\gamma+\log(4\pi)),\\
+c_2&=e^{\gamma}(2\sqrt2+\gamma-\log(4\pi)).
+\end{aligned}
+\]
+Let $r$ be any positive subsequential limit of $u(b_{j+1})-u(b_j)$, which is bounded by the previous argument. Write $u=u(b_j)$ and choose an intervening CA point with $u(m)=u+r_j/2+o(1)$, where $r_j=u(b_{j+1})-u(b_j)\to r$. Its interpolation coefficient in $X=u^k$ tends to $1/2$. Because the chord is a lower support to $D_k$, the middle deficit is at least the interpolated endpoint deficits. Divide by $ke^{(k-1)\gamma}u^{k-1}e^{-u/2}$. By Musin v2, equation (43), for every fixed $\varepsilon>0$ all sufficiently late CA states satisfy
+\[
+c_1-\varepsilon\le (e^{\gamma}u-\rho)\sqrt t\le c_2+\varepsilon;
+\]
+applying this with $c_1-\varepsilon$ and $c_2+\varepsilon$ in place of $c_1,c_2$, and then letting $\varepsilon\downarrow0$, gives
+\[
+c_2e^{-r/4}\ge\frac12c_1(1+e^{-r/2}),\qquad
+\cosh(r/4)\le c_2/c_1.
+\]
+This proves \eqref{eq:pkgap}, also when the limsup is zero. Numerically the universal upper bound is about $1.925$ (independent of fixed $k$). The bounded $u$-gaps imply at least $\gg_k u(a_N)$ completed contact intervals through $N$, allowing a bounded loss at the final interval. Since $u(a_N)\sim\log N$, this gives the count; more precisely its lower limit after division by $u(a_N)$ is at least $[4\arcosh(c_2/c_1)]^{-1}$.
+
+Let $x_i=\log\mu_i-k\gamma\asymp t_i^{-1/2}$, positive and nonincreasing. The summation-by-parts identity for $H_i=i(x_i-x_{i+1})$ gives an upper bound $N^{-1}(\sum_{i=2}^Nx_i+x_2)=O(t_N^{-1/2})$, since $t_i\sim i\log i$ and the sum of $(i\log i)^{-1/2}$ is $O(\sqrt{N/\log N})$ by integral comparison. For a lower bound choose fixed $\tau\in]0,1[$ sufficiently small that the lower constant in $x_{\lfloor\tau N\rfloor}\asymp t_{\lfloor\tau N\rfloor}^{-1/2}$ times $\tau^{-1/2}$ exceeds twice the upper constant for $x_{N+1}$. Then, with $m=\lfloor\tau N\rfloor$,
+\[
+\frac1N\sum_{i=m}^NH_i\ge\frac mN(x_m-x_{N+1})\gg_k t_N^{-1/2}.
+\]
+This proves \eqref{eq:pkstats}. No microscopic prime-gap hypothesis was used.
+\end{proof}
+
+\paragraph{Meaning of the quantitative results.}
+RH improves the error in the slope envelope and gives a nontrivial upper bound on the size of arithmetic faces. For $P_k$ the two-sided Robin deficit is essential to the argument, rather than a local curvature defect alone. In particular $K_f\equiv1$ for $P_1$ causes no problem for Theorem~\ref{thm:pk}. The bounds do not alone prove an asymptotic for $C_N$; zero density without PG follows from the sieve argument in \S\ref{sec:sparsity}. For $P_k$, bounded $u$-gaps do not imply $L_j=o(c_j)$, so transition-rooted claims at arbitrary cutoffs must not be deduced from that bound alone.
+
+
+\subsection{Extremely abundant numbers and strict CA-tail records}\label{subsec:xa}
+The original definition [14] uses reference $10080$: for $n>10080$, $n\in\XA$ iff $G(n)>G(m)$ for all $10080\le m<n$, and $10080\in\XA$ by convention. The strict extremal principle of Nazardonyavi--Yakubovich (Proposition 20) states that for consecutive classical CA numbers $A<B$ and $A<m<B$, $G(m)<\max(G(A),G(B))$: the classical supporting line bounds $\log\rho(m)$ by the affine interpolation in $t$, and $-\log\log t$ is strictly convex; strictness persists through tied states.
+
+Put $M_0=\max_{10080\le m<55440}G(m)$. For $n\in D\setminus\{n_*\}$,
+\[
+n\in\XA\quad\Longleftrightarrow\quad
+G(n)>M_0\ \text{ and }\ G(n)>G(a)\ \text{ for all }a\in D,\ a<n.
+\]
+Necessity is immediate; sufficiency follows from the strict extremal principle for earlier non-CA integers after $n_*$ and from $M_0$ below it. Under a positive-$B$ support, comparison with an earlier $a\in D$ gives
+\[
+G(n)^k-G(a)^k\ge B(u(a)^{-k}-u(n)^{-k})>0.
+\]
+This CA-record observation is already in Musin's proof of Theorem 4.3; when only $B=0$ is possible, $n$ is a global maximizer and is a strict CA-tail record exactly when it is the earliest such maximizer.
+
+Under RH every $P_k$ contact admits positive $B$, and $M_0<e^{\gamma}$ by the strict Robin inequality on the finite range. As $G(n)\to e^{\gamma}$ on the CA tail, $P_k\setminus\XA$ is finite; hence $P_k\cap\XA$ is a cofinal zero-density subset of the critical hull, and Theorem~\ref{thm:cofinal} (with Proposition~\ref{prop:hull}) gives unbounded successive prime-factor jumps. Neither sparsity of the entire XA sequence nor sparsity of $P_k$ relative to $\CA\cap\XA$ is proved. An interval computation (not needed for the proof) gives $M_0=G(10080)=1.755814338925296748\ldots$ and $G(55440)=1.751246514887494247\ldots$.
+
+\section{Numerical illustration}\label{sec:numerical}
+Figure~\ref{fig:critical} summarizes the finite-prefix computations for $A_1(1,1/2)$ through $z\le3\cdot10^7$ ($1{,}858{,}993$ CA states, 55-digit arithmetic). Noncontact states contribute $H_i=0$ to the mean in panel (b), and the forced terminal hull vertex is excluded from $D_N$ and from the margin sum. These are prefix-hull computations, not certified global contacts; no convergence rate or monotonicity is inferred. The extended data series, terminal-boundary diagnostic, older prefix comparisons and all generating scripts are preserved in Appendix~\ref{app:figures} and in the repository.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{figures/figure4_critical_main.pdf}
+\caption{Critical curvature, mean-margin collapse and contact sparsity for $A_1(1,1/2)$. Panel (b) compares the finite-prefix mean $\overline H_N=N^{-1}\sum_{i\le N}H_i$ (zeros included at noncontacts) with the rigorous leading equivalent $1/(2\sqrt{\log z_N})$; panel (c) excludes the terminal prefix-hull vertex. Numerical evidence only: prefix contacts need not be global contacts.}\label{fig:critical}
+\end{figure}
+
+\section{Conclusion and open questions}\label{sec:conclusion}
+Theorem~\ref{thm:main} gives unconditional critical sparsity; exact finite-window convergence remains conditional on PG, and zero density does not supply a contact-rooted critical Borel law.
+
+Open questions are effective rates for $D_N$, quantitative margin collapse under weaker regularity, improved $P_k$ spacing bounds, contact statistics relative to CA Robin records, and justification of a nonstationary near-critical model at growing arithmetic scales. These are distinct from proving PG; no arithmetic scaling law is asserted without the required prime-law and stabilization estimates.
+
+\paragraph{AI assistance and formalization status.}
+Generative AI tools assisted the mathematical strategy, derivations and manuscript text; the author selected the research direction and directed the investigation. Codex assisted the Lean 4 formalization. Appendix~\ref{app:lean} compares the present statements with the \texttt{paper-iii-critical} branch at \texttt{c17d689}; that branch's CI completed successfully, but no new kernel replay is claimed for this v0.5 revision. All RH dependencies are explicit, PG remains a separate unproved assumption (Appendix~\ref{app:conditional}), and the numerical appendices are external computations, not formal proofs. Priority assessment remains provisional.
+
+
+\clearpage
+\appendix
+\section{Detailed figures and numerical comparisons}\label{app:figures}
+The main text uses simplified figures. This appendix retains the detailed versions, the original prefix computations and the exploratory approximation comparisons without duplicating them in the main argument.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.92\linewidth]{proposals/figure4_critical_detailed.pdf}
+\caption{Detailed critical-curvature figure through $z\le3\cdot10^7$. The ratio subpanel compares $\overline H_N$ with both $1/(2\sqrt{\log z_N})$ and $\Lambda_A(\log z_N)=1/(2\sqrt{\log z_N})-1/(2\log z_N)$; panel (c) also shows the diagnostic retaining the forced terminal hull vertex.}\label{fig:critical-detailed}
+\end{figure}
+
+\subsection{Original prefix computations}\label{subsec:original-numerics}
+The script \texttt{make\_figure2.py} generates classical prime-power thresholds through three cutoffs $z\le10^4,3\cdot10^4,10^5$, accumulates $t$ and $R=\log\rho$ from the reference, and forms upper hulls in the transformed coordinates by high-precision cross multiplication. Each cutoff is computed independently at 60 and 80 digits; event ordering, record indices and hull memberships agree, and unresolved near-ties stop the program rather than choosing a tie order. This is not an interval certificate. Every numerical hull is a finite-prefix hull: a global contact in the prefix must be a prefix contact, but the converse is not established.
+
+For $u^k$ abscissas the extra test for $P_k$ is that the largest supporting slope available at the candidate is at least $Y/X$, which is precisely the nonpositive-intercept condition. We use $k=1$ to compare the power and critical families, and $k=2$ for the second maximum-preserving family.
+
+Table~\ref{tab:counts} reports nonreference prefix candidates, including the terminal prefix candidate when eligible. At $z=10^5$ the maximum distinct prime-factor jump between successive $P_1$ candidates is 3168, and $120$ for $A_1(1,1/2)$; there are 9473 strict CA-tail records including the reference, versus 24 restricted $P_1$ candidates. These are prefix counts, not global density or certification of individual $P_1$ members; the $P_2$ count is not monotone because extending the range may remove earlier candidates.
+\begin{table}[H]
+\centering
+\begin{tabular}{r|r|rrrrr}
+\hline
+Cutoff & CA states & Power & $A_1(1,1/2)$ & $Q_1(1,2)$ & $P_1$ & $P_2$\\
+\hline
+10,000 & 1,289 & 806 & 216 & 750 & 4 & 1\\
+30,000 & 3,334 & 2,102 & 551 & 1,765 & 20 & 2\\
+100,000 & 9,726 & 5,936 & 1,487 & 4,749 & 24 & 1\\
+\hline
+\end{tabular}
+\caption{Numbers of nonreference prefix candidates, power abscissa $t^{1/2}$ at $k=1$. The CA-state denominator includes the reference. The $P_k$ counts include the intercept test.}\label{tab:counts}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\linewidth]{figure2.pdf}
+\caption{Actual CA prefix computations, drawn in black and white. Top left: candidate fractions at the three cutoffs $z=10^4,3\cdot10^4,10^5$. Top right: tail fractions of the distinct prime-factor jump size at $z=10^5$. Bottom left: all prefix states in detrended coordinates $\rho-e^{\gamma}u$ against $u=\log t$, with the intercept-eligible $P_1$ candidates marked. Bottom right: Robin quotient deficit $e^{\gamma}-G$ against CA index, with strict CA-tail records and $P_1$ candidates indicated. None of the candidate sets is certified globally.}\label{fig:numerics}
+\end{figure}
+
+Table~\ref{tab:counts} and Figure~\ref{fig:numerics} are reproduced by \texttt{make\_figure2.py} using exact prime-power events; the small range of $u$ reached cannot establish asymptotic rate predictions.
+
+
+
+
+
+
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{proposals/ca_anatomy_detailed.pdf}
+\caption{Detailed contact anatomy. Panel (c) gives the full arithmetic for the representative $(1,2)$ contact $a_{5435}$: prime multipliers, normalized gaps, triangular weight, exact margin and first-order value, together with the configuration median error.}\label{fig:contacts-detailed}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{r|r|rrrrr}
+\hline
+$z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
+\hline
+101 & 33 & 0.8756 & 0.2121 & 0.1116 & 0.2328 & 0.1244 \\
+997 & 195 & 0.8822 & 0.2513 & 0.1461 & 0.1903 & 0.1179 \\
+10,007 & 1,290 & 0.8896 & 0.1674 & 0.1390 & 0.1647 & 0.1105 \\
+29,989 & 3,334 & 0.8928 & 0.1650 & 0.1332 & 0.1557 & 0.1072 \\
+100,003 & 9,727 & 0.8961 & 0.1528 & 0.1230 & 0.1474 & 0.1039 \\
+299,993 & 26,192 & 0.8989 & 0.1422 & 0.1186 & 0.1408 & 0.1011 \\
+1,000,003 & 78,804 & 0.9017 & 0.1305 & 0.1122 & 0.1345 & 0.0983 \\
+3,000,017 & 217,275 & 0.9041 & 0.1237 & 0.1075 & 0.1295 & 0.0959 \\
+10,000,019 & 665,310 & 0.9065 & 0.1179 & 0.1037 & 0.1245 & 0.0935 \\
+29,999,999 & 1,858,993 & 0.9085 & 0.1137 & 0.1004 & 0.1205 & 0.0915 \\
+\hline
+\end{tabular}
+\caption{Recorded cutoffs for $A_1(1,1/2)$ through $z\le3\cdot10^7$. Here ``leading'' is $1/(2\sqrt{\log z_N})$ and $\Lambda_A=1/(2\sqrt{\log z_N})-1/(2\log z_N)$. The terminal hull vertex is excluded from $D_N$ and $\overline H_N$. Full data: \texttt{paper3/proposals/figure4\_critical\_data.npz} and \texttt{paper3/proposals/figure4\_critical\_summary.json}.}\label{tab:critical-cutoffs}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{proposals/figure4_validation.pdf}
+\caption{Exploratory predicted-versus-measured comparisons for formula (7) on clean blocks through $z\le10^5$. These plots are retained for provenance only; they are not used as evidence for the main theorem and are not part of the main-text Figure~\ref{fig:critical}.}\label{fig:validation-appendix}
+\end{figure}
+\end{landscape}
+
+All numerical scripts and data are in \texttt{paper3/scripts/} and \texttt{paper3/proposals/}; see \texttt{paper3/README.md} for reproduction commands.
+
+\section{Second-order clean-pair expansion}\label{app:remainder}
+\begin{lemma}[Second-order expansion for $A_k(1,1/2)$]\label{lem:secondorder}
+Fix $k\in\N^*$ and $C>0$. Let $p<q$ be consecutive untied first-prime events with no intervening exceptional edge, put $L=\log p$, $h=q-p\le CL$, and let $t_p$ be the log-size immediately before the $p$-event. For $f(t)=\exp(\sqrt{\log t})$, uniformly on these pairs,
+\[
+\frac pL\log\frac{s_q}{s_p}
+=K_f(p)-\frac hL+\frac kL-\frac h{L^2}
++\left(\frac p{t_p}K_f(t_p)-K_f(p)\right)
++O_{k,C}\!\left(\frac Lp\right).
+\]
+\end{lemma}
+\begin{proof}
+Use the exact identity in the proof of Theorem~\ref{thm:expansion}. With
+$\Delta_k(w)=(1+1/w)^k-1$ and $M_f(t,d)=\int_0^1f'(t+sd)\,ds$,
+\[
+\log\frac{s_q}{s_p}
+=k\log(1+1/p)+\log\frac{\Delta_k(q)}{\Delta_k(p)}
+-\log\frac{\log q}{\log p}
++\log\frac{M_f(t_p,L)}{M_f(t_p+L,\log q)}.
+\]
+First, $k\log(1+1/p)=k/p+O_k(p^{-2})$. Next,
+$\log\Delta_k(w)=\log k-\log w+(k-1)/(2w)+O_k(w^{-2})$, so after multiplication by $p/L$ the second term is $-h/L+O_{k,C}(L/p)$. Also $\log q=L+h/p+O(h^2/p^2)$, hence the third term contributes $-h/L^2+O_{k,C}(1/p)$ after multiplication. For the last term put $g=\log f'$. For this $f$, $g'(t)=-K_f(t)/t$ and $g^{(j)}(t)=O(t^{-j})$ for $j=2,3$; second-order Taylor expansion of the two means gives
+\[
+\log\frac{M_f(t_p,L)}{M_f(t_p+L,\log q)}
+=-g'(t_p)L+O\!\left(\frac{L^2}{t_p^2}\right),
+\]
+and Lemma~\ref{lem:full} gives $t_p\sim p$. Multiplication by $p/L$ therefore yields $(p/t_p)K_f(t_p)+O(L/p)$. Collecting the terms and subtracting $K_f(p)$ proves the claim.
+\end{proof}
+
+The structural correction is $C_1=k/L-h/L^2=(kL-h)/L^2$; for $k=1$ it vanishes at $h\approx L$ and changes sign across the logarithmic gap. The remaining displayed correction $C_t=(p/t_p)K_f(t_p)-K_f(p)$ is arithmetic: it depends on the accumulated CA state $t_p$, not on $p,q$ alone. On 78,046 clean pairs through $z\le10^6$ with $h\le5\log p$, the residual $R$ after the first-order theorem satisfies $\operatorname{corr}(R,C_1)=0.99994$; after subtracting $C_1$ and $C_t$, the RMS residual is comparable to $L/p$:
+\begin{center}\small
+\begin{tabular}{r|r|rrrr}
+\hline
+$p$ range & pairs & RMS $R$ & RMS $(R-C_1)$ & RMS $(R-C_1-C_t)$ & RMS $L/p$\\
+\hline
+$10^3$--$10^4$ & 1,029 & 0.0830 & 0.00759 & 0.00363 & 0.00252\\
+$10^4$--$10^5$ & 8,276 & 0.0690 & 0.00227 & 0.000438 & 0.000326\\
+$10^5$--$10^6$ & 68,606 & 0.0596 & 0.000710 & 0.0000575 & 0.0000400\\
+\hline
+\end{tabular}
+\end{center}
+This refinement is mathematically valuable as a uniform second-order statement: it explains the slow $O(1/\log p)$ finite-size error and why individual contacts can cancel accidentally. It is not needed for Theorem~\ref{thm:main}, changes no hypothesis, and is therefore kept in this appendix rather than in the main proof. Reproduction: \texttt{paper3/proposals/make\_remainder\_check.py}.
+
+\section{Comparison with the Lean formalization}\label{app:lean}
+The branch \texttt{paper-iii-critical} at \texttt{c17d689} formalizes an earlier statement architecture. Its CI workflow completed successfully; no new kernel replay is claimed for this v0.5 presentation. The declaration-level comparison is:
+\begin{center}\scriptsize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+\hline
+Manuscript result & Lean declarations & Status / premises\\
+\hline
+Lemma~\ref{lem:full} & \texttt{ca\_exceptional\_edges\_sharp\_bound}, \texttt{ca\_index\_prime\_count\_sharp\_error}, \texttt{ca\_time\_chebyshev\_sharp\_error} & classical tie bound external\\
+Theorem~\ref{thm:expansion} & \texttt{ca\_clean\_pair\_expansion\_uniform}, \texttt{tendsto\_clean\_width\_ratio} & Appendix~\ref{app:remainder} not formalized\\
+Lemma~\ref{lem:sieve} & \texttt{primeSlabAntiConcentration\_of\_selberg}, \texttt{tuple\_singular\_series\_second\_moment\_all\_orderings} & Selberg/tuple premises external\\
+Lemma~\ref{lem:collapse} & \texttt{critical\_margin\_collapse}, \texttt{pack\_margins}, \texttt{mean\_margin\_zero} & formalized\\
+Theorem~\ref{thm:main} & \texttt{ca\_critical\_density\_zero}, \texttt{ca\_density\_zero\_of\_margin\_collapse}, \texttt{ca\_shortFaceExpansion} & slab helper transitive\\
+Corollaries~\ref{cor:faces}--\ref{cor:families} & \texttt{completed\_faces\_of\_cofinal\_contacts}, \texttt{ca\_principal\_families\_sparse} & no single Corollary~\ref{cor:faces} wrapper\\
+Theorem~\ref{thm:margins} & \texttt{ca\_arithmetic\_mean\_margin\_equivalent}, \texttt{ca\_arithmetic\_face\_locality} & RH bounds separate\\
+Theorem~\ref{thm:pk} & \texttt{ca\_max\_preserving\_gap\_ramanujan}, \texttt{ca\_max\_preserving\_count\_log\_lower} & numeric side conditions not discharged\\
+Proposition~\ref{prop:rate}, Theorem~\ref{thm:pg} & \texttt{window\_contact\_eq\_exp\_mul\_survival\_sq}, \texttt{ca\_window\_margin\_weak\_of\_PG} & PG and persistence external\\
+Numerical appendices & none & external scripts/data\\
+\hline
+\end{tabular}
+\end{center}
+Remaining reconciliation items are unchanged: external premises remain arguments rather than proved declarations; Lean's \texttt{Regular} uses the global ray from $\log55440$ whereas the manuscript says ``on a tail''; Corollary~\ref{cor:faces} lacks a single named wrapper; and Theorem~\ref{thm:pk} carries undischarged numeric side conditions. The full declaration map is in \texttt{paper3/LEAN\_CROSSWALK.md}.
+
+\section{Conditional model and near-critical statistics}\label{app:conditional}
+\subsection{Conditional critical model under PG}\label{subsec:conditional-appendix}
+Everything in this section is conditional on the following fixed-block hypothesis and is independent of the proof of Theorem~\ref{thm:main}.
+
+\begin{hypothesis}[Fixed-block Poissonian prime-gap hypothesis (PG)]\label{hyp:pg}
+For every fixed $r\in\N^*$, if $p_j$ are the consecutive primes and $g_j=(p_{j+1}-p_j)/\log p_j$, the empirical law of $(g_j,\ldots,g_{j+r-1})$ through $j\le N$ converges weakly to the product of $r$ unit exponential laws.
+\end{hypothesis}
+This is a fixed-block hypothesis, not a claim about growing blocks. Gallagher [12] and Leung [13] are relevant to Poissonian prime statistics. No implication from RH or GRH to this assumption is known.
+
+In the bilateral model let $S_{i+1}-S_i=\delta-e_i$, $Y_i-Y_{i-1}=S_i$, with iid $e_i\sim\Exp(1)$. For radius $R\ge1$ let $d_R(\delta)$ be the contact probability at zero. Define
+\[
+\begin{aligned}
+P_R(\delta)&=\max_{1\le m\le R}\sum_{h=1}^{m-1}\frac{m-h}{m}(\delta-e_{-h}),\\
+Q_R(\delta)&=\max_{1\le m\le R}\sum_{h=1}^{m-1}\frac{m-h}{m}(\delta-e_h).
+\end{aligned}
+\]
+Averaging elementary slopes gives the signed margin
+\[
+Z_R=e_0-\delta-P_R-Q_R;
+\]
+the corrections are independent of each other and of $e_0$. For $\delta\ge0$, both are nonnegative, so
+\begin{equation}\label{eq:dR}
+d_R(\delta)=e^{-\delta}(\E e^{-P_R(\delta)})^2,\qquad \E(Z_R)_+=d_R(\delta).
+\end{equation}
+The law of $Z_R$ is atomless. For fixed $R$, increasing $\delta$ increases both corrections pathwise; hence $d_R$ is nonincreasing.
+
+\begin{proposition}[Known model rate, in contact notation]\label{prop:rate}
+Let $q_R(\delta)$ be the probability that the integrated walk of increments $e_h-\delta$ has nonnegative partial areas through time $R$. For $\delta\ge0$,
+\[
+d_R(\delta)=e^\delta q_R(\delta)^2.
+\]
+In particular $d_R(1)\sim eC^2R^{-1/2}$ for a constant $C>0$.
+\end{proposition}
+\begin{proof}
+Survival requires a positive first increment, with probability $e^{-\delta}$ (equality has probability zero). Given this event, that increment has law $\Exp(1)$ by memorylessness, independently of the remaining increments. Conditional on the remaining ones, the survival inequalities through $m\le R$ become
+\[
+me\ge\sum_{h=1}^{m-1}(m-h)(\delta-e_h),
+\]
+where $e\sim\Exp(1)$ is the first increment. Therefore $q_R(\delta)=e^{-\delta}\E e^{-P_R(\delta)}$. Equation~\eqref{eq:dR} proves the factorization. It is the symmetric-window form of Vysotsky [9], Lemma 2, equation (16), with $\tau^2=\delta$. His persistence theorem [10] applies at $\delta=1$: the increments $e_h-1$ are centered, have finite variance one, and their positive conditional law is exponential. Thus $q_R(1)\sim CR^{-1/4}$. No priority is claimed for this probabilistic result.
+\end{proof}
+
+A separate qualitative route needs only the known subcritical $d_R(\delta)\downarrow1-\delta$ for $\delta\in[0,1[$ (Vysotsky [9], equation (15); Paper II, Theorem 3). Monotonicity then gives $\lim_R d_R(1)\le1-\delta$ for all such $\delta$. Letting $\delta\uparrow1$ proves extinction. By countability and stationarity there is almost surely no bilateral global lattice contact at criticality. This is not a positive-intensity Borel renewal process.
+
+\begin{theorem}[Fixed-window convergence under PG]\label{thm:pg}
+Assume PG. Under the hypotheses of Theorem~\ref{thm:expansion}, for every fixed $R$, the empirical signed margin $Z_{i,R}$ converges in law to $Z_R(\kappa)$, so the local contact fraction tends to $d_R(\kappa)$. If $\kappa\ge1$, then $D_N\longrightarrow0$. The same conclusion holds for any subset of the full contact set, including a supporting-intercept restriction.
+\end{theorem}
+\begin{proof}
+Fix $R$. Restrict first to clean fixed windows with bounded normalized prime gaps. Choosing a base slope $s_*$ and root prime $p$, \eqref{eq:expansion} gives
+\[
+\frac{s_h}{s_*}=1+\frac{\log p}{p}B_h+o(\log p/p)
+\]
+uniformly, with consecutive differences of $B_h$ equal to $\kappa-g_h$ up to $o(1)$. A secant is a width-weighted mean of elementary slopes. The width ratios tend to one, so its normalized first-order increment is the ordinary mean of the corresponding $B_h$ up to $o(1)$. The extrema over finitely many secants are continuous functions of the finite gap vector.
+
+Since $i\sim p/\log p$, the empirical signed margin $Z_{i,R}$ converges to $Z_R(\kappa)$ under PG: exceptional roots have density zero by Lemma~\ref{lem:full}, and tightness from PG lets the fixed bound on the gaps tend to infinity. The atomless law justifies thresholding at zero. With $J_{i,R}=\mathbf{1}_{\{Z_{i,R}\ge0\}}$, we have
+\[
+I_i\le J_{i,R},\qquad \frac1N\sum_{i\le N}J_{i,R}\longrightarrow d_R(\kappa).
+\]
+The finitely many initial roots without a full left window can be discarded. Thus $\limsup_N D_N\le d_R(\kappa)\le d_R(1)$. Proposition~\ref{prop:rate} gives zero upon sending $R\to+\infty$. The argument uses only the ordered limits $N\to+\infty$ at fixed $R$, then $R\to+\infty$. No growing-window PG, conservation, or critical renewal theorem enters.
+\end{proof}
+
+
+Theorem~\ref{thm:pg} was the first route to critical sparsity in the critical regime. For $\kappa=1$, Theorem~\ref{thm:main} now gives the stronger conclusion $D_N\to0$ unconditionally; the conditional statement remains useful only for the exact fixed-window model limits, not for the sparsity theorem.
+
+
+\subsection{Near-critical model statistics and scales}\label{subsec:nearcritical-appendix}
+For $\alpha=1-\delta\in]0,1[$ the contact-rooted Borel mass is $p_m(\delta)=e^{-m\delta}(m\delta)^{m-1}/m!$. Stirling's formula gives
+\[
+p_m(\delta)\sim\frac{m^{-3/2}}{\delta\sqrt{2\pi}}e^{-m(\delta-1-\log\delta)},\qquad
+\delta-1-\log\delta=\alpha^2/2+O(\alpha^3).
+\]
+At criticality $p_m(1)\sim m^{-3/2}/\sqrt{2\pi}$, but there is no stationary positive-intensity critical contact process. If $\widehat L_\alpha$ denotes the transition-rooted (size-biased) subcritical face, its law is
+\[
+\Prob(\widehat L_\alpha=m)=\alpha mp_m(1-\alpha).
+\]
+Uniform Stirling asymptotics for $x=\alpha^2m$ in compact subsets of $]0,+\infty[$ yield Riemann sums for the density $e^{-x/2}/\sqrt{2\pi x}$, which integrates to one. Therefore
+\[
+\alpha^2\widehat L_\alpha\Longrightarrow\chi_1^2.
+\]
+The contact-rooted $L_\alpha$ converges in law to Borel$(1)$ by pointwise convergence and the uniform $O(m^{-3/2})$ bound, so $\alpha^2L_\alpha\to0$ in probability. These are direct consequences of known model laws, not arithmetic limit claims.
+
+The shrinking arithmetic drift $1-K_f(t)$ suggests transition-rooted scales of order its inverse square. This suggestion is not proved: the first-order slope error must be smaller than the shrinking drift, a growing-window prime law is required, and global stabilization must be established separately. The deterministic envelope estimate in Theorem~\ref{thm:margins} now gives face locality for $A_k,Q_k$; it does not provide microscopic stabilization on that smaller conjectural scale.
+
+At limiting curvature one, an explicit quantitative bridge can be formulated without asserting a rate under PG. If all available left indices are used for the initial windows and $\Delta_{N,R}$ bounds the absolute difference between the empirical fraction of local nonnegative signed margins and $d_R(1)$, then
+\[
+D_N\le d_R(1)+\Delta_{N,R}\ll R^{-1/2}+\Delta_{N,R}.
+\]
+Dropping the finitely many initial windows lacking a full left radius would instead give the weaker bound $D_N\le d_R(1)+\Delta_{N,R}+O(R/N)$. PG gives $\Delta_{N,R}\to0$ only for fixed $R$. Any use of a growing $R=R(N)$ must specify and prove an independent bound. The previous qualitative comparison proof remains valid even without the persistence rate.
+
+
+
+
+\begin{thebibliography}{24}
+\footnotesize
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\bibitem{alaoglu} L. Alaoglu and P. Erd\H{o}s, On highly composite and similar numbers, \emph{Trans. Amer. Math. Soc.} 56 (1944), 448--469.
+\bibitem{erdos} P. Erd\H{o}s and J.-L. Nicolas, Répartition des nombres superabondants, \emph{Bull. Soc. Math. France} 103 (1975), 65--90.
+\bibitem{paper1} L. Milhiet, Unbounded Prime-Factor Jumps in Fixed-Level Colossally Abundant Contact Sets, Hexagon Mathematics, 2612.07269v1 (2026). \url{https://hexagonmath.org/2612.07269v1}.
+\bibitem{paper2} L. Milhiet, Contact Density and Conditional Jump Statistics in Fixed-Level Colossally Abundant Contact Sets, Hexagon Mathematics, 2612.07311v1 (2026). \url{https://hexagonmath.org/2612.07311v1}.
+\bibitem{musin1} O. R. Musin, Higher-order colossally abundant numbers, arXiv:2609.33794v1, 27 September 2026. \url{https://arxiv.org/html/2609.33794v1}.
+\bibitem{musin2} O. R. Musin, Higher-order colossally abundant numbers, arXiv:2609.33794v2, 18 November 2026. \url{https://arxiv.org/html/2609.33794v2}.
+\bibitem{mastro} D. Mastrostefano, Positive proportion of short intervals containing a prescribed number of primes, \emph{Bull. Aust. Math. Soc.} 100 (2019), 378--387. \url{https://arxiv.org/abs/1812.11784}.
+\bibitem{giraud} C. Giraud, Gravitational clustering and additive coalescence, \emph{Stochastic Process. Appl.} 115 (2005), 1302--1322.
+\bibitem{vys1} V. V. Vysotsky, Clustering in a stochastic model of one-dimensional gas, \emph{Ann. Appl. Probab.} 18 (2008), 1026--1058. \url{https://arxiv.org/abs/0704.0086}.
+\bibitem{vys2} V. V. Vysotsky, Positivity of integrated random walks, \emph{Ann. Inst. H. Poincaré Probab. Statist.} 50 (2014), 195--213. \url{https://doi.org/10.1214/12-AIHP487}.
+\bibitem{denisov} D. Denisov and V. Wachtel, Exit times for integrated random walks, \emph{Ann. Inst. H. Poincaré Probab. Statist.} 51 (2015), 167--193. \url{https://arxiv.org/abs/1207.2270}.
+\bibitem{gallagher} P. X. Gallagher, On the distribution of primes in short intervals, \emph{Mathematika} 23 (1976), 4--9.
+\bibitem{leung} S.-K. Leung, Pseudorandomness of primes at large scales, \emph{Quart. J. Math.} 76 (2025), 251--263.
+\bibitem{nazar} S. Nazardonyavi and S. Yakubovich, Extremely Abundant Numbers and the Riemann Hypothesis, \emph{J. Integer Seq.} 17 (2014), Article 14.2.8. \url{https://cs.uwaterloo.ca/journals/JIS/VOL17/Nazar/nazar4.html}.
+\bibitem{wu} X. Wu, Subsets of colossally abundant numbers, arXiv:1903.03490 (2019). \url{https://arxiv.org/abs/1903.03490}.
+\bibitem{akatsuka} H. Akatsuka, Maximal order for divisor functions and zeros of the Riemann zeta-function, arXiv:2411.19259 (2024). \url{https://arxiv.org/abs/2411.19259}.
+\bibitem{robin} G. Robin, Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann, \emph{J. Math. Pures Appl.} 63 (1984), 187--213.
+\bibitem{lean} Lean FRO and Mathlib Initiative, Lean verification of the Riemann Hypothesis, joint statement, 21 November 2026. \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\bibitem{rhrepo} Lean community, riemann-hypothesis, maintained formalization repository (accessed 4 December 2026). \url{https://github.com/leanprover-community/riemann-hypothesis}.
+\bibitem{lichtman} J. D. Lichtman and J. Ter\"av\"ainen, On the Hardy--Littlewood--Chowla conjecture on average, \emph{Forum Math. Sigma} 10 (2022), e57, Lemmas 2.3--2.5. \url{https://doi.org/10.1017/fms.2022.54}.
+\bibitem{friedlander} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010, Theorem 7.16.
+\bibitem{ramanujan} S. Ramanujan, Highly composite numbers, annotated by J.-L. Nicolas and G. Robin, \emph{Ramanujan J.} 1 (1997), 119--153.
+\bibitem{musin2020} O. R. Musin, Ramanujan's theorem and highest abundant numbers, \emph{Arnold Math. J.} 6 (2020), 119--130. \url{https://doi.org/10.1007/s40598-020-00136-w}.
+\bibitem{schlage} J.-C. Schlage-Puchta, The irrationality of some number theoretical series, \emph{Acta Arith.} 126 (2007), 295--303, Lemma 4. \url{https://doi.org/10.4064/aa126-4-1}.
+\end{thebibliography}
+\end{document}

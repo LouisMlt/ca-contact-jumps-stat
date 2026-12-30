@@ -1,0 +1,53 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+% Panel (a)
+\node[anchor=west,font=\small\bfseries] at (0,3.05) {(a) Supporting intervals in the slope band};
+\draw[->,line width=0.5pt] (0,0.75) -- (6.0,0.75) node[below left=2pt] {contact index $i$};
+\draw[->,line width=0.5pt] (0,0.75) -- (0,2.65) node[left=2pt,rotate=90,anchor=south] {$\log s_i$};
+\fill[gray!10] (0.1,1.30) rectangle (5.85,1.95);
+\draw[dashed,line width=0.4pt] (0.1,1.30) -- (5.85,1.30);
+\draw[dashed,line width=0.4pt] (0.1,1.95) -- (5.85,1.95);
+\node[font=\footnotesize,anchor=west] at (0.6,2.25) {oscillation $o(1)$ on dyadic windows};
+\foreach \xx/\ya/\yb in {0.55/1.44/1.84,1.65/1.40/1.68,2.85/1.52/1.88,4.00/1.38/1.60,5.15/1.48/1.78}{
+  \draw[line width=2.2pt] (\xx,\ya)--(\xx,\yb);
+}
+\node[font=\footnotesize,anchor=north west] at (0.05,0.15)
+ {\parbox{6.0cm}{\footnotesize
+  $\displaystyle\sum_{\mathrm{contacts}}\bigl(\log\ell_i-\log r_i\bigr)\le o(1)$\\[2pt]
+  because all intervals lie in the $o(1)$ band,\\[2pt]
+  $\displaystyle\Longrightarrow\quad \frac1N\sum_{i\le N}H_i\longrightarrow0$.}};
+
+% Panel (b)
+\begin{scope}[xshift=7.5cm]
+\node[anchor=west,font=\small\bfseries] at (0,3.05) {(b) Short-face slab in gap coordinates};
+\foreach \k in {0,...,6}{
+  \ifnum\k=3
+    \draw[line width=1.1pt,fill=gray!12] (\k*0.78,1.75) rectangle ++(0.70,0.70);
+    \node[font=\footnotesize] at (\k*0.78+0.35,2.10) {$g_0$};
+  \else
+    \draw[line width=0.55pt] (\k*0.78,1.75) rectangle ++(0.70,0.70);
+    \node[font=\scriptsize] at (\k*0.78+0.35,2.10) {$g_{\k-3}$};
+  \fi
+}
+\draw[decorate,decoration={brace,amplitude=4pt},line width=0.5pt] (0,1.63) -- (2.34,1.63);
+\node[font=\scriptsize,below] at (1.17,1.58) {left weights $\frac{m-h}{m}$};
+\draw[decorate,decoration={brace,amplitude=4pt},line width=0.5pt] (3.12,1.63) -- (5.46,1.63);
+\node[font=\scriptsize,below] at (4.29,1.58) {right weights $\frac{n-h}{n}$};
+\node[anchor=north west] at (-0.05,1.00)
+ {\parbox{5.9cm}{\footnotesize
+  $H_i$ is affine in the $m+n-1$ consecutive gaps,\\[2pt]
+  with coefficient $1$ on the central gap $g_0$.}};
+\node[anchor=north west] at (-0.05,0.15)
+ {\parbox{5.9cm}{\footnotesize
+  $H_i\le\eta$ cuts a slab of width $2\eta$;\\[2pt]
+  the upper-bound sieve gives\\[1pt]
+  density $O(\sqrt{\eta})\to0$.}};
+\end{scope}
+\end{tikzpicture}
+\end{document}

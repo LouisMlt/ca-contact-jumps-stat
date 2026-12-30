@@ -1,0 +1,56 @@
+{
+  "10000": {
+    "ca_states": 1289,
+    "counts": {
+      "Power": 806,
+      "A1": 216,
+      "Q1": 750,
+      "P1": 4,
+      "P2": 1
+    },
+    "max_jump": {
+      "Power": 8,
+      "A1": 50,
+      "Q1": 11,
+      "P1": 228,
+      "P2": 0
+    },
+    "records_including_reference": 1224
+  },
+  "30000": {
+    "ca_states": 3334,
+    "counts": {
+      "Power": 2102,
+      "A1": 551,
+      "Q1": 1765,
+      "P1": 20,
+      "P2": 2
+    },
+    "max_jump": {
+      "Power": 13,
+      "A1": 88,
+      "Q1": 24,
+      "P1": 800,
+      "P2": 2
+    },
+    "records_including_reference": 3202
+  },
+  "100000": {
+    "ca_states": 9726,
+    "counts": {
+      "Power": 5936,
+      "A1": 1487,
+      "Q1": 4749,
+      "P1": 24,
+      "P2": 1
+    },
+    "max_jump": {
+      "Power": 14,
+      "A1": 120,
+      "Q1": 24,
+      "P1": 3168,
+      "P2": 0
+    },
+    "records_including_reference": 9473
+  }
+}
