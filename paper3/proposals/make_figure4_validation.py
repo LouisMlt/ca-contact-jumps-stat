@@ -83,8 +83,6 @@ for grp in range(3):
                facecolors=st["mfc"], edgecolors=st["mec"], linewidths=0.5, label=st["label"], alpha=0.85)
 lo, hi = 1e-3, 7.0
 ax.plot([lo, hi], [lo, hi], "--", color="black", lw=0.8, label=r"identity $y=x$")
-ax.scatter([highlight["pred"]], [highlight["H"]], marker="*", s=95, facecolors="white",
-           edgecolors="black", linewidths=0.9, zorder=5, label=r"$a_{9152}$ example")
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
 ax.set_aspect("equal", adjustable="box")
@@ -101,11 +99,6 @@ for grp in range(3):
     st = styles[grp]
     ax.scatter([r["p"] for r in sub], [r["err"] for r in sub], s=9, marker=st["marker"],
                facecolors=st["mfc"], edgecolors=st["mec"], linewidths=0.5, alpha=0.85)
-ax.scatter([highlight["p"]], [highlight["err"]], marker="*", s=95, facecolors="white",
-           edgecolors="black", linewidths=0.9, zorder=5)
-ax.annotate(r"$a_{9152}$ (p=93407), error $2.2\times10^{-5}$", xy=(highlight["p"], highlight["err"]),
-            xytext=(-98, 6), textcoords="offset points", fontsize=5.9,
-            arrowprops=dict(arrowstyle="->", lw=0.5))
 # binned medians
 bins = [10**2, 3*10**2, 10**3, 3*10**3, 10**4, 3*10**4, 10**5]
 bx, by = [], []

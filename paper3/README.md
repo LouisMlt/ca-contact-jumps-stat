@@ -25,6 +25,7 @@ python3 proposals/make_figure4_critical_detailed.py   # ~1 min; detailed figure 
 python3 proposals/make_figure4_main.py                # simplified main Figure 2 (uses the NPZ)
 python3 proposals/make_remainder_check.py             # Appendix B numerical table
 python3 proposals/scan_event_ties.py                  # ~1 min; event-coordinate tie scan through z<=3e7
+python3 proposals/scan_collinear_hulls.py             # ~1 min; collinear-vertex invariance check
 ```
 
-Legacy proposal scripts/files (`make_ca_anatomy.py`, `make_figure4_critical.py`, `local_maxima_demo.py`, `curvature_phase.*`, `mechanism.*`) are retained for provenance; the canonical manuscript assets are those listed above. All numerical results, data and scripts are committed to GitHub with this revision. The event builder records one state per generated event; `scan_event_ties.py` documents the numerical tie scan and its limitation (it is not a proof that exact tied levels are absent).
+Legacy proposal scripts/files (`make_ca_anatomy.py`, `make_figure4_critical.py`, `local_maxima_demo.py`, `curvature_phase.*`, `mechanism.*`) are retained for provenance; the canonical manuscript assets are those listed above. All numerical results, data and scripts are committed to GitHub with this revision. The event builder records one state per generated event; `scan_event_ties.py` documents the numerical tie scan and its limitation (it is not a proof that exact tied levels are absent). `scan_collinear_hulls.py` verifies that retaining collinear intermediate vertices leaves the hull vertex set unchanged through z<=3e7.
