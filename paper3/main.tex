@@ -68,7 +68,7 @@ Musin's higher-order colossally abundant numbers \cite{musin1,musin2} are define
 
 The present work concerns the critical boundary of that model, not the endpoint $\alpha=1$. In the notation of \S\ref{sec:notations}, $f$ is increasing and twice continuously differentiable on a tail, $f'>0$, and $K_f(t)=-tf''(t)/f'(t)$. For powers $K_f=1-\alpha$; the principal families below have $K_f(t)\to1$. We fix $k\in\N^*$; $D_N$ is the nonreference contact fraction, and $L_j,W_j$ are the index and distinct prime-factor jumps.
 
-The principal result (Theorem~\ref{thm:main}) is $K_f(t)\to1\Rightarrow D_N\to0$, without RH, PG or cofinality. For cofinal critical contacts, Corollary~\ref{cor:faces} gives diverging mean lengths and jumps and asymptotic concentration of transition-weighted completed-face mass on $\{W_j\ge M\}$ for every fixed $M$; Corollary~\ref{cor:families} applies these conclusions to the principal families; RH is used there for the hull identification and cofinality of $P_k$.
+The principal result (Theorem~\ref{thm:main}) is $K_f(t)\to1\Rightarrow D_N\to0$, without RH, PG or cofinality. For cofinal critical contacts, Corollary~\ref{cor:faces} gives diverging mean lengths and jumps and asymptotic concentration of transition-weighted completed-face mass on $\{W_j\ge M\}$ for every fixed $M$; Corollary~\ref{cor:families} applies these conclusions to the principal families; RH is used there only for cofinality of $P_k$.
 
 The other results are as follows; here $C_N=ND_N$, $z_N$ is the CA event coordinate, and $H_i$ is the normalized supporting margin defined in \S\ref{sec:notations}.
 \begin{enumerate}
@@ -371,7 +371,7 @@ For every fixed $M\in\N^*$,
 \]
 \end{corollary}
 \begin{proof}
-Since $K_f(t)\to1>0$, $f''(t)<0$ eventually, so Lemma~\ref{lem:tie} validates the late notation and Theorem~\ref{thm:main} gives $D_N\to0$, hence $J/c_J\to0$. Telescoping gives $\sum_{j\le J}L_j=c_{J+1}-c_1$; Lemma~\ref{lem:gaps} bounds the cumulative difference by $o(c_{J+1})$ and the complementary transition mass by $O(MJ)+o(c_{J+1})$. Division proves all claims. This is transition-rooted through completed faces; it does not assert contact-rooted divergence in probability.
+Since $K_f(t)\to1>0$, $f''(t)<0$ eventually, so Lemma~\ref{lem:tie} validates the late notation and Theorem~\ref{thm:main} gives $D_N\to0$, hence $J/c_J\to0$. Telescoping gives $\sum_{j\le J}L_j=c_{J+1}-c_1$; Lemma~\ref{lem:gaps} bounds the cumulative difference by $o(c_{J+1})$ and the complementary transition mass by $MJ+o(c_{J+1})$. Division proves all claims. This is transition-rooted through completed faces; it does not assert contact-rooted divergence in probability.
 \end{proof}
 
 
@@ -392,7 +392,7 @@ All three families have $K_f(t)\to1$ by the table in \S\ref{sec:curvature}. The 
 For every fixed $k\in\N^*$, $a>0$, $\beta\in]0,1[$ and $\eta>1$, the sets $A_k(a,\beta)$ and $Q_k(a,\eta)$ have zero relative CA density unconditionally (no RH and no PG). The sets $P_k$ have zero relative CA density without RH or PG, since they are subsets of the unrestricted critical hull. Under RH the $P_k$ are cofinal. For all three cofinal families the conclusions of Corollary~\ref{cor:faces} hold without PG, with RH used for the cofinal $P_k$ case only.
 \end{corollary}
 \begin{proof}
-Apply Theorem~\ref{thm:main} using the curvature limits of the three coordinate families; for the maximum-preserving family $P_k\subseteq U_k^{\mathrm{hull}}=C_{k,f}$ directly, so density zero requires no RH. Cofinality of $A_k,Q_k$ is unconditional: $Y/X\to0$ and $Y\to+\infty$, so for every $\lambda>0$ the maximum is attained and, as $\lambda\downarrow0$, the maximizing indices escape (see also Musin's Theorem 3.2). Cofinality of $P_k$ uses RH through Proposition~\ref{prop:hull} below, which identifies the restricted and unrestricted $P_k$ hulls. The argument for Corollary~\ref{cor:faces} uses zero density and the deterministic accounting inequality, so it applies unchanged. Finiteness of $P_k$ under $\neg$RH is Musin's Proposition 4.2.
+Apply Theorem~\ref{thm:main} using the curvature limits of the three coordinate families; for the maximum-preserving family $P_k\subseteq U_k^{\mathrm{hull}}=C_{k,f}$ directly, so density zero requires no RH. Cofinality of $A_k,Q_k$ is unconditional: $Y/X\to0$ and $Y\to+\infty$, so for every $\lambda>0$ the maximum is attained and, as $\lambda\downarrow0$, the maximizing indices escape (see also Musin's Theorem 3.2). Cofinality of $P_k$ under RH is Musin's Proposition 4.2; Proposition~\ref{prop:hull} below separately identifies the restricted and unrestricted $P_k$ hulls. The argument for Corollary~\ref{cor:faces} uses zero density and the deterministic accounting inequality, so it applies unchanged. Finiteness of $P_k$ under $\neg$RH is Musin's Proposition 4.2.
 \end{proof}
 
 
