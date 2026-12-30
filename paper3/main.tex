@@ -581,7 +581,7 @@ This CA-record observation is already in Musin's proof of Theorem 4.3; when only
 Under RH every $P_k$ contact admits positive $B$, and $M_0<e^{\gamma}$ by the strict Robin inequality on the finite range. As $G(n)\to e^{\gamma}$ on the CA tail, $P_k\setminus\XA$ is finite; hence $P_k\cap\XA$ is a cofinal zero-density subset of the critical hull, and Theorem~\ref{thm:cofinal} (with Proposition~\ref{prop:hull}) gives unbounded successive prime-factor jumps. Neither sparsity of the entire XA sequence nor sparsity of $P_k$ relative to $\CA\cap\XA$ is proved. An interval computation (not needed for the proof) gives $M_0=G(10080)=1.755814338925296748\ldots$ and $G(55440)=1.751246514887494247\ldots$.
 
 \section{Numerical illustration}\label{sec:numerical}
-Figure~\ref{fig:critical} summarizes the finite-prefix computations for $A_1(1,1/2)$ through $z\le3\cdot10^7$ ($1{,}858{,}993$ CA states, 55-digit arithmetic). Noncontact states contribute $H_i=0$ to the mean in panel (b), and the forced terminal hull vertex is excluded from $D_N$ and from the margin sum. These are prefix-hull computations, not certified global contacts; no convergence rate or monotonicity is inferred. The extended data series, terminal-boundary diagnostic, older prefix comparisons and all generating scripts are preserved in Appendix~\ref{app:figures} and in the repository.
+Figure~\ref{fig:critical} summarizes the finite-prefix computations for $A_1(1,1/2)$ through $z\le3\cdot10^7$ ($1{,}858{,}993$ CA states, 55-digit arithmetic). Noncontact states contribute $H_i=0$ to the mean in panel (b), and the forced terminal hull vertex is excluded from $D_N$ and from the margin sum. These are prefix-hull computations, not certified global contacts; no convergence rate or monotonicity is inferred. The extended data series, terminal-boundary diagnostic and older prefix comparisons are detailed in Appendix~\ref{app:figures}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.98\linewidth]{figures/figure4_critical_main.pdf}
@@ -594,7 +594,7 @@ Theorem~\ref{thm:main} gives unconditional critical sparsity; exact finite-windo
 Open questions are effective rates for $D_N$, quantitative margin collapse under weaker regularity, improved $P_k$ spacing bounds, contact statistics relative to CA Robin records, and justification of a nonstationary near-critical model at growing arithmetic scales. These are distinct from proving PG; no arithmetic scaling law is asserted without the required prime-law and stabilization estimates.
 
 \paragraph{AI assistance and formalization status.}
-Generative AI tools assisted the mathematical strategy, derivations and manuscript text; the author selected the research direction and directed the investigation. Codex assisted the Lean 4 formalization. Appendix~\ref{app:lean} compares the present statements with the \texttt{paper-iii-critical} branch at \texttt{c17d689}; that branch's CI completed successfully, but no new kernel replay is claimed for this v0.5 revision. All RH dependencies are explicit, PG remains a separate unproved assumption (Appendix~\ref{app:conditional}), and the numerical appendices are external computations, not formal proofs. Priority assessment remains provisional.
+Generative AI tools assisted the mathematical strategy, derivations and manuscript text; the author selected the research direction and directed the investigation. Codex assisted the Lean 4 formalization. Appendix~\ref{app:lean} compares the present statements with the Lean verification repository \url{https://github.com/LouisMlt/ca-contact-jumps-stat}, branch \texttt{paper-iii-critical} at \texttt{c17d689}; that branch's CI completed successfully, but no new kernel replay is claimed for this v0.5 revision. All RH dependencies are explicit, PG remains a separate unproved assumption (Appendix~\ref{app:conditional}), and the numerical appendices are external computations, not formal proofs. Priority assessment remains provisional.
 
 
 \clearpage
@@ -610,8 +610,10 @@ The main text uses simplified figures. This appendix retains the detailed versio
 \caption{Detailed critical-curvature figure through $z\le3\cdot10^7$. The ratio subpanel compares $\overline H_N$ with both $1/(2\sqrt{\log z_N})$ and $\Lambda_A(\log z_N)=1/(2\sqrt{\log z_N})-1/(2\log z_N)$; panel (c) also shows the diagnostic retaining the forced terminal hull vertex.}\label{fig:critical-detailed}
 \end{figure}
 
+For the extended computation through $z\le3\cdot10^7$, classical prime-power events are generated from the reference $55440$, with $t=\log n$ and $R=\log\rho$ accumulated event by event. The transformed coordinates are $X_i=\exp(\sqrt{\log t_i})$ and $Y_i=\rho(a_i)$, and the upper hull is computed online by high-precision cross multiplication (55 digits). At each recorded prefix, the forced terminal hull vertex is excluded. At an interior prefix contact with adjacent chord slopes $\mu_i,\mu_{i+1}$, the margin is $H_i=i(\log\mu_i-\log\mu_{i+1})$ using the manuscript index $i$; all noncontact states contribute $H_i=0$, and $D_N=C_N/N$ with $C_N$ the number of nonreference interior prefix contacts. Prefixes are recorded at every $N\le20{,}000$, at 4{,}000 geometrically spaced later prefixes, and at the cutoffs in Table~\ref{tab:critical-cutoffs}. This is a finite-prefix computation, not an interval certificate or a certification of global contact membership.
+
 \subsection{Original prefix computations}\label{subsec:original-numerics}
-The accompanying reproduction code generates classical prime-power thresholds through three cutoffs $z\le10^4,3\cdot10^4,10^5$, accumulates $t$ and $R=\log\rho$ from the reference, and forms upper hulls in the transformed coordinates by high-precision cross multiplication. Each cutoff is computed independently at 60 and 80 digits; event ordering, record indices and hull memberships agree, and unresolved near-ties stop the program rather than choosing a tie order. This is not an interval certificate. Every numerical hull is a finite-prefix hull: a global contact in the prefix must be a prefix contact, but the converse is not established.
+For the original prefix computations, classical prime-power thresholds are generated through three cutoffs $z\le10^4,3\cdot10^4,10^5$, accumulates $t$ and $R=\log\rho$ from the reference, and forms upper hulls in the transformed coordinates by high-precision cross multiplication. Each cutoff is computed independently at 60 and 80 digits; event ordering, record indices and hull memberships agree, and unresolved near-ties stop the program rather than choosing a tie order. This is not an interval certificate. Every numerical hull is a finite-prefix hull: a global contact in the prefix must be a prefix contact, but the converse is not established.
 
 For $u^k$ abscissas the extra test for $P_k$ is that the largest supporting slope available at the candidate is at least $Y/X$, which is precisely the nonpositive-intercept condition. We use $k=1$ to compare the power and critical families, and $k=2$ for the second maximum-preserving family.
 
@@ -635,7 +637,7 @@ Cutoff & CA states & Power & $A_1(1,1/2)$ & $Q_1(1,2)$ & $P_1$ & $P_2$\\
 \caption{Actual CA prefix computations, drawn in black and white. Top left: candidate fractions at the three cutoffs $z=10^4,3\cdot10^4,10^5$. Top right: tail fractions of the distinct prime-factor jump size at $z=10^5$. Bottom left: all prefix states in detrended coordinates $\rho-e^{\gamma}u$ against $u=\log t$, with the intercept-eligible $P_1$ candidates marked. Bottom right: Robin quotient deficit $e^{\gamma}-G$ against CA index, with strict CA-tail records and $P_1$ candidates indicated. None of the candidate sets is certified globally.}\label{fig:numerics}
 \end{figure}
 
-Table~\ref{tab:counts} and Figure~\ref{fig:numerics} are reproduced by the accompanying code using exact prime-power events; the small range of $u$ reached cannot establish asymptotic rate predictions.
+Table~\ref{tab:counts} and Figure~\ref{fig:numerics} are obtained from these exact prime-power events; the small range of $u$ reached cannot establish asymptotic rate predictions.
 
 
 
@@ -668,7 +670,7 @@ $z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
 29,999,999 & 1,858,993 & 0.9085 & 0.1137 & 0.1004 & 0.1205 & 0.0915 \\
 \hline
 \end{tabular}
-\caption{Recorded cutoffs for $A_1(1,1/2)$ through $z\le3\cdot10^7$. Here ``leading'' is $1/(2\sqrt{\log z_N})$ and $\Lambda_A=1/(2\sqrt{\log z_N})-1/(2\log z_N)$. The terminal hull vertex is excluded from $D_N$ and $\overline H_N$. Full data and reproduction notes are in the accompanying repository.}\label{tab:critical-cutoffs}
+\caption{Recorded cutoffs for $A_1(1,1/2)$ through $z\le3\cdot10^7$. Here ``leading'' is $1/(2\sqrt{\log z_N})$ and $\Lambda_A=1/(2\sqrt{\log z_N})-1/(2\log z_N)$. The terminal hull vertex is excluded from $D_N$ and $\overline H_N$.}\label{tab:critical-cutoffs}
 \end{table}
 \end{landscape}
 
@@ -680,7 +682,6 @@ $z_N$ & $N$ & $K_f$ & $D_N$ & $\overline H_N$ & leading & $\Lambda_A$\\
 \end{figure}
 \end{landscape}
 
-All numerical code and data are in the accompanying repository, with reproduction commands in its notes.
 
 \section{Second-order clean-pair expansion}\label{app:remainder}
 \begin{lemma}[Second-order expansion for $A_k(1,1/2)$]\label{lem:secondorder}
@@ -722,10 +723,10 @@ $10^5$--$10^6$ & 68,606 & 0.0596 & 0.000710 & 0.0000575 & 0.0000400\\
 \hline
 \end{tabular}
 \end{center}
-This refinement is mathematically valuable as a uniform second-order statement: it explains the slow $O(1/\log p)$ finite-size error and why individual contacts can cancel accidentally. It is not needed for Theorem~\ref{thm:main}, changes no hypothesis, and is therefore kept in this appendix rather than in the main proof. Reproduction code and numerical checks are in the accompanying repository.
+This refinement is mathematically valuable as a uniform second-order statement: it explains the slow $O(1/\log p)$ finite-size error and why individual contacts can cancel accidentally. It is not needed for Theorem~\ref{thm:main}, changes no hypothesis, and is therefore kept in this appendix rather than in the main proof.
 
 \section{Comparison with the Lean formalization}\label{app:lean}
-The branch \texttt{paper-iii-critical} at \texttt{c17d689} formalizes an earlier statement architecture. Its CI workflow completed successfully; no new kernel replay is claimed for this v0.5 presentation. The declaration-level comparison is:
+The Lean verification repository \url{https://github.com/LouisMlt/ca-contact-jumps-stat}, branch \texttt{paper-iii-critical} at \texttt{c17d689}, formalizes an earlier statement architecture. Its CI workflow completed successfully; no new kernel replay is claimed for this v0.5 presentation. The declaration-level comparison is:
 \begin{center}\scriptsize
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
 \hline
@@ -740,11 +741,11 @@ Corollaries~\ref{cor:faces}--\ref{cor:families} & \texttt{completed\_faces\_of\_
 Theorem~\ref{thm:margins} & \texttt{ca\_arithmetic\_mean\_margin\_equivalent}, \texttt{ca\_arithmetic\_face\_locality} & RH bounds separate\\
 Theorem~\ref{thm:pk} & \texttt{ca\_max\_preserving\_gap\_ramanujan}, \texttt{ca\_max\_preserving\_count\_log\_lower} & numeric side conditions not discharged\\
 Proposition~\ref{prop:rate}, Theorem~\ref{thm:pg} & \texttt{window\_contact\_eq\_exp\_mul\_survival\_sq}, \texttt{ca\_window\_margin\_weak\_of\_PG} & PG and persistence external\\
-Numerical appendices & none & external scripts/data\\
+Numerical appendices & not formalized & external computations\\
 \hline
 \end{tabular}
 \end{center}
-Remaining reconciliation items are unchanged: external premises remain arguments rather than proved declarations; Lean's \texttt{Regular} uses the global ray from $\log55440$ whereas the manuscript says ``on a tail''; Corollary~\ref{cor:faces} lacks a single named wrapper; and Theorem~\ref{thm:pk} carries undischarged numeric side conditions. The full declaration map is in the accompanying repository notes.
+Remaining reconciliation items are unchanged: external premises remain arguments rather than proved declarations; Lean's \texttt{Regular} uses the global ray from $\log55440$ whereas the manuscript says ``on a tail''; Corollary~\ref{cor:faces} lacks a single named wrapper; and Theorem~\ref{thm:pk} carries undischarged numeric side conditions.
 
 \section{Conditional model and near-critical statistics}\label{app:conditional}
 \subsection{Conditional critical model under PG}\label{subsec:conditional-appendix}
