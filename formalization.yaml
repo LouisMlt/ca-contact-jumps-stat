@@ -457,7 +457,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_contact_density_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -473,7 +473,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_contact_pattern_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -481,7 +481,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_coupled_contact_spacing_and_prime_jump_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -553,7 +553,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_first_moments_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -561,7 +561,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_joint_contact_spacing_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -577,7 +577,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_joint_prime_jump_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -585,7 +585,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_joint_signed_margin_weak_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -601,7 +601,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_local_margin_mean_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -649,7 +649,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_signed_margin_weak_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -681,7 +681,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.ca_zero_skip_frequencies_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:
@@ -689,7 +689,7 @@ status:
     - Quot.sound
     - Classical.choice
   - declaration: CAFrequency.primeGap_modelMargins_of_PG
-    file: Solution.lean
+    file: PaperIISolution.lean
     comparator_config: comparator.json
     sorry_count: 0
     axioms:

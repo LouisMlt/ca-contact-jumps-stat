@@ -1,6 +1,6 @@
 {
   "challenge_module": "PaperIIChallenge",
-  "solution_module": "Solution",
+  "solution_module": "PaperIISolution",
   "theorem_names": [
     "BorelRenewal.ae_lattice_contact_density",
     "BorelRenewal.ae_lattice_contact_density_at_contacts",

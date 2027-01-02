@@ -38,7 +38,7 @@ To cite the formalization, use the repository title and the commit you verified.
 
 ## Palomar full-entry scope
 
-The root `PaperIIChallenge.lean`, `Solution.lean` and `comparator.json` form one full Paper II Comparator entry covering the 72 declarations listed below. The Challenge restates the required definitions using only Mathlib and marks the 72 theorem placeholders with `sorry`; the Solution imports the real proof modules and incorporates the existing cross-project PG proof body. `definition_names` is empty, and the only permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
+The root `PaperIIChallenge.lean`, `PaperIISolution.lean` and `comparator.json` form one full Paper II Comparator entry covering the 72 declarations listed below. The Challenge restates the required definitions using only Mathlib and marks the 72 theorem placeholders with `sorry`; the Solution imports the real proof modules and incorporates the existing cross-project PG proof body. `definition_names` is empty, and the only permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
 
 Explicit `Nat.rec` definitions, direct library proof terms, and five auxiliary-cache resets keep elaboration independent of the Challenge module name without changing the 72 principal signatures. The cache commands reset only Lean’s local auxiliary-lemma cache at original module boundaries; they do not hide definitions or proofs.
 
