@@ -1,6 +1,6 @@
 name = "paper_ii_palomar"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution"]
+defaultTargets = ["PaperIIChallenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -16,7 +16,7 @@ name = "ca_contact_frequency"
 path = "ca-contact-frequency"
 
 [[lean_lib]]
-name = "Challenge"
+name = "PaperIIChallenge"
 
 [[lean_lib]]
 name = "Solution"
