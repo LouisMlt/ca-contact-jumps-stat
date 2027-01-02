@@ -33,8 +33,9 @@ sources:
   - Louis Milhiet
   relationship: formalizes
   license: CC-BY-4.0
-  note: The entry covers exactly the declarations in comparator.json. The supplied TeX identifies v1_3;
-    global continuous marked laws and PG itself are outside scope.
+  note: The entry covers exactly the declarations in comparator.json. Hexagon v1 is the authoritative
+    and latest available manuscript; the supplied TeX v1_3 comment and internal v1.1/v1.4 labels are non-authoritative
+    development labels. Global continuous marked laws and PG itself are outside scope.
 - title: Unbounded Prime-Factor Jumps in Fixed-Level Colossally Abundant Contact Sets
   type: paper
   id: https://hexagonmath.org/2612.07269v1
@@ -735,9 +736,9 @@ fidelity:
 review:
   status: unchecked
   notes: No independent mathematical peer review is claimed; the Hexagon provenance reports human understanding
-    of some parts. Compiler, declaration, axiom and kernel-replay audits are preserved in reports/. The
-    supplied Hexagon v1 TeX is treated as the bibliographic source; internal v1.1/v1.4 labels must be
-    reconciled with it before submission.
+    of some parts. Compiler, declaration, axiom and kernel-replay audits are preserved in reports/. Hexagon
+    v1 is the authoritative and latest available bibliographic source; internal v1.1/v1.4/v1_3 labels
+    are non-authoritative development labels.
 alignment:
   namespaces:
   - FixedLevelFaithful

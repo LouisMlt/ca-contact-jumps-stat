@@ -44,7 +44,7 @@ Explicit `Nat.rec` definitions, direct library proof terms, and five auxiliary-c
 
 **Scope boundary.** PG itself is not proved. Global continuous margin marks and their joint laws with face lengths are not formalized and are not selected. No standalone ergodicity declaration is selected. Finite marked-window identities and fixed-radius margin results are included only for the explicit declarations below. Supporting lemmas remain in the Solution without being separately advertised as principal results. Full-range positive contact-rooted frequency is also outside scope; the positive-frequency theorem here is restricted to 3/4 < α < 1 and uses explicit sieve inputs.
 
-**Bibliographic source.** [Paper II, Hexagon v1](https://hexagonmath.org/2612.07311v1), CC-BY-4.0. The supplied TeX identifies v1_3; internal repository labels v1.1/v1.4 are being reconciled with that source before submission.
+**Bibliographic source.** [Paper II, Hexagon v1](https://hexagonmath.org/2612.07311v1), CC-BY-4.0. Hexagon v1 is the authoritative manuscript and latest available version. The supplied TeX’s `v1_3` comment and internal `v1.1`/`v1.4` labels are non-authoritative development labels.
 
 The exact formal statement and every hypothesis are in `Challenge.lean`; the accounts below are a reading guide, not a substitute for the formal signatures.
 
