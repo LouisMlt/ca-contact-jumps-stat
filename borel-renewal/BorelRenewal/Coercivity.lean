@@ -70,7 +70,7 @@ theorem walkSlope_sum (δ : ℝ) (e : ℕ → ℝ) (n : ℕ) :
   induction n with
   | zero => simp [walkSlope]
   | succ n ih =>
-    rw [walkSlope, ih, Finset.sum_range_succ, Nat.cast_succ]
+    rw [walkSlope_succ, ih, Finset.sum_range_succ, Nat.cast_succ]
     ring
 
 theorem walkSlope_tendsto_atBot {δ : ℝ} (hδ : δ < 1) {e : ℕ → ℝ}
@@ -109,7 +109,7 @@ private theorem walkPath_affine_atBot {δ : ℝ} {e : ℕ → ℝ}
     Tendsto (fun n : ℕ => a + (n : ℝ) * b + walkPath δ e n) atTop atBot := by
   apply tendsto_atBot_of_steps
   filter_upwards [(tendsto_atBot.1 h) (-b - 1)] with n hn
-  rw [walkPath, Nat.cast_succ]
+  rw [walkPath_succ, Nat.cast_succ]
   linarith only [hn, show ((n : ℝ) + 1) * b = (n : ℝ) * b + b by ring]
 
 /-- On both sides of every vertex, the graph goes to minus infinity after any affine tilt. -/

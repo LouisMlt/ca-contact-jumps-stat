@@ -88,7 +88,7 @@ private theorem walkPath_sub_sum (δ : ℝ) (g : ℕ → ℝ) (u m : ℕ) :
   induction m with
   | zero => simp
   | succ m ih =>
-    rw [Finset.sum_range_succ, ← Nat.add_assoc, BorelRenewal.walkPath, ← ih]
+    rw [Finset.sum_range_succ, ← Nat.add_assoc, BorelRenewal.walkPath_succ, ← ih]
     ring
 
 private theorem inf'_add_left_real {ι : Type*} (F : Finset ι) (hF : F.Nonempty)
@@ -129,7 +129,7 @@ theorem unitWidthWindowMargin_eq_integrated_walk (δ : ℝ) (R : ℕ)
     induction j with
     | zero => simp [A, BorelRenewal.walkSlope]
     | succ j ih =>
-      rw [BorelRenewal.walkSlope, ih, hD]
+      rw [BorelRenewal.walkSlope_succ, ih, hD]
       dsimp only [A]
       rw [Finset.sum_range_succ]
       ring

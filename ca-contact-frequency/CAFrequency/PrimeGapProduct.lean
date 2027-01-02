@@ -30,7 +30,9 @@ def empiricalProbability {Ω : Type*} [MeasurableSpace Ω] (a : ℕ → Ω) (N :
   simp only [Measure.smul_apply, smul_eq_mul, Measure.finsetSum_apply,
     Measure.dirac_apply_of_mem (mem_univ _),
     Finset.sum_const, Finset.card_range, nsmul_one]
-  exact ENNReal.inv_mul_cancel (by positivity) (ENNReal.natCast_ne_top _)
+  exact ENNReal.inv_mul_cancel
+    (ne_of_gt (ENNReal.coe_pos.mpr (Nat.cast_pos.mpr (Nat.succ_pos N))))
+    (ENNReal.natCast_ne_top _)
 
 theorem empiricalProbability_map {Ω Ξ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ξ]
     (a : ℕ → Ω) (N : ℕ) {f : Ω → Ξ} (hf : Measurable f) :
@@ -50,7 +52,7 @@ theorem empiricalProbability_map {Ω Ξ : Type*} [MeasurableSpace Ω] [Measurabl
     rfl
 
 def exponentialGapProduct (r : ℕ) : ProbabilityMeasure (Fin r → ℝ) := by
-  let : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure zero_lt_one
+  let : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure Real.zero_lt_one
   exact (Measure.pi (fun _ : Fin r => expMeasure 1)).toProbabilityMeasure
 
 /-- PG is weak empirical convergence for every fixed positive block length

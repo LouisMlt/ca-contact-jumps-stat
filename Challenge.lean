@@ -6,6 +6,7 @@ public import Mathlib
 Full Paper II Challenge for the 72 principal Lean-checked theorem declarations.
 External mathematical hypotheses are explicit arguments; `sorry` marks only the Challenge placeholders.
 Global continuous marked laws left informal by the manuscript are outside this entry's scope.
+Auxiliary-cache resets at five original module boundaries keep elaboration module-independent.
 -/
 
 noncomputable section
@@ -169,13 +170,11 @@ instance : IsProbabilityMeasure bilateralExp := by
   unfold bilateralExp
   infer_instance
 /-- The elementary slope walk with its initial slope pinned to zero. -/
-def walkSlope (δ : ℝ) (u : ℕ → ℝ) : ℕ → ℝ
-  | 0 => 0
-  | t + 1 => walkSlope δ u t + δ - u t
+def walkSlope (δ : ℝ) (u : ℕ → ℝ) : ℕ → ℝ :=
+  Nat.rec 0 (fun t ih => ih + δ - u t)
 /-- The integrated height obtained by cumulatively summing walkSlope. -/
-def walkPath (δ : ℝ) (u : ℕ → ℝ) : ℕ → ℝ
-  | 0 => 0
-  | t + 1 => walkPath δ u t + walkSlope δ u t
+def walkPath (δ : ℝ) (u : ℕ → ℝ) : ℕ → ℝ :=
+  Nat.rec 0 (fun t ih => ih + walkSlope δ u t)
 /-- The left exterior increments E(c-t), indexed by distance t from the cut. -/
 def leftIncrements (E : ExpSample) (c : ℤ) (t : ℕ) : ℝ := E (c - t)
 /-- The right exterior increments E(c+2+t), excluding the two central cut coordinates. -/
@@ -323,13 +322,11 @@ noncomputable def prevVertex (z : ℤ → ℝ) (b : ℤ) : ℤ := by
   classical
   exact if h : ∃ a, NextContact z a b then Classical.choose h else b - 1
 /-- The forward iteration of nextVertex, starting at the marked contact a. -/
-noncomputable def forwardContact (z : ℤ → ℝ) (a : ℤ) : ℕ → ℤ
-  | 0 => a
-  | n + 1 => nextVertex z (forwardContact z a n)
+noncomputable def forwardContact (z : ℤ → ℝ) (a : ℤ) : ℕ → ℤ :=
+  Nat.rec a (fun _ ih => nextVertex z ih)
 /-- The backward iteration of prevVertex, starting at the marked contact a. -/
-noncomputable def backwardContact (z : ℤ → ℝ) (a : ℤ) : ℕ → ℤ
-  | 0 => a
-  | n + 1 => prevVertex z (backwardContact z a n)
+noncomputable def backwardContact (z : ℤ → ℝ) (a : ℤ) : ℕ → ℤ :=
+  Nat.rec a (fun _ ih => prevVertex z ih)
 /-- Contact indices increase from left to right, with the marked contact at index zero. -/
 noncomputable def contactAt (z : ℤ → ℝ) (a : ℤ) (i : ℤ) : ℤ :=
   if 0 ≤ i then forwardContact z a i.toNat else backwardContact z a (-i).toNat
@@ -443,7 +440,9 @@ theorem global_facePattern_probability {k : ℕ} (n : Fin k → ℕ) {δ : ℝ}
       ENNReal.ofReal (1 - δ) * ∏ i, borelMass δ (n i) := by sorry
 /-- Embed a finite gap chart into a bilateral sample, assigning zero outside its consecutive interval. -/
 def extendGapBlock (lo : ℤ) {r : ℕ} (g : Chart r) (j : ℤ) : ℝ :=
-  if h : lo ≤ j ∧ j < lo + (r : ℤ) then g ⟨(j - lo).toNat, by omega⟩ else 0
+  if h : lo ≤ j ∧ j < lo + (r : ℤ) then
+    g ⟨(j - lo).toNat, (Int.toNat_lt (sub_nonneg.mpr h.1)).2 (sub_lt_iff_lt_add'.2 h.2)⟩
+  else 0
 /-- Simultaneous fixed-radius signed margins read from one consecutive block of gaps. All roots share the same coordinates on overlapping windows. -/
 noncomputable def gapBlockSignedMargins {ι : Type*} (δ : ℝ) (Q : ℕ) (lo : ℤ) (r : ℕ)
     (root : ι → ℤ) (g : Chart r) : ι → ℝ :=
@@ -563,6 +562,7 @@ theorem ca_one_prime_zero_skip_of_threshold_inputs {a c : ℕ → ℕ} {z : ℕ 
     (hloc : ReversalEndpointsLocated (caSlope k α a))
     (hguard : UniformlyLocallyOrdered (caSlope k α a) (PrimeEdge k α a)) :
     PositiveLowerFrequency (fun j => faceLength c j = 1 ∧ Nat.Prime (a (c (j + 1)) / a (c j))) := by sorry
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 /-- Positive at every edge index and asymptotic to `log i`. -/
 def caIndexLog (i : ℕ) : ℝ := Real.log ((i : ℝ) + 2)
 /-- The classical input from counting critical levels and evaluating the classical Euler product. All three profiles refer to the full numerical CA enumeration. These statements precede the elementary slope calculation. -/
@@ -581,6 +581,7 @@ theorem ca_supporting_margin_conservation_of_threshold_scales {a c : ℕ → ℕ
 /-- The arithmetic mean of the first N values, using zero-based indices. -/
 def prefixMean (f : ℕ → ℝ) (N : ℕ) : ℝ :=
   (N : ℝ)⁻¹ * ∑ i ∈ Finset.range N, f i
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 /-- The zero-based j-th prime in increasing order. -/
 def primeAt (j : ℕ) : ℕ := Nat.nth Nat.Prime j
 /-- The gap from prime j to prime j+1 divided by log(prime j). -/
@@ -596,10 +597,12 @@ def empiricalProbability {Ω : Type*} [MeasurableSpace Ω] (a : ℕ → Ω) (N :
   simp only [Measure.smul_apply, smul_eq_mul, Measure.finsetSum_apply,
     Measure.dirac_apply_of_mem (mem_univ _),
     Finset.sum_const, Finset.card_range, nsmul_one]
-  exact ENNReal.inv_mul_cancel (by positivity) (ENNReal.natCast_ne_top _)
+  exact ENNReal.inv_mul_cancel
+    (ne_of_gt (ENNReal.coe_pos.mpr (Nat.cast_pos.mpr (Nat.succ_pos N))))
+    (ENNReal.natCast_ne_top _)
 /-- The product of r independent unit exponential laws, regarded as a probability measure. -/
 def exponentialGapProduct (r : ℕ) : ProbabilityMeasure (Fin r → ℝ) := by
-  let : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure zero_lt_one
+  let : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure Real.zero_lt_one
   exact (Measure.pi (fun _ : Fin r => expMeasure 1)).toProbabilityMeasure
 /-- PG is weak empirical convergence for every fixed positive block length of consecutive normalized prime gaps. -/
 def PrimeGapProductHypothesis : Prop :=
@@ -637,6 +640,7 @@ def localRightSecantSup (x y : ℕ → ℝ) (R i : ℕ) : ℝ :=
 /-- Restrict both sides to at most `R+1` vertices and use the same vertex weight as for the global supporting margin. -/
 def localSignedSupportingMargin (x y : ℕ → ℝ) (R i : ℕ) : ℝ :=
   (i : ℝ) * (Real.log (localLeftSecantInf x y R i) - Real.log (localRightSecantSup x y R i))
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 /-- The number 2R+1 of gaps in the joint fixed-radius window. -/
 def localGapCount (R : ℕ) : ℕ := 2 * R + 1
 /-- Finite integrated-walk margin with unit widths, taken at the middle vertex of the window. The gaps are ordered from the first to last edge. -/
@@ -781,6 +785,7 @@ theorem ca_density_and_large_jumps_above_three_quarters_of_fourthMomentSieve
     (hfourth : FourthMomentSieve) (hwin : MastrostefanoInput) :
     PositiveLowerFrequency (fun i => Contact k α (a i)) ∧
       ∀ M, PositiveLowerFrequency (fun j => M ≤ omega (a (c (j + 1)) / a (c j))) := by sorry
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 /-- Distances from an integer start in the two orientations. -/
 def primeOffset (right : Bool) (n p : ℕ) : ℝ :=
   if right then (p : ℝ) - n else (n : ℝ) - p
@@ -843,7 +848,7 @@ theorem ca_local_margin_weak_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ α : 
       (𝓝 ((exponentialGapProduct (localGapCount R)).map (unitWidthWindowMargin (1 - α) R))) := by sorry
 /-- Restrict one joint gap array to the offsets needed by a single margin. -/
 def subwindowGapBlock (R L u : ℕ) (hu : u ≤ L) (v : Fin (L + localGapCount R) → ℝ) :
-    Fin (localGapCount R) → ℝ := fun j => v ⟨u + j.val, by have := j.isLt; omega⟩
+    Fin (localGapCount R) → ℝ := fun j => v ⟨u + j.val, Nat.add_lt_add_of_le_of_lt hu j.isLt⟩
 /-- The vector of unit-width margins at offsets u, all read from one joint gap array. -/
 def jointUnitWidthMargins {ι : Type*} (δ : ℝ) (R L : ℕ) (u : ι → ℕ) (hu : ∀ j, u j ≤ L)
     (v : Fin (L + localGapCount R) → ℝ) : ι → ℝ :=
@@ -870,6 +875,7 @@ theorem ca_contact_density_lower_of_weighted_prime_pairs {a c : ℕ → ℕ} {z 
     (hPNT : PrimeCountingAsymptotic) :
     max (1 - Real.sqrt (B * (1 - α))) 0 ^ 2 ≤
       liminf (prefixMean (indicator (fun i => FixedLevelFaithful.Contact k α (a (i + 1))))) atTop := by sorry
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 /-- The factor 1/(p-2) at an odd prime p>2, and zero elsewhere. -/
 def pairLocalWeight (p : ℕ) : ℝ :=
   if p.Prime ∧ 2 < p then ((p : ℝ) - 2)⁻¹ else 0

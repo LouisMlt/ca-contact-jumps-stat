@@ -45,13 +45,17 @@ theorem bilateralExp_ae_nonnegative :
     lintegral_exponentialPDF_of_nonpos le_rfl]
 
 /-- The elementary slope walk with its initial slope pinned to zero. -/
-def walkSlope (δ : ℝ) (u : ℕ → ℝ) : ℕ → ℝ
-  | 0 => 0
-  | t + 1 => walkSlope δ u t + δ - u t
+def walkSlope (δ : ℝ) (u : ℕ → ℝ) : ℕ → ℝ :=
+  Nat.rec 0 (fun t ih => ih + δ - u t)
 
-def walkPath (δ : ℝ) (u : ℕ → ℝ) : ℕ → ℝ
-  | 0 => 0
-  | t + 1 => walkPath δ u t + walkSlope δ u t
+def walkPath (δ : ℝ) (u : ℕ → ℝ) : ℕ → ℝ :=
+  Nat.rec 0 (fun t ih => ih + walkSlope δ u t)
+
+theorem walkSlope_succ (δ : ℝ) (u : ℕ → ℝ) (t : ℕ) :
+    walkSlope δ u (t + 1) = walkSlope δ u t + δ - u t := rfl
+
+theorem walkPath_succ (δ : ℝ) (u : ℕ → ℝ) (t : ℕ) :
+    walkPath δ u (t + 1) = walkPath δ u t + walkSlope δ u t := rfl
 
 def leftIncrements (E : ExpSample) (c : ℤ) (t : ℕ) : ℝ := E (c - t)
 def rightIncrements (E : ExpSample) (c : ℤ) (t : ℕ) : ℝ := E (c + 2 + t)
@@ -87,14 +91,14 @@ theorem bilateral_integrated (δ : ℝ) (E : ExpSample) :
         | succ t =>
           change δ - E 1 + walkSlope δ (rightIncrements E 0) (t + 1) -
             (δ - E 1 + walkSlope δ (rightIncrements E 0) t) = δ - E ((t + 2 : ℕ) : ℤ)
-          rw [walkSlope]
+          rw [walkSlope_succ]
           have hi : (0 : ℤ) + 2 + (t : ℤ) = ((t + 2 : ℕ) : ℤ) := by omega
           rw [rightIncrements, hi]
           ring
       · change ((t + 1 : ℕ) : ℝ) * (δ - E 1) + walkPath δ (rightIncrements E 0) (t + 1) -
           ((t : ℝ) * (δ - E 1) + walkPath δ (rightIncrements E 0) t) =
             δ - E 1 + walkSlope δ (rightIncrements E 0) t
-        rw [walkPath, Nat.cast_succ]
+        rw [walkPath_succ, Nat.cast_succ]
         ring
   | negSucc t =>
     have he : Int.negSucc t - 1 = Int.negSucc (t + 1) := by
@@ -133,9 +137,9 @@ theorem bilateral_right_geometry {δ : ℝ} {E : ExpSample} {S Z : ℤ → ℝ}
     rw [hs', ih.1, hsIdx] at hs
     rw [hz', ih.2, hzIdx, ih.1] at hz
     constructor
-    · rw [hsIdx, walkSlope, rightIncrements]
+    · rw [hsIdx, walkSlope_succ, rightIncrements]
       linarith only [hs]
-    · rw [hzIdx, walkPath, Nat.cast_succ]
+    · rw [hzIdx, walkPath_succ, Nat.cast_succ]
       linarith only [hz, show ((t : ℝ) + 1) * S (c + 1) =
         (t : ℝ) * S (c + 1) + S (c + 1) by ring]
 
@@ -151,9 +155,9 @@ theorem bilateral_left_geometry {δ : ℝ} {E : ExpSample} {S Z : ℤ → ℝ}
     have hi : c - (t : ℤ) - 1 = c - ((t + 1 : ℕ) : ℤ) := by omega
     rw [hi] at hs hz
     constructor
-    · rw [walkSlope, leftIncrements]
+    · rw [walkSlope_succ, leftIncrements]
       linarith only [hs, ih.1]
-    · rw [walkPath]
+    · rw [walkPath_succ]
       linarith only [hz, ih.1, ih.2, show ((t + 1 : ℕ) : ℝ) * (-S c) =
         (t : ℝ) * (-S c) - S c by push_cast; ring]
 
@@ -168,14 +172,14 @@ theorem walk_restrict (δ : ℝ) (e : ℕ → ℝ) (n : ℕ) :
     | zero => intro; rfl
     | succ t ih =>
       intro ht
-      rw [walkSlope, finiteSlope, dite_eq_left (show t < n by omega), ih (by omega)]
+      rw [walkSlope_succ, finiteSlope, dite_eq_left (show t < n by omega), ih (by omega)]
   refine ⟨hs, ?_⟩
   intro t
   induction t with
   | zero => intro; rfl
   | succ t ih =>
     intro ht
-    rw [walkPath, finitePath, ih (by omega), hs t (by omega)]
+    rw [walkPath_succ, finitePath, ih (by omega), hs t (by omega)]
 
 @[fun_prop] theorem measurable_bilateralPath (δ : ℝ) (c : ℤ) :
     Measurable (fun E : ExpSample => bilateralPath δ E c) := by

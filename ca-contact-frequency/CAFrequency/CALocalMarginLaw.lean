@@ -146,7 +146,7 @@ theorem ca_local_margin_weak_of_PG {a : ℕ → ℕ} {z : ℕ → ℝ} {γ α : 
 
 /-- Restrict one joint gap array to the offsets needed by a single margin. -/
 def subwindowGapBlock (R L u : ℕ) (hu : u ≤ L) (v : Fin (L + localGapCount R) → ℝ) :
-    Fin (localGapCount R) → ℝ := fun j => v ⟨u + j.val, by have := j.isLt; omega⟩
+    Fin (localGapCount R) → ℝ := fun j => v ⟨u + j.val, Nat.add_lt_add_of_le_of_lt hu j.isLt⟩
 
 def jointUnitWidthMargins {ι : Type*} (δ : ℝ) (R L : ℕ) (u : ι → ℕ) (hu : ∀ j, u j ≤ L)
     (v : Fin (L + localGapCount R) → ℝ) : ι → ℝ :=

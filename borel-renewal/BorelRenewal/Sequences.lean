@@ -88,13 +88,17 @@ private theorem measurable_random_index {Ω β γ : Type*} [MeasurableSpace Ω]
   exact MeasurableSet.iUnion fun i =>
     (ha (measurableSet_singleton _)).inter (hf i hs)
 
-noncomputable def forwardContact (z : ℤ → ℝ) (a : ℤ) : ℕ → ℤ
-  | 0 => a
-  | n + 1 => nextVertex z (forwardContact z a n)
+noncomputable def forwardContact (z : ℤ → ℝ) (a : ℤ) : ℕ → ℤ :=
+  Nat.rec a (fun _ ih => nextVertex z ih)
 
-noncomputable def backwardContact (z : ℤ → ℝ) (a : ℤ) : ℕ → ℤ
-  | 0 => a
-  | n + 1 => prevVertex z (backwardContact z a n)
+noncomputable def backwardContact (z : ℤ → ℝ) (a : ℤ) : ℕ → ℤ :=
+  Nat.rec a (fun _ ih => prevVertex z ih)
+
+theorem forwardContact_succ (z : ℤ → ℝ) (a : ℤ) (n : ℕ) :
+    forwardContact z a (n + 1) = nextVertex z (forwardContact z a n) := rfl
+
+theorem backwardContact_succ (z : ℤ → ℝ) (a : ℤ) (n : ℕ) :
+    backwardContact z a (n + 1) = prevVertex z (backwardContact z a n) := rfl
 
 /-- Contact indices increase from left to right, with the marked contact at index zero. -/
 noncomputable def contactAt (z : ℤ → ℝ) (a : ℤ) (i : ℤ) : ℤ :=

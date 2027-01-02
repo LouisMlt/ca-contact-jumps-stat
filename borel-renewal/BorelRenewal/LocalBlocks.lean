@@ -27,7 +27,9 @@ def readGapBlock (lo : ℤ) (r : ℕ) (E : ExpSample) : Chart r :=
   fun j => E (lo + (j.val : ℤ))
 
 def extendGapBlock (lo : ℤ) {r : ℕ} (g : Chart r) (j : ℤ) : ℝ :=
-  if h : lo ≤ j ∧ j < lo + (r : ℤ) then g ⟨(j - lo).toNat, by omega⟩ else 0
+  if h : lo ≤ j ∧ j < lo + (r : ℤ) then
+    g ⟨(j - lo).toNat, (Int.toNat_lt (sub_nonneg.mpr h.1)).2 (sub_lt_iff_lt_add'.2 h.2)⟩
+  else 0
 
 theorem continuous_extendGapBlock (lo : ℤ) (r : ℕ) :
     Continuous (extendGapBlock lo (r := r)) := by
