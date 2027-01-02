@@ -10,7 +10,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 TOOLCHAIN = "leanprover/lean4:v4.35.0"
 MATHLIB = "56a005855ea17e0b0958f73ec801ae140b0a1679"
-PAPER_I = "7e68dcda685b774c8b26d635eadc74e3e00c1a47"
+PAPER_I = "f686e7ce9662938e0bea159305dc77d6c7c4ca2d"
 
 
 def output(directory, *args):

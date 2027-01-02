@@ -1,5 +1,9 @@
-import CAFrequency.Arithmetic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import CAFrequency.Arithmetic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 open Set FixedLevelFaithful
 open scoped BigOperators

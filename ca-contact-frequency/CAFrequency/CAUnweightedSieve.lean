@@ -1,7 +1,11 @@
-import CAFrequency.CAReversal
-import CAFrequency.CAClusterStatistics
-import CAFrequency.PrimeMoments
-import CAFrequency.PrimeWindowAsymptotics
+module
+
+public import CAFrequency.CAReversal
+public import CAFrequency.CAClusterStatistics
+public import CAFrequency.PrimeMoments
+public import CAFrequency.PrimeWindowAsymptotics
+
+@[expose] public section
 
 open Filter Set FixedLevelFaithful
 open scoped BigOperators Topology

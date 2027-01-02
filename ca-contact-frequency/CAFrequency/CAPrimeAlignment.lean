@@ -1,7 +1,11 @@
-import CAFrequency.ThresholdGapMean
-import CAFrequency.PrimeGapProduct
-import CASimpleTransitions
-import CACleanWindows
+module
+
+public import CAFrequency.ThresholdGapMean
+public import CAFrequency.PrimeGapProduct
+public import CASimpleTransitions
+public import CACleanWindows
+
+@[expose] public section
 
 open Set FixedLevelFaithful
 open Filter

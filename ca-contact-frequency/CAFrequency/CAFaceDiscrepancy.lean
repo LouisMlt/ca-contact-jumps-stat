@@ -1,6 +1,10 @@
-import CAFrequency.CAThresholdGapLaw
-import CAFrequency.CAFaceWords
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import CAFrequency.CAThresholdGapLaw
+public import CAFrequency.CAFaceWords
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 open scoped BigOperators Topology

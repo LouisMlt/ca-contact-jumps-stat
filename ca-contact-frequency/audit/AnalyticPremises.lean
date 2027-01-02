@@ -1,3 +1,5 @@
+module
+
 import CAFrequency.CAGuardTransfer
 import CAFrequency.PrimePairSingularSeries
 

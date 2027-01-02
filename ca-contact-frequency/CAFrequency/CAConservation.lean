@@ -1,5 +1,9 @@
-import CAFrequency.FittedAsymptotics
-import CAFrequency.SlopeIdentity
+module
+
+public import CAFrequency.FittedAsymptotics
+public import CAFrequency.SlopeIdentity
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 open scoped BigOperators Topology

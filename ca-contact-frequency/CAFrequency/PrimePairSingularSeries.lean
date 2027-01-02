@@ -1,7 +1,11 @@
-import CAFrequency.PrimePairSieve
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
+module
+
+public import CAFrequency.PrimePairSieve
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+
+@[expose] public section
 
 open scoped BigOperators Topology
 open Filter
@@ -10,10 +14,10 @@ namespace CAFrequency
 
 noncomputable section
 
-private def pairLocalWeight (p : ℕ) : ℝ :=
+def pairLocalWeight (p : ℕ) : ℝ :=
   if p.Prime ∧ 2 < p then ((p : ℝ) - 2)⁻¹ else 0
 
-private def pairMeanWeight (p : ℕ) : ℝ := pairLocalWeight p / (p : ℝ)
+def pairMeanWeight (p : ℕ) : ℝ := pairLocalWeight p / (p : ℝ)
 
 /-- The Euler product over odd primes in the prime-pair singular series. -/
 def twinPrimeConstant : ℝ :=
@@ -82,9 +86,9 @@ private theorem twinPrimeConstant_eq_inv_sum :
     ring
   · simp
 
-private def pairSubsetWeight (T : Finset ℕ) : ℝ := ∏ p ∈ T, pairLocalWeight p
+def pairSubsetWeight (T : Finset ℕ) : ℝ := ∏ p ∈ T, pairLocalWeight p
 
-private def pairSubsetModulus (T : Finset ℕ) : ℕ := max 1 (2 * ∏ p ∈ T, p)
+def pairSubsetModulus (T : Finset ℕ) : ℕ := max 1 (2 * ∏ p ∈ T, p)
 
 private theorem pairSubsetModulus_pos (T : Finset ℕ) : 0 < pairSubsetModulus T :=
   zero_lt_one.trans_le (le_max_left _ _)
@@ -130,7 +134,7 @@ private theorem pairSubsetModulus_dvd_iff {T : Finset ℕ} {h : ℕ} (hh : 0 < h
       ⟨Nat.mem_primeFactors.mpr ⟨Nat.prime_two, even_iff_two_dvd.mp he, hh.ne'⟩, hSub⟩
     exact (Finset.prod_dvd_prod_of_subset _ _ id hIns).trans (Nat.prod_primeFactors_dvd h)
 
-private def pairSubsetContribution (h : ℕ) (T : Finset ℕ) : ℝ :=
+def pairSubsetContribution (h : ℕ) (T : Finset ℕ) : ℝ :=
   if 0 < h ∧ pairSubsetModulus T ∣ h then pairSubsetWeight T else 0
 
 private theorem pairSubsetContribution_eq (h : ℕ) (T : Finset ℕ) :

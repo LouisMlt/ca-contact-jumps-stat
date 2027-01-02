@@ -1,7 +1,11 @@
-import CAFrequency.CAWindowTruncation
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Prod
+module
+
+public import CAFrequency.CAWindowTruncation
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Prod
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -90,7 +94,7 @@ theorem primeWindowCount_first_moment_bounds (X H : ℕ) :
     rw [mul_comm (H : ℝ)]
     exact_mod_cast hU
 
-private def increasingPrimePairs (s H : ℕ) : Finset (ℕ × ℕ) :=
+def increasingPrimePairs (s H : ℕ) : Finset (ℕ × ℕ) :=
   ((integerWindowPrimes s H) ×ˢ (integerWindowPrimes s H)).filter (fun p => p.1 < p.2)
 
 private theorem primeWindowCount_sq (s H : ℕ) : primeWindowCount s H ^ 2 =

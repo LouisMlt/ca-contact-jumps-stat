@@ -6,7 +6,7 @@ The primary declarations are `ca_density_and_large_jumps_of_prime_window_inputs`
 
 ## Reproduce
 
-Use the repository-root commands for the same verification as GitHub Actions. They fetch the exact commits from both Lake manifests, build against the unmodified Paper I dependency at `7e68dcda685b774c8b26d635eadc74e3e00c1a47`, replay the arithmetic proof modules and check the arithmetic PG audit against the compiled stochastic project. The commands in the sections below let you inspect individual audits from this subdirectory after that setup. [Clean build instructions](../README.md#reproduce-the-ci-verification)
+Use the repository-root commands for the same verification as GitHub Actions. They fetch the exact commits from both Lake manifests, build against the unmodified Paper I dependency at `f686e7ce9662938e0bea159305dc77d6c7c4ca2d`, replay the arithmetic proof modules and check the arithmetic PG audit against the compiled stochastic project. The commands in the sections below let you inspect individual audits from this subdirectory after that setup. [Clean build instructions](../README.md#reproduce-the-ci-verification)
 
 The committed declaration reports record exact types and `#print axioms` output. The stated premises are ordinary theorem parameters. GitHub Actions publishes the fresh build, audits and replay logs on each run page. [Declarations and axioms](reports/declarations-and-axioms.log) · [External inputs](EXTERNAL_INPUTS.md) · [Stochastic project](../borel-renewal/README.md) · [Workflow runs](https://github.com/LouisMlt/ca-contact-jumps-stat/actions/workflows/verify-lean.yml)
 

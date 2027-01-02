@@ -1,6 +1,10 @@
-import CAFrequency.LocalBlocks
-import CAFrequency.Thresholds
-import CAHigherSparsity
+module
+
+public import CAFrequency.LocalBlocks
+public import CAFrequency.Thresholds
+public import CAHigherSparsity
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 

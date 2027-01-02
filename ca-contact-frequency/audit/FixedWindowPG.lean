@@ -1,12 +1,16 @@
-import CAFrequency.EmpiricalTransfer
-import CAFrequency.CACleanWindowGeometry
-import CAFrequency.CALocalMarginLaw
-import CAFrequency.CAWindowDomination
-import CAFrequency.GlobalContactPatterns
-import CAFrequency.CAFaceWords
-import CAFrequency.CAFaceDiscrepancy
-import BorelRenewal.LocalBlocks
-import BorelRenewal.Stationary
+module
+
+public import CAFrequency.EmpiricalTransfer
+public import CAFrequency.CACleanWindowGeometry
+public import CAFrequency.CALocalMarginLaw
+public import CAFrequency.CAWindowDomination
+public import CAFrequency.GlobalContactPatterns
+public import CAFrequency.CAFaceWords
+public import CAFrequency.CAFaceDiscrepancy
+public import BorelRenewal.LocalBlocks
+public import BorelRenewal.Stationary
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal Topology
@@ -197,7 +201,7 @@ private theorem exp_one_integrable_mean : Integrable id (expMeasure 1) ∧
     exact ENNReal.one_ne_top
   · rw [integral_eq_lintegral_of_nonneg_ae hnn hm, h, ENNReal.toReal_one]
 
-private def expOne : ProbabilityMeasure ℝ := by
+def expOne : ProbabilityMeasure ℝ := by
   letI : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure zero_lt_one
   exact (expMeasure 1).toProbabilityMeasure
 

@@ -1,4 +1,8 @@
-import CAFrequency.PrimeWindowAsymptotics
+module
+
+public import CAFrequency.PrimeWindowAsymptotics
+
+@[expose] public section
 
 open Filter Set
 open scoped BigOperators Topology

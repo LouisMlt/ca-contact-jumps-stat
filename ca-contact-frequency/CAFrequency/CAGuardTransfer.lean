@@ -1,5 +1,9 @@
-import CAFrequency.CAUnweightedSieve
-import CAFrequency.GuardMoments
+module
+
+public import CAFrequency.CAUnweightedSieve
+public import CAFrequency.GuardMoments
+
+@[expose] public section
 
 open Filter Set FixedLevelFaithful
 open scoped BigOperators Topology

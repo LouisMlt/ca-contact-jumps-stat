@@ -1,6 +1,10 @@
-import CAFrequency.ThresholdGapMean
-import CAFrequency.LocalSecants
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import CAFrequency.ThresholdGapMean
+public import CAFrequency.LocalSecants
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+@[expose] public section
 
 open Filter Set FixedLevelFaithful
 open scoped Topology

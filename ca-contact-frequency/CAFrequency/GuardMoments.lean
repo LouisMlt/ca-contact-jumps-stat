@@ -1,5 +1,9 @@
-import CAFrequency.PrimeMoments
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import CAFrequency.PrimeMoments
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
 
 open Filter Set
 open scoped BigOperators Topology

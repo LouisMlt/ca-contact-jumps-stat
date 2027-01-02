@@ -1,4 +1,8 @@
-import CAFrequency.CAConservation
+module
+
+public import CAFrequency.CAConservation
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 open scoped BigOperators Topology

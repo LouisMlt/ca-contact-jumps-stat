@@ -1,7 +1,11 @@
-import CAFrequency.PrimeWindows
-import CAFrequency.CAThresholdScales
-import CAFrequency.CAPrimeAlignment
-import CACriticalGapBridge
+module
+
+public import CAFrequency.PrimeWindows
+public import CAFrequency.CAThresholdScales
+public import CAFrequency.CAPrimeAlignment
+public import CACriticalGapBridge
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 open scoped BigOperators Topology

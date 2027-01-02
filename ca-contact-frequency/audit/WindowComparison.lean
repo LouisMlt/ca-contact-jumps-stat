@@ -1,3 +1,5 @@
+module
+
 import CAFrequency
 
 #check @CAFrequency.ca_clean_slope_factorization

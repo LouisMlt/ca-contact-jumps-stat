@@ -1,6 +1,10 @@
-import CAFrequency.CACleanWindowGeometry
-import CAFrequency.FiniteMarginStatistics
-import Mathlib.MeasureTheory.Measure.Continuity
+module
+
+public import CAFrequency.CACleanWindowGeometry
+public import CAFrequency.FiniteMarginStatistics
+public import Mathlib.MeasureTheory.Measure.Continuity
+
+@[expose] public section
 
 open Filter MeasureTheory Set
 open scoped BigOperators ENNReal Topology Classical
@@ -17,7 +21,7 @@ theorem empiricalProbability_measureReal_eq_count {Ω : Type*} [MeasurableSpace 
   rw [measureReal_empiricalProbability _ _ hS, prefixMean, div_eq_mul_inv, mul_comm, Nat.cast_succ]
   simp only [indicator, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
 
-private def upperGapTail {r : ℕ} (K : ℕ) : Set (Fin r → ℝ) :=
+def upperGapTail {r : ℕ} (K : ℕ) : Set (Fin r → ℝ) :=
   ⋃ j : Fin r, (fun v => v j) ⁻¹' Ici (K : ℝ)
 
 private theorem isClosed_upperGapTail {r : ℕ} (K : ℕ) : IsClosed (upperGapTail (r := r) K) :=

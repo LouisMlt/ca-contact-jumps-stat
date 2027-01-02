@@ -1,8 +1,12 @@
-import CAFrequency.Shielding
-import CAReference
-import CAContactUniqueness
-import CASublinearGrowth
-import Mathlib.Data.Nat.Nth
+module
+
+public import CAFrequency.Shielding
+public import CAReference
+public import CAContactUniqueness
+public import CASublinearGrowth
+public import Mathlib.Data.Nat.Nth
+
+@[expose] public section
 
 
 open FixedLevelFaithful

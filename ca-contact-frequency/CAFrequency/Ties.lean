@@ -1,4 +1,8 @@
-import CAFrequency.Arithmetic
+module
+
+public import CAFrequency.Arithmetic
+
+@[expose] public section
 
 namespace CAFrequency
 

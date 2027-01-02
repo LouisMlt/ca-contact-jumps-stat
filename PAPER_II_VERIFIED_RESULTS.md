@@ -12,7 +12,7 @@ D_N=\frac1N\sum_{i\le N} I_i,
 \qquad W_j=\omega(b_{j+1}/b_j).
 $$
 
-Here $\omega$ counts distinct prime factors. A face with $L_j$ elementary transitions skips $L_j-1$ CA states. Collinear supporting vertices are retained as contacts. The all-ties baseline gives cofinal contacts, shows that each bounding contact is a unique classical maximizer at a noncritical parameter, and proves exact divisibility of successive contact values. [Paper I and the pinned baseline](https://github.com/LouisMlt/ca-contact-jumps/tree/7e68dcda685b774c8b26d635eadc74e3e00c1a47)
+Here $\omega$ counts distinct prime factors. A face with $L_j$ elementary transitions skips $L_j-1$ CA states. Collinear supporting vertices are retained as contacts. The all-ties baseline gives cofinal contacts, shows that each bounding contact is a unique classical maximizer at a noncritical parameter, and proves exact divisibility of successive contact values. [Paper I and the pinned baseline](https://github.com/LouisMlt/ca-contact-jumps/tree/f686e7ce9662938e0bea159305dc77d6c7c4ca2d)
 
 ## Theorem 1. Supporting-margin conservation
 

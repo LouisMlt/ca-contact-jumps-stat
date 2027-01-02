@@ -1,5 +1,9 @@
-import CAFrequency.CAQuantitativeDensity
-import Mathlib.Algebra.Order.Floor.Semifield
+module
+
+public import CAFrequency.CAQuantitativeDensity
+public import Mathlib.Algebra.Order.Floor.Semifield
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 open scoped BigOperators Topology

@@ -1,3 +1,5 @@
+module
+
 import CAFrequency.PrimePairSingularSeries
 
 #check @CAFrequency.WeightedPrimePairSieve

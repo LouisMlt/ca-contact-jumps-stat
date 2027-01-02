@@ -1,4 +1,8 @@
-import CAFrequency.PrimeWindows
+module
+
+public import CAFrequency.PrimeWindows
+
+@[expose] public section
 
 open Filter Topology
 open scoped BigOperators

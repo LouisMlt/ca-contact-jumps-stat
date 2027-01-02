@@ -1,5 +1,9 @@
-import CAFrequency.CommonParameter
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import CAFrequency.CommonParameter
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 open FixedLevelFaithful
 

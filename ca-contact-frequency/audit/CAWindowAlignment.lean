@@ -1,3 +1,5 @@
+module
+
 import CAFrequency
 
 #check @CAFrequency.threshold_eq_prime_of_freshPrimeEdge

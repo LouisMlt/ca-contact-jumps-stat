@@ -1,6 +1,10 @@
-import CAFrequency.CAFaceDiscrepancy
-import CAFrequency.Ties
-import CAFrequency.CAWindowDomination
+module
+
+public import CAFrequency.CAFaceDiscrepancy
+public import CAFrequency.Ties
+public import CAFrequency.CAWindowDomination
+
+@[expose] public section
 
 open Filter Set FixedLevelFaithful
 open scoped BigOperators Topology

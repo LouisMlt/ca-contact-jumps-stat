@@ -1,5 +1,9 @@
-import CAFrequency.Arithmetic
-import CAElementaryIntegration
+module
+
+public import CAFrequency.Arithmetic
+public import CAElementaryIntegration
+
+@[expose] public section
 
 open FixedLevelFaithful
 

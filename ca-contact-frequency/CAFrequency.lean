@@ -1,27 +1,31 @@
-import CAFrequency.Results
-import CAFrequency.SlopeIdentity
-import CAFrequency.PrimeMoments
-import CAFrequency.CommonParameter
-import CAFrequency.PrimeWindows
-import CAFrequency.Ties
-import CAFrequency.CAThresholdScales
-import CAFrequency.ContactSaturation
-import CAFrequency.ThresholdGapMean
-import CAFrequency.LocalSecants
-import CAFrequency.PrimeGapProduct
-import CAFrequency.EmpiricalTransfer
-import CAFrequency.WeightedSecantLimit
-import CAFrequency.FiniteMarginStatistics
-import CAFrequency.CAWindowDomination
-import CAFrequency.CACleanWindowGeometry
-import CAFrequency.CALocalMarginLaw
-import CAFrequency.GlobalContactPatterns
-import CAFrequency.CAFaceWords
-import CAFrequency.CAFaceDiscrepancy
-import CAFrequency.PrimePairSieve
-import CAFrequency.PrimePairSingularSeries
-import CAFrequency.CAClusterStatistics
-import CAFrequency.CAReversal
-import CAFrequency.CAUnweightedSieve
-import CAFrequency.GuardMoments
-import CAFrequency.CAGuardTransfer
+module
+
+public import CAFrequency.Results
+public import CAFrequency.SlopeIdentity
+public import CAFrequency.PrimeMoments
+public import CAFrequency.CommonParameter
+public import CAFrequency.PrimeWindows
+public import CAFrequency.Ties
+public import CAFrequency.CAThresholdScales
+public import CAFrequency.ContactSaturation
+public import CAFrequency.ThresholdGapMean
+public import CAFrequency.LocalSecants
+public import CAFrequency.PrimeGapProduct
+public import CAFrequency.EmpiricalTransfer
+public import CAFrequency.WeightedSecantLimit
+public import CAFrequency.FiniteMarginStatistics
+public import CAFrequency.CAWindowDomination
+public import CAFrequency.CACleanWindowGeometry
+public import CAFrequency.CALocalMarginLaw
+public import CAFrequency.GlobalContactPatterns
+public import CAFrequency.CAFaceWords
+public import CAFrequency.CAFaceDiscrepancy
+public import CAFrequency.PrimePairSieve
+public import CAFrequency.PrimePairSingularSeries
+public import CAFrequency.CAClusterStatistics
+public import CAFrequency.CAReversal
+public import CAFrequency.CAUnweightedSieve
+public import CAFrequency.GuardMoments
+public import CAFrequency.CAGuardTransfer
+
+@[expose] public section

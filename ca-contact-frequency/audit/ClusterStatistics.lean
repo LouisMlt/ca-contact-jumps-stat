@@ -1,3 +1,5 @@
+module
+
 import CAFrequency.CAClusterStatistics
 
 #check @CAFrequency.narrowCleanBlock_of_primeLogWindow

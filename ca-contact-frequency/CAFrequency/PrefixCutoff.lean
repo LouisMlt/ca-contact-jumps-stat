@@ -1,5 +1,9 @@
-import CAFrequency.EmpiricalTransfer
-import Mathlib.Algebra.Order.Floor.Semifield
+module
+
+public import CAFrequency.EmpiricalTransfer
+public import Mathlib.Algebra.Order.Floor.Semifield
+
+@[expose] public section
 
 open Filter
 open scoped Topology

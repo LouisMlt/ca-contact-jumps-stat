@@ -1,3 +1,5 @@
+module
+
 import CAFrequency.GuardMoments
 
 #print CAFrequency.GuardWeights

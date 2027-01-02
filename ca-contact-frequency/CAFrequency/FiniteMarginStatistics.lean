@@ -1,7 +1,11 @@
-import CAFrequency.EmpiricalTransfer
-import CAFrequency.ThresholdGapMean
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import CAFrequency.EmpiricalTransfer
+public import CAFrequency.ThresholdGapMean
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 open Filter MeasureTheory Set
 open scoped Topology ENNReal
@@ -27,7 +31,7 @@ as a contact, consistently with the global supporting-line convention. -/
 def signedMarginPattern {ι : Type*} (F : Finset ι) (bit : ι → Bool) : Set (ι → ℝ) :=
   {v | ∀ i ∈ F, 0 ≤ v i ↔ bit i = true}
 
-private def signedMarginSignSet (bit : Bool) : Set ℝ :=
+def signedMarginSignSet (bit : Bool) : Set ℝ :=
   if bit then Ici 0 else Iio 0
 
 private theorem signedMarginPattern_eq_iInter {ι : Type*} (F : Finset ι) (bit : ι → Bool) :
@@ -84,7 +88,7 @@ theorem signedMarginBand_frequency_of_weak_empirical_limit {a : ℕ → ℝ}
   rw [frontier_Icc hη, show ({0, η} : Set ℝ) = {0} ∪ {η} by ext; simp [or_comm]]
   exact measure_union_null h0 h1
 
-private def clamp (K : ℝ) (x : ℝ) : ℝ := min (max x 0) K
+def clamp (K : ℝ) (x : ℝ) : ℝ := min (max x 0) K
 
 private theorem continuous_clamp (K : ℝ) : Continuous (clamp K) :=
   (continuous_id.max continuous_const).min continuous_const

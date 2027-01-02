@@ -1,5 +1,9 @@
-import CAFrequency.CAPrimeAlignment
-import CAFrequency.PrefixCutoff
+module
+
+public import CAFrequency.CAPrimeAlignment
+public import CAFrequency.PrefixCutoff
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 open scoped BigOperators Topology

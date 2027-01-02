@@ -1,6 +1,10 @@
-import CAFrequency.Results
-import CACleanWindows
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import CAFrequency.Results
+public import CACleanWindows
+public import Mathlib.Algebra.Order.Floor.Ring
+
+@[expose] public section
 
 open Filter Topology FixedLevelFaithful
 open scoped BigOperators

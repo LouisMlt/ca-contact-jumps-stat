@@ -4,7 +4,7 @@
 from pathlib import Path
 import subprocess
 
-BASELINE = "7e68dcda685b774c8b26d635eadc74e3e00c1a47"
+BASELINE = "f686e7ce9662938e0bea159305dc77d6c7c4ca2d"
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / ".lake/packages/ca_all_ties_followup"
 IMPORTS = """import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals

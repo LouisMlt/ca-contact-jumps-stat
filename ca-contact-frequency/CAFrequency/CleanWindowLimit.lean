@@ -1,5 +1,9 @@
-import CAFrequency.CleanSlopeComparison
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import CAFrequency.CleanSlopeComparison
+public import Mathlib.Algebra.Ring.GeomSum
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 open scoped BigOperators Topology

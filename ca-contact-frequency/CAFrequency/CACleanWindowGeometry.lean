@@ -1,6 +1,10 @@
-import CAFrequency.CAThresholdGapLaw
-import CAFrequency.WeightedSecantLimit
-import Mathlib.Topology.MetricSpace.Sequences
+module
+
+public import CAFrequency.CAThresholdGapLaw
+public import CAFrequency.WeightedSecantLimit
+public import Mathlib.Topology.MetricSpace.Sequences
+
+@[expose] public section
 
 open Filter Set FixedLevelFaithful
 open scoped BigOperators Topology

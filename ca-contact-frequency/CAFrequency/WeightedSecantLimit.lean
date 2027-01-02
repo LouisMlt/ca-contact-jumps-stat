@@ -1,7 +1,11 @@
-import CAFrequency.CleanSlopeComparison
-import CAFrequency.LocalSecants
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Topology.Order.Lattice
+module
+
+public import CAFrequency.CleanSlopeComparison
+public import CAFrequency.LocalSecants
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Topology.Order.Lattice
+
+@[expose] public section
 
 open Filter Set FixedLevelFaithful
 open scoped BigOperators Topology

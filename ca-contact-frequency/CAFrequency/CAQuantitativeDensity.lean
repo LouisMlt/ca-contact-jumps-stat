@@ -1,6 +1,10 @@
-import CAFrequency.CAWindowDomination
-import Mathlib.Order.LiminfLimsup
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import CAFrequency.CAWindowDomination
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 open Filter FixedLevelFaithful
 open scoped BigOperators Topology

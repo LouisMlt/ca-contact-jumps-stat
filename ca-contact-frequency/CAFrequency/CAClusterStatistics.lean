@@ -1,5 +1,9 @@
-import CAFrequency.CAClusterTransfer
-import CAFrequency.CAQuantitativeDensity
+module
+
+public import CAFrequency.CAClusterTransfer
+public import CAFrequency.CAQuantitativeDensity
+
+@[expose] public section
 
 open Filter FixedLevelFaithful Set
 open scoped BigOperators Topology

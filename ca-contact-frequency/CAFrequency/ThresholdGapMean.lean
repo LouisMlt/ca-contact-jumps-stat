@@ -1,6 +1,10 @@
-import CAFrequency.CAThresholdScales
-import CAFrequency.ContactSaturation
-import CAFrequency.CleanWindowLimit
+module
+
+public import CAFrequency.CAThresholdScales
+public import CAFrequency.ContactSaturation
+public import CAFrequency.CleanWindowLimit
+
+@[expose] public section
 
 open Filter
 open scoped BigOperators Topology

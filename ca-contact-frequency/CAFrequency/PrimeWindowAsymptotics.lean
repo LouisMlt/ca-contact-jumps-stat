@@ -1,5 +1,9 @@
-import CAFrequency.PrimeWindowMoments
-import CAFrequency.CAThresholdGapLaw
+module
+
+public import CAFrequency.PrimeWindowMoments
+public import CAFrequency.CAThresholdGapLaw
+
+@[expose] public section
 
 open Filter Set
 open scoped BigOperators Topology

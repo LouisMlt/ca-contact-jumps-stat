@@ -1,5 +1,9 @@
-import CAFrequency.Results
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import CAFrequency.Results
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 open FixedLevelFaithful
 
